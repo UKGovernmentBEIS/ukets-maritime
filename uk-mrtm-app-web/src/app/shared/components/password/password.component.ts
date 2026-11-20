@@ -3,11 +3,9 @@ import { ControlContainer, FormGroupDirective, ReactiveFormsModule } from '@angu
 
 import { ButtonDirective, TextInputComponent } from '@netz/govuk-components';
 
-import { PasswordStrengthMeterComponent } from '@shared/components/password-strength-meter';
-
 @Component({
   selector: 'mrtm-password',
-  imports: [TextInputComponent, ReactiveFormsModule, ButtonDirective, PasswordStrengthMeterComponent],
+  imports: [TextInputComponent, ReactiveFormsModule, ButtonDirective],
   standalone: true,
   templateUrl: './password.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

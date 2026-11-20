@@ -43,6 +43,7 @@ describe('ResetPasswordComponent', () => {
 
   const forgotPasswordService: MockType<ForgotPasswordService> = {
     verifyToken: vi.fn().mockReturnValue(of({ email: 'test@mail.com' } as any)),
+    validatePassword: vi.fn().mockReturnValue(of({ valid: true })),
   };
 
   beforeEach(async () => {

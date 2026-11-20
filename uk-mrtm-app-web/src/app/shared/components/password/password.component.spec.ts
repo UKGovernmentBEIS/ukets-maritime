@@ -11,12 +11,13 @@ import { BasePage, changeInputValue } from '@netz/common/testing';
 
 import { PasswordComponent } from '@shared/components';
 import { PASSWORD_FORM, passwordFormProvider } from '@shared/providers/password.form-provider';
+import { MockInstance } from 'vitest';
 
 describe('PasswordComponent', () => {
   let component: PasswordComponent;
   let fixture: ComponentFixture<TestComponent>;
   let page: Page;
-  let forgotPasswordService: ForgotPasswordService;
+  let validatePasswordSpy: MockInstance<ForgotPasswordService['validatePassword']>;
 
   @Component({
     imports: [ReactiveFormsModule, PasswordComponent],
@@ -65,7 +66,9 @@ describe('PasswordComponent', () => {
     fixture = TestBed.createComponent(TestComponent);
     component = fixture.debugElement.query(By.directive(PasswordComponent)).componentInstance;
     page = new Page(fixture);
-    forgotPasswordService = TestBed.inject(ForgotPasswordService);
+    validatePasswordSpy = vi
+      .spyOn(TestBed.inject(ForgotPasswordService), 'validatePassword')
+      .mockReturnValue(of({ valid: true }) as any);
     fixture.detectChanges();
   });
 
@@ -87,18 +90,26 @@ describe('PasswordComponent', () => {
     expect(page.inputErrors).toEqual(['Error: Please enter your password', 'Error: Re-enter your password']);
   });
 
-  it('should not accept weak password', () => {
+  it('should not accept a password shorter than the minimum length', () => {
+    validatePasswordSpy.mockReturnValue(
+      of({
+        valid: false,
+        errors: [{ code: 'INVALID_MIN_LENGTH', message: 'Password must be at least 12 characters.' }],
+      }) as any,
+    );
+
     page.passwordValue = '12345678';
     page.repeatedPasswordValue = '12345678';
     page.submitButton.click();
     fixture.detectChanges();
 
-    expect(page.inputErrors).toEqual(['Error: Enter a strong password']);
+    expect(validatePasswordSpy).toHaveBeenCalledWith({ password: '12345678' });
+    expect(page.inputErrors).toEqual(['Error: Password must be 12 characters or more']);
   });
 
   it('should require the passwords to match', () => {
-    page.passwordValue = '12345678';
-    page.repeatedPasswordValue = '123456789';
+    page.passwordValue = 'ThisIsAStrongP@ssw0rd';
+    page.repeatedPasswordValue = 'ThisIsAStrongP@ssw0rd1';
 
     page.submitButton.click();
     fixture.detectChanges();
@@ -106,20 +117,16 @@ describe('PasswordComponent', () => {
     expect(component.formGroupDirective.form.errors.notEquivalent).toEqual(
       'Password and re-typed password do not match. Please enter both passwords again',
     );
-    expect(page.inputErrors).toEqual(['Error: Enter a strong password']);
+    expect(page.inputErrors).toEqual([]);
   });
 
-  it('should not accept a blacklisted password', async () => {
-    const validatePasswordSpy = vi.spyOn(forgotPasswordService, 'validatePassword').mockReturnValue(
+  it('should not accept a blacklisted password', () => {
+    validatePasswordSpy.mockReturnValue(
       of({
         valid: false,
         errors: [
           {
-            code: 'PWNED',
-            message: 'Password has been blacklisted. Select another password.',
-          },
-          {
-            code: 'BLACKLISTED_PATTERN',
+            code: 'BLACKLISTED',
             message: 'Password contains a commonly used or prohibited word or pattern.',
           },
         ],
@@ -132,9 +139,6 @@ describe('PasswordComponent', () => {
     fixture.detectChanges();
 
     expect(validatePasswordSpy).toHaveBeenCalledWith({ password: 'ThisIsAStrongP@ssw0rd' });
-    expect(page.inputErrors).toEqual([
-      'Error: Enter a password that does not contain words related to the service or your role',
-      'Error: Password has been blacklisted. Select another password',
-    ]);
+    expect(page.inputErrors).toEqual(['Error: Password contains a commonly used or prohibited word or pattern.']);
   });
 });

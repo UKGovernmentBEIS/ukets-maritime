@@ -34,7 +34,7 @@ public class ExternalEmpViewController {
     private final ExternalEmpViewService externalEmpViewService;
 
     @GetMapping(path = "/{company-imo-number}/emp")
-    @Operation(summary = "Gets the latest submitted data for the maritime emissions monitoring plan")
+    @Operation(summary = "Gets the latest approved maritime emissions monitoring plan data")
     @ApiResponse(responseCode = "200", description = SwaggerApiInfo.OK,
         content = {@Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ExternalEmissionsMonitoringPlanDetails.class))})
     @ApiResponse(responseCode = "403", description = SwaggerApiInfo.FORBIDDEN,

@@ -35,6 +35,5 @@ export * from './verifier-users-list';
 export * from './summaries';
 export * from './time-input';
 export * from './autocomplete-select';
-export * from './password-strength-meter';
 export * from './progress-bar';
 export * from './va-data-supplier-details-table';

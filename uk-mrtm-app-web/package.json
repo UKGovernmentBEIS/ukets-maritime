@@ -43,8 +43,6 @@
     "@angular/forms": "^22.2.1",
     "@angular/platform-browser": "^22.2.1",
     "@angular/router": "^22.2.1",
-    "@zxcvbn-ts/core": "^3.0.4",
-    "@zxcvbn-ts/language-en": "^3.0.2",
     "bignumber.js": "^9.3.1",
     "date-fns": "^4.4.0",
     "fast-xml-parser": "^5.10.1",

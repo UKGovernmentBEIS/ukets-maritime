@@ -196,7 +196,7 @@ export class RequestFeedbackAPIService {
   }
 
   /**
-   * Get request feedback details
+   * Submit request feedback
    * @param requestId The request ID
    * @param type The request feedback type
    * @param requestFeedbackPayload

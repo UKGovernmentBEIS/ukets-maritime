@@ -7,16 +7,16 @@ import { ForgotPasswordService, PasswordValidationResponseDTO } from '@mrtm/api'
 
 import { GovukValidators } from '@netz/govuk-components';
 
-import { PasswordStrengthMeterService } from '@shared/components/password-strength-meter/password-strength-meter.service';
-
 export const PASSWORD_FORM = new InjectionToken<UntypedFormGroup>('Password form');
 
 const apiPasswordErrorMap: Record<string, string> = {
   INVALID_MIN_LENGTH: 'Password must be 12 characters or more',
   INVALID_MAX_LENGTH: 'Password must be 127 characters or less',
+  WEAK: 'For security reasons, you must enter a different password that is hard to guess',
+  PWNED_SERVICE_UNAVAILABLE: 'Password check service is temporarily unavailable. Please try again later',
+  // Superset with previous keys for zero-downtime deployment, to be removed
   BLACKLISTED_PATTERN: 'Enter a password that does not contain words related to the service or your role',
   PWNED: 'Password has been blacklisted. Select another password',
-  PWNED_SERVICE_UNAVAILABLE: 'Password check service is temporarily unavailable. Please try again later',
 };
 
 const apiPasswordErrorMapper = (response: PasswordValidationResponseDTO) => {
@@ -34,12 +34,8 @@ const apiPasswordErrorMapper = (response: PasswordValidationResponseDTO) => {
 
 export const passwordFormProvider: FactoryProvider = {
   provide: PASSWORD_FORM,
-  deps: [UntypedFormBuilder, PasswordStrengthMeterService, ForgotPasswordService],
-  useFactory: (
-    fb: UntypedFormBuilder,
-    passwordStrengthMeterService: PasswordStrengthMeterService,
-    forgotPasswordService: ForgotPasswordService,
-  ) => {
+  deps: [UntypedFormBuilder, ForgotPasswordService],
+  useFactory: (fb: UntypedFormBuilder, forgotPasswordService: ForgotPasswordService) => {
     const apiPasswordValidator: AsyncValidatorFn = (control: AbstractControl) =>
       forgotPasswordService
         .validatePassword({ password: control?.value })
@@ -51,10 +47,7 @@ export const passwordFormProvider: FactoryProvider = {
         password: [
           null,
           {
-            validators: [
-              GovukValidators.required('Please enter your password'),
-              passwordStrengthMeterService.strongValidator(),
-            ],
+            validators: [GovukValidators.required('Please enter your password')],
             asyncValidators: [apiPasswordValidator],
           },
         ],

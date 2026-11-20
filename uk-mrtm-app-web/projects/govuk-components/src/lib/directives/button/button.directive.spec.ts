@@ -17,6 +17,7 @@ describe('ButtonDirective', () => {
       <button #secondary govukSecondaryButton type="button">Secondary button</button>
       <button #disabled govukButton disabled type="button">Disabled button</button>
       <button #inverse govukButton govukInverseButton type="button">Inverse button</button>
+      <a #link govukButton href="#" (click)="onLinkClick()">Link button</a>
     `,
   })
   class TestComponent {
@@ -25,8 +26,11 @@ describe('ButtonDirective', () => {
     readonly secondaryButton = viewChild('secondary', { read: ElementRef });
     readonly disabledButton = viewChild('disabled', { read: ElementRef });
     readonly inverseButton = viewChild('inverse', { read: ElementRef });
+    readonly linkButton = viewChild('link', { read: ElementRef });
 
     onClick(): void {}
+
+    onLinkClick(): void {}
   }
 
   beforeEach(() => {
@@ -93,11 +97,21 @@ describe('ButtonDirective', () => {
     expect(fixture.componentInstance.onClick).toHaveBeenCalledTimes(0);
   });
 
-  it('should get clicked if keydown is space', () => {
-    const event = new KeyboardEvent('keydown', { key: ' ', code: 'Space' });
+  it('should not emulate a click on a button if keydown is space, as the browser clicks it natively', () => {
+    const event = new KeyboardEvent('keydown', { key: ' ', code: 'Space', cancelable: true });
     vi.spyOn(fixture.componentInstance, 'onClick');
     const button: HTMLButtonElement = fixture.componentInstance.simpleButton().nativeElement;
     button.dispatchEvent(event);
-    expect(fixture.componentInstance.onClick).toHaveBeenCalledTimes(1);
+    expect(fixture.componentInstance.onClick).toHaveBeenCalledTimes(0);
+    expect(event.defaultPrevented).toBeFalsy();
+  });
+
+  it('should get clicked if anchor and keydown is space', () => {
+    const event = new KeyboardEvent('keydown', { key: ' ', code: 'Space', cancelable: true });
+    vi.spyOn(fixture.componentInstance, 'onLinkClick');
+    const link: HTMLAnchorElement = fixture.componentInstance.linkButton().nativeElement;
+    link.dispatchEvent(event);
+    expect(fixture.componentInstance.onLinkClick).toHaveBeenCalledTimes(1);
+    expect(event.defaultPrevented).toBeTruthy();
   });
 });
