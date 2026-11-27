@@ -12,8 +12,8 @@ import { ButtonDirective, LinkDirective, WarningTextComponent } from '@netz/govu
 import { aerCommonQuery } from '@requests/common/aer/+state';
 import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
 import { AerCommonService } from '@requests/common/aer/services';
+import { aerEmissionsMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import { AerEmissionsWizardStep } from '@requests/common/aer/subtasks/aer-emissions';
-import { aerEmissionsMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
 import { EMISSIONS_SUB_TASK } from '@requests/common/components/emissions/emissions.helpers';
 import { PersistablePaginationService } from '@shared/services';
 

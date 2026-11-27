@@ -22,14 +22,14 @@ import { RequestTaskStore } from '@netz/common/store';
 import { FieldsetDirective, LegendDirective, LinkDirective, SelectComponent } from '@netz/govuk-components';
 
 import { aerCommonQuery } from '@requests/common/aer/+state';
-import { AER_SUBTASK_NEW_ENTRY_FLOW } from '@requests/common/aer/aer.consts';
+import { AER_SUBTASK_NEW_ENTRY_FLOW } from '@requests/common/aer/aer.constants';
 import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
 import { aerVoyageDetailsFormProvider } from '@requests/common/aer/subtasks/aer-voyages/aer-voyage-details/aer-voyage-details.form-provider';
 import {
   AER_VOYAGES_SUB_TASK,
   AerVoyagesWizardStep,
 } from '@requests/common/aer/subtasks/aer-voyages/aer-voyages.helpers';
-import { aerVoyagesMap } from '@requests/common/aer/subtasks/aer-voyages/aer-voyages-subtask-list.map';
+import { aerVoyagesMap } from '@requests/common/aer/subtasks/aer-voyages/aer-voyages.subtask-map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { DatePickerComponent, DatePickerConfig, TimeInputComponent, WizardStepComponent } from '@shared/components';
 import { AER_PORT_CODE_SELECT_ITEMS, AER_PORT_COUNTRY_SELECT_ITEMS } from '@shared/constants';

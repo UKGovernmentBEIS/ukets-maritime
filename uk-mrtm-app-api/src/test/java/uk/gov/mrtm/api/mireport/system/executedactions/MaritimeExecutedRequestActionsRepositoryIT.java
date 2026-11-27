@@ -84,10 +84,9 @@ class MaritimeExecutedRequestActionsRepositoryIT extends AbstractContainerBaseTe
 
         List<MaritimeExecutedRequestAction> actions = repository.findExecutedRequestActions(entityManager, reportParams);
 
-        assertThat(actions).isNotEmpty();
         assertThat(actions).hasSize(2);
 
-        MaritimeExecutedRequestAction executedRequestAction = (MaritimeExecutedRequestAction) actions.get(0);
+        MaritimeExecutedRequestAction executedRequestAction = actions.getFirst();
         assertEquals(acc1.getBusinessId(), executedRequestAction.getAccountId());
         assertEquals(acc1.getStatus().getName(), executedRequestAction.getAccountStatus());
         assertEquals(acc1.getName(), executedRequestAction.getAccountName());
@@ -146,10 +145,8 @@ class MaritimeExecutedRequestActionsRepositoryIT extends AbstractContainerBaseTe
 
         List<MaritimeExecutedRequestAction> actions = repository.findExecutedRequestActions(entityManager, reportParams);
         final List<MaritimeExecutedRequestAction> mrtmExecutedRequestActions = actions.stream()
-                .map(MaritimeExecutedRequestAction.class::cast)
                 .toList();
 
-        assertThat(actions).isNotEmpty();
         assertThat(actions).hasSize(3);
         assertThat(actions).extracting(ExecutedRequestAction::getAccountId)
             .containsExactlyInAnyOrderElementsOf(List.of(acc1.getBusinessId(), acc1.getBusinessId(), acc2.getBusinessId()));

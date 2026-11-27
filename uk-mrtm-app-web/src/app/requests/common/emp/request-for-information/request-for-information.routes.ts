@@ -4,17 +4,17 @@ import {
   REQUEST_NOTIFICATION_DATA,
   REQUEST_NOTIFICATION_PREVIEW_DOCUMENTS_ACTION,
   REQUEST_NOTIFICATION_SERVICE,
-} from '@requests/common/emp/components/request-notification-form/request-notification-form.provider';
+} from '@requests/common/emp/components/request-notification-form/request-notification-form.form-provider';
 import { canActivateRfiOrRdeRequestGuard } from '@requests/common/emp/guards';
 import { rfiQuery } from '@requests/common/emp/request-for-information/+state';
-import { RfiWizardSteps } from '@requests/common/emp/request-for-information/request-for-information.consts';
+import { RfiWizardSteps } from '@requests/common/emp/request-for-information/request-for-information.constants';
 import {
   canActivateRfiNotificationForm,
   canActivateRfiRespondSuccess,
   canActivateRfiSubmit,
   canActivateRfiSuccess,
   canActivateRfiSummary,
-  canDeactivateRdeSubmit,
+  canDeactivateRfiSubmit,
 } from '@requests/common/emp/request-for-information/request-for-information.guard';
 import { RequestForInformationStore } from '@requests/common/emp/request-for-information/services';
 import { backlinkResolver } from '@requests/common/task-navigation';
@@ -23,7 +23,7 @@ export const REQUEST_FOR_INFORMATION_ROUTES: Routes = [
   {
     path: 'submit',
     canActivate: [canActivateRfiSubmit],
-    canDeactivate: [canDeactivateRdeSubmit],
+    canDeactivate: [canDeactivateRfiSubmit],
     children: [
       {
         path: '',

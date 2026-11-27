@@ -11,7 +11,7 @@ import { ButtonDirective } from '@netz/govuk-components';
 
 import { aerCommonQuery } from '@requests/common/aer/+state';
 import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
-import { aerAdditionalDocumentsMap } from '@requests/common/aer/subtasks/aer-additional-documents/aer-additional-documents-subtasks-list.map';
+import { aerAdditionalDocumentsMap } from '@requests/common/aer/subtasks/aer-additional-documents/aer-additional-documents.subtask-map';
 import {
   ADDITIONAL_DOCUMENTS_SUB_TASK,
   AdditionalDocumentsWizardStep,

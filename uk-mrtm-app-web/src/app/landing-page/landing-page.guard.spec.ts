@@ -4,9 +4,9 @@ import { provideRouter, Router, UrlTree } from '@angular/router';
 import { firstValueFrom, Observable, of } from 'rxjs';
 
 import { AuthStore } from '@netz/common/auth';
+import { ConfigStore } from '@netz/common/config';
 import { MockType } from '@netz/common/testing';
 
-import { ConfigStore } from '@core/config';
 import { AuthService } from '@core/services/auth.service';
 import { LatestTermsStore } from '@core/store/latest-terms/latest-terms.store';
 import { environment } from '@environments/environment';
@@ -131,14 +131,14 @@ describe('LandingPageGuard', () => {
   it('should allow if user is not logged in and in prod mode and gateway not enabled', () => {
     authStore.setIsLoggedIn(false);
     environment.production = true;
-    configStore.setState({ ...configStore.getState(), features: { ...features, serviceGatewayEnabled: false } });
+    configStore.setState({ ...configStore.state, features: { ...features, serviceGatewayEnabled: false } });
     return expect(firstValueFrom(callGuard())).resolves.toEqual(true);
   });
 
   it('should redirect to origin url when not logged in and in prod mode and gateway enabled', async () => {
     authStore.setIsLoggedIn(false);
     environment.production = true;
-    configStore.setState({ ...configStore.getState(), features: { ...features, serviceGatewayEnabled: true } });
+    configStore.setState({ ...configStore.state, features: { ...features, serviceGatewayEnabled: true } });
     const result = callGuard();
     await expect(firstValueFrom(result)).resolves.toEqual(false);
     expect(window.location.href).toBe(location.origin + '/');

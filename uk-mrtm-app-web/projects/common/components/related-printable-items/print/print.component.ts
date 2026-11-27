@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, RendererFactory2 } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DOCUMENT, ElementRef, inject, RendererFactory2 } from '@angular/core';
 
 @Component({
   selector: 'netz-print',
@@ -20,6 +20,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, inject, RendererFactory
 export class PrintComponent {
   private rendererFactory: RendererFactory2 = inject(RendererFactory2);
   private el: ElementRef = inject(ElementRef);
+  private readonly document = inject(DOCUMENT);
 
   private renderer = this.rendererFactory.createRenderer(null, null);
   private styleElement: HTMLStyleElement;
@@ -64,17 +65,17 @@ export class PrintComponent {
       }
     `;
 
-    this.renderer.appendChild(document.head, this.styleElement);
+    this.renderer.appendChild(this.document.head, this.styleElement);
   }
 
   disablePrintStyles(): void {
     if (this.styleElement) {
-      this.renderer.removeChild(document.head, this.styleElement);
+      this.renderer.removeChild(this.document.head, this.styleElement);
     }
   }
 
   setTitle(fileName: string): void {
-    document.title = fileName;
+    this.document.title = fileName;
   }
 
   printContent(): void {
@@ -85,13 +86,13 @@ export class PrintComponent {
     }
 
     const clonedElement = printableContent.cloneNode(true);
-    this.renderer.appendChild(document.body, clonedElement);
+    this.renderer.appendChild(this.document.body, clonedElement);
     this.renderer.setStyle(clonedElement, 'display', 'block');
 
     window.print();
 
     if (clonedElement) {
-      this.renderer.removeChild(document.body, clonedElement);
+      this.renderer.removeChild(this.document.body, clonedElement);
     }
   }
 }

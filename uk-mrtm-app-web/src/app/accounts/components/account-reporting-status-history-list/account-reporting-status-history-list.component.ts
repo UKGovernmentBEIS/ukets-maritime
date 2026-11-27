@@ -5,7 +5,7 @@ import { AccountReportingStatusHistoryDTO } from '@mrtm/api';
 import { GovukDatePipe } from '@netz/common/pipes';
 import { TableComponent } from '@netz/govuk-components';
 
-import { ACCOUNT_REPORTING_HISTORY_COLUMNS } from '@accounts/components/account-reporting-status-history-list/account-reporting-status-history-list.consts';
+import { ACCOUNT_REPORTING_HISTORY_COLUMNS } from '@accounts/components/account-reporting-status-history-list/account-reporting-status-history-list.constants';
 import { AccountReportingStatusPipe } from '@accounts/pipes';
 import { NotProvidedDirective } from '@shared/directives';
 

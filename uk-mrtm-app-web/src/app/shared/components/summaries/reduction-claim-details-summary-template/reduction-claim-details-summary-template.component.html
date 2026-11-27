@@ -27,16 +27,16 @@
         @if (editable()) {
           <ul class="govuk-summary-list__actions-list">
             <li class="govuk-summary-list__actions-list-item">
-              <a govukLink routerLink="." (click)="onChange($event, row)">
+              <button type="button" class="link-button govuk-link--no-visited-state" (click)="onChange($event, row)">
                 Change
                 <span class="govuk-visually-hidden">{{ row?.['fuelOriginTypeName'] | fuelOriginTitle }}</span>
-              </a>
+              </button>
             </li>
             <li class="govuk-summary-list__actions-list-item">
-              <a govukLink routerLink="." class="govuk-link--no-visited-state" (click)="onDelete($event, row)">
+              <button type="button" class="link-button govuk-link--no-visited-state" (click)="onDelete($event, row)">
                 Remove
                 <span class="govuk-visually-hidden">{{ row?.['fuelOriginTypeName'] | fuelOriginTitle }}</span>
-              </a>
+              </button>
             </li>
           </ul>
         }

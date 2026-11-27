@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 
 import { canActivateApplicationDetailsSummary } from '@requests/common/site-visit/subtasks/application-details/application-details.guard';
 import { ApplicationDetailsWizardSteps } from '@requests/common/site-visit/subtasks/application-details/application-details.helpers';
-import { siteVisitSubtasksMap } from '@requests/common/site-visit/subtasks/site-visit.subtasks-map';
+import { siteVisitSubtaskMap } from '@requests/common/site-visit/subtasks/site-visit.subtask-map';
 import { backlinkResolver } from '@requests/common/task-navigation';
 
 export const APPLICATION_DETAILS_ROUTES: Routes = [
@@ -10,7 +10,7 @@ export const APPLICATION_DETAILS_ROUTES: Routes = [
     path: '',
     data: { breadcrumb: false, backlink: '../../' },
     canActivate: [canActivateApplicationDetailsSummary],
-    title: siteVisitSubtasksMap.applicationDetails.title,
+    title: siteVisitSubtaskMap.applicationDetails.title,
     loadComponent: () =>
       import('@requests/common/site-visit/subtasks/application-details/application-details-summary').then(
         (m) => m.ApplicationDetailsSummaryComponent,

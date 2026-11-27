@@ -13,11 +13,11 @@ import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 import { ButtonDirective, LinkDirective } from '@netz/govuk-components';
 
 import { aerCommonQuery } from '@requests/common/aer/+state';
-import { AER_SUBTASK_NEW_ENTRY_FLOW } from '@requests/common/aer/aer.consts';
+import { AER_SUBTASK_NEW_ENTRY_FLOW } from '@requests/common/aer/aer.constants';
 import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
 import { AerPortsWizardStep } from '@requests/common/aer/subtasks/aer-ports';
 import { AER_PORTS_SUB_TASK } from '@requests/common/aer/subtasks/aer-ports/aer-ports.helpers';
-import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports/aer-ports-subtask-list.map';
+import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports/aer-ports.subtask-map';
 import { validateIfUsedFuelsExistInEmissionsValidator } from '@requests/common/aer/subtasks/utils';
 import { PortCallSummaryTemplateComponent } from '@shared/components/summaries';
 import { isNil } from '@shared/utils';

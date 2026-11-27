@@ -21,6 +21,9 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.testcontainers.shaded.com.google.common.net.HttpHeaders;
 import uk.gov.mrtm.api.web.config.AppUserArgumentResolver;
 import uk.gov.mrtm.api.web.controller.exception.ExceptionControllerAdvice;
+import uk.gov.mrtm.api.workflow.request.filedocument.preview.domain.DocumentPreviewStatusResponseDTO;
+import uk.gov.mrtm.api.workflow.request.filedocument.preview.service.AsyncDocumentPreviewStatusService;
+import uk.gov.mrtm.api.workflow.request.flow.common.domain.RequestGeneratedFileType;
 import uk.gov.netz.api.authorization.core.domain.AppUser;
 import uk.gov.netz.api.authorization.rules.services.AppUserAuthorizationService;
 import uk.gov.netz.api.common.constants.RoleTypeConstants;
@@ -34,15 +37,18 @@ import uk.gov.netz.api.security.AuthorizedAspect;
 import uk.gov.netz.api.workflow.request.application.filedocument.preview.domain.PreviewDocumentRequest;
 import uk.gov.netz.api.workflow.request.application.filedocument.preview.service.AsyncPreviewDocumentHandlerDelegator;
 import uk.gov.netz.api.workflow.request.application.filedocument.preview.service.SyncPreviewDocumentHandlerDelegator;
+import uk.gov.netz.api.workflow.request.core.domain.dto.RequestTaskPreviewFileInfoDTO;
 import uk.gov.netz.api.workflow.request.flow.common.domain.DecisionNotification;
 
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @ExtendWith(MockitoExtension.class)
@@ -60,6 +66,9 @@ class PreviewDocumentControllerTest {
 
     @Mock
     private AsyncPreviewDocumentHandlerDelegator asyncDelegator;
+
+    @Mock
+    private AsyncDocumentPreviewStatusService asyncDocumentPreviewStatusService;
 
     @Mock
     private AppSecurityComponent appSecurityComponent;
@@ -157,7 +166,6 @@ class PreviewDocumentControllerTest {
         verify(delegator, never()).getDocument(2L, documentRequest);
     }
 
-
     @Test
     void triggerAsyncDocumentGeneration_success() throws Exception {
 
@@ -209,5 +217,45 @@ class PreviewDocumentControllerTest {
             .andExpect(status().isForbidden());
 
         verify(asyncDelegator, never()).triggerDocumentGeneration(2L, documentRequest);
+    }
+
+    @Test
+    void getDocumentPreviewStatus_success() throws Exception {
+
+        final AppUser user = AppUser.builder().roleType(RoleTypeConstants.REGULATOR).build();
+        final long taskId = 2L;
+
+        when(appSecurityComponent.getAuthenticatedUser()).thenReturn(user);
+        DocumentPreviewStatusResponseDTO responseDTO = DocumentPreviewStatusResponseDTO.builder()
+            .previewFiles(Map.of(RequestGeneratedFileType.EMP, RequestTaskPreviewFileInfoDTO.builder().asyncJobId("asyncJobId").build()))
+            .build();
+        when(asyncDocumentPreviewStatusService.getStatus(2L)).thenReturn(responseDTO);
+
+        mockMvc.perform(MockMvcRequestBuilders
+                .get(CONTROLLER_PATH + "/async/" + taskId + "/status")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.previewFiles.EMP.asyncJobId").value("asyncJobId"));
+
+        verify(asyncDocumentPreviewStatusService).getStatus(2L);
+    }
+
+    @Test
+    void getDocumentPreviewStatus_forbidden() throws Exception {
+
+        final AppUser user = AppUser.builder().roleType(RoleTypeConstants.REGULATOR).build();
+        final long taskId = 2L;
+
+        when(appSecurityComponent.getAuthenticatedUser()).thenReturn(user);
+        doThrow(new BusinessException(ErrorCode.FORBIDDEN))
+            .when(appUserAuthorizationService)
+            .authorize(user, "getDocumentPreviewStatus", "2", null, null);
+
+        mockMvc.perform(MockMvcRequestBuilders
+                .get(CONTROLLER_PATH + "/async/" + taskId + "/status")
+                .contentType(MediaType.APPLICATION_JSON))
+            .andExpect(status().isForbidden());
+
+        verify(asyncDocumentPreviewStatusService, never()).getStatus(2L);
     }
 }

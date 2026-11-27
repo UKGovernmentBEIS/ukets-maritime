@@ -12,4 +12,4 @@ export * from './aer-aggregated-data-list';
 export * from './aer-aggregated-data-ship-emissions-calculated';
 export * from './side-effects';
 export * from './aer-fetch-from-voyages-and-ports';
-export * from './aer-aggregated-data-subtasks-list.map';
+export * from './aer-aggregated-data.subtask-map';

@@ -20,7 +20,7 @@ import {
   CONTROL_ACTIVITIES_SUB_TASK,
   ControlActivitiesWizardStep,
 } from '@requests/common/emp/subtasks/control-activities';
-import { controlActivitiesMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { controlActivitiesMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { ControlActivitiesSummaryTemplateComponent, ReviewDecisionSummaryTemplateComponent } from '@shared/components';
 import { VariationRegulatorDecisionPartialSummaryTemplateComponent } from '@shared/components/summaries/variation-regulator-decision-partial-summary-template';
 import { EmpVariationReviewDecisionDto, SubTaskListMap } from '@shared/types';

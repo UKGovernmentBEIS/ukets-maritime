@@ -23,7 +23,7 @@ public class EmpVariationSetRegulatorLedRequestTypePrefixHandlerFlowableTest {
     private DelegateExecution execution;
 
     @Test
-    void execute() throws Exception {
+    void execute() {
         cut.execute(execution);
 
         verify(execution, times(1)).setVariable(BpmnProcessConstants.REQUEST_TYPE_DYNAMIC_TASK_PREFIX,

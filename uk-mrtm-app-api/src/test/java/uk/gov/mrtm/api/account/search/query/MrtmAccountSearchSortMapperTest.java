@@ -28,7 +28,7 @@ class MrtmAccountSearchSortMapperTest {
         OrderSpecifier<?> order = mapper.toOrderSpecifier(
                 MrtmAccountSearchSortField.IMO_NUMBER, Sort.Direction.ASC, paths);
 
-        assertThat(order.toString()).isEqualTo("mrtmAccount.imoNumber ASC");
+        assertThat(order.toString()).hasToString("mrtmAccount.imoNumber ASC");
     }
 
     @Test
@@ -36,7 +36,7 @@ class MrtmAccountSearchSortMapperTest {
         OrderSpecifier<?> order = mapper.toOrderSpecifier(
                 MrtmAccountSearchSortField.IMO_NUMBER, Sort.Direction.DESC, paths);
 
-        assertThat(order.toString()).isEqualTo("mrtmAccount.imoNumber DESC");
+        assertThat(order.toString()).hasToString("mrtmAccount.imoNumber DESC");
     }
 
     @Test
@@ -44,7 +44,7 @@ class MrtmAccountSearchSortMapperTest {
         OrderSpecifier<?> order = mapper.toOrderSpecifier(
                 AccountSearchCommonSortField.OPERATOR_NAME, Sort.Direction.ASC, paths);
 
-        assertThat(order.toString()).isEqualTo("mrtmAccount.name ASC");
+        assertThat(order.toString()).hasToString("mrtmAccount.name ASC");
     }
 
     @Test

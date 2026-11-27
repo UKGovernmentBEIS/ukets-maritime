@@ -6,7 +6,7 @@ import { TextInputComponent } from '@netz/govuk-components';
 
 import { DataSuppliersStore } from '@service-access/data-suppliers/+state';
 import { DATA_SUPPLIER_FORM } from '@service-access/data-suppliers/data-suppliers.constants';
-import { provideDataSuppliersForm } from '@service-access/data-suppliers/data-suppliers-form/data-suppliers-form.provider';
+import { dataSuppliersFormProvider } from '@service-access/data-suppliers/data-suppliers-form/data-suppliers-form.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({
@@ -14,7 +14,7 @@ import { WizardStepComponent } from '@shared/components';
   imports: [WizardStepComponent, TextInputComponent, ReactiveFormsModule],
   standalone: true,
   templateUrl: './data-suppliers-form.component.html',
-  providers: [provideDataSuppliersForm],
+  providers: [dataSuppliersFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DataSuppliersFormComponent {

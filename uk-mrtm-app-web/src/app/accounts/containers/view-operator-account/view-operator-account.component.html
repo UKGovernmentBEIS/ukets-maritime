@@ -4,7 +4,9 @@
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-three-quarters">
         <netz-page-heading size="xl">
-          {{ account.name }}
+          <span class="break-anywhere">
+            {{ account.name }}
+          </span>
           <govuk-tag [color]="account.status | operatorAccountsStatusColor">{{ account.status | titlecase }}</govuk-tag>
         </netz-page-heading>
       </div>

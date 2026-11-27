@@ -23,7 +23,8 @@ import { KeycloakConfig } from 'keycloak-js';
 
 import { ApiModule, Configuration } from '@mrtm/api';
 
-import { ConfigService } from '@core/config';
+import { ConfigService } from '@netz/common/config';
+
 import { httpErrorInterceptor, keycloakBearerInterceptor, pendingRequestInterceptor } from '@core/interceptors';
 import { AuthService, GlobalErrorHandlingService, KeycloakService, LatestTermsService } from '@core/services';
 import { isChunkLoadError, reloadForStaleChunk } from '@core/util';

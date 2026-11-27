@@ -16,7 +16,7 @@ import {
 import { sortAndPaginateListWithShipNameAndStatus } from '@requests/common/utils/sort-and-paginate-list-with-ship-name-and-status';
 import { PaginationStatePersistableComponent } from '@shared/abstraction';
 import { MultiSelectedItem, MultiSelectTableComponent } from '@shared/components';
-import { AGGREGATED_DATA_SUMMARY_COLUMNS } from '@shared/components/summaries/aggregated-data/aggregated-data-list-summary-template/aggregated-data-list-summary-template.consts';
+import { AGGREGATED_DATA_SUMMARY_COLUMNS } from '@shared/components/summaries/aggregated-data/aggregated-data-list-summary-template/aggregated-data-list-summary-template.constants';
 import { ScrollablePaneDirective } from '@shared/directives';
 import { AerPortVoyageAggregatedStatusPipe, BigNumberPipe, InitialDataSourcePipe } from '@shared/pipes';
 import { PersistablePaginationState } from '@shared/services';

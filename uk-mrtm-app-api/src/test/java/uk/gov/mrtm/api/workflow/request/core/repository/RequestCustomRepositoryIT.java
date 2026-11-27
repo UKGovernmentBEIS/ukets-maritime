@@ -8,6 +8,8 @@ import jakarta.persistence.EntityManager;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.context.annotation.Import;
@@ -16,9 +18,13 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import uk.gov.mrtm.api.reporting.domain.AerTotalReportableEmissions;
 import uk.gov.mrtm.api.workflow.request.core.domain.constants.MrtmRequestMetadataType;
 import uk.gov.mrtm.api.workflow.request.core.domain.constants.MrtmRequestType;
+import uk.gov.mrtm.api.workflow.request.filedocument.preview.domain.DocumentPreviewStatusResponseDTO;
 import uk.gov.mrtm.api.workflow.request.flow.aer.common.domain.AerRequestMetadata;
+import uk.gov.mrtm.api.workflow.request.flow.common.domain.RequestGeneratedFileType;
 import uk.gov.mrtm.api.workflow.request.flow.common.jsonprovider.RequestMetadataTypesProvider;
+import uk.gov.mrtm.api.workflow.request.flow.common.jsonprovider.RequestTaskPayloadTypesProvider;
 import uk.gov.mrtm.api.workflow.request.flow.doe.common.domain.DoeRequestMetadata;
+import uk.gov.mrtm.api.workflow.request.flow.empissuance.review.domain.EmpIssuanceApplicationReviewRequestTaskPayload;
 import uk.gov.netz.api.authorization.rules.domain.ResourceType;
 import uk.gov.netz.api.common.AbstractContainerBaseTest;
 import uk.gov.netz.api.competentauthority.CompetentAuthorityEnum;
@@ -27,20 +33,25 @@ import uk.gov.netz.api.workflow.request.core.domain.Request;
 import uk.gov.netz.api.workflow.request.core.domain.RequestMetadata;
 import uk.gov.netz.api.workflow.request.core.domain.RequestResource;
 import uk.gov.netz.api.workflow.request.core.domain.RequestTask;
+import uk.gov.netz.api.workflow.request.core.domain.RequestTaskPayload;
 import uk.gov.netz.api.workflow.request.core.domain.RequestTaskType;
 import uk.gov.netz.api.workflow.request.core.domain.RequestType;
 import uk.gov.netz.api.workflow.request.core.domain.constants.RequestStatuses;
+import uk.gov.netz.api.workflow.request.core.domain.dto.RequestTaskPreviewFileInfoDTO;
+import uk.gov.netz.api.workflow.request.core.domain.dto.RequestTaskPreviewFileStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.Year;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static uk.gov.mrtm.api.workflow.request.core.domain.constants.MrtmRequestTaskPayloadType.EMP_ISSUANCE_APPLICATION_REVIEW_PAYLOAD;
 import static uk.gov.mrtm.api.workflow.request.core.domain.constants.MrtmRequestTaskType.AER_APPLICATION_SUBMIT;
 import static uk.gov.mrtm.api.workflow.request.core.domain.constants.MrtmRequestTaskType.EMP_ISSUANCE_APPLICATION_SUBMIT;
 
@@ -62,6 +73,7 @@ class RequestCustomRepositoryIT extends AbstractContainerBaseTest {
     @BeforeEach
     public void setUp() {
         objectMapper.registerSubtypes(new RequestMetadataTypesProvider().getTypes().toArray(NamedType[]::new));
+        objectMapper.registerSubtypes(new RequestTaskPayloadTypesProvider().getTypes().toArray(NamedType[]::new));
         objectMapper.registerModule(new JavaTimeModule());
         ObjectMapperWrapper.INSTANCE.setObjectMapper(objectMapper);
     }
@@ -145,17 +157,17 @@ class RequestCustomRepositoryIT extends AbstractContainerBaseTest {
                 "processdef1", "REPORTING", false,
                 true, false, false, ResourceType.ACCOUNT);
 
-        Request dreRequest2023_1 = createRequest(accountId, CompetentAuthorityEnum.ENGLAND, null, requestType, "IN_PROGRESS",
+        Request dre2023Request1 = createRequest(accountId, CompetentAuthorityEnum.ENGLAND, null, requestType, "IN_PROGRESS",
                 LocalDateTime.now(), requestMetadata);
 
-        Request dreRequest2023_2 = createRequest(accountId, CompetentAuthorityEnum.ENGLAND, null, requestType, "COMPLETED",
+        Request dre2023Request2 = createRequest(accountId, CompetentAuthorityEnum.ENGLAND, null, requestType, "COMPLETED",
                 LocalDateTime.now(), requestMetadata);
 
         flushAndClear();
 
         List<Request> result = requestCustomRepository.findByRequestTypeAndResourceAndMetadataYear(MrtmRequestType.DOE, ResourceType.ACCOUNT, String.valueOf(accountId), year.getValue());
 
-        assertThat(result).containsExactlyInAnyOrder(dreRequest2023_1, dreRequest2023_2);
+        assertThat(result).containsExactlyInAnyOrder(dre2023Request1, dre2023Request2);
     }
 
     @Test
@@ -174,10 +186,10 @@ class RequestCustomRepositoryIT extends AbstractContainerBaseTest {
 
         RequestTaskType requestTaskType = createRequestTaskType(AER_APPLICATION_SUBMIT, requestType);
 
-        Request aerRequest2023_1 = createRequest(accountId, CompetentAuthorityEnum.ENGLAND, null, requestType, "IN_PROGRESS",
+        Request aer2023Request1 = createRequest(accountId, CompetentAuthorityEnum.ENGLAND, null, requestType, "IN_PROGRESS",
             LocalDateTime.now(), requestMetadata);
 
-        RequestTask aerRequestTask2023_1 = createRequestTask(aerRequest2023_1, requestTaskType);
+        RequestTask aer2023RequestTask1 = createRequestTask(aer2023Request1, requestTaskType, null);
 
         flushAndClear();
 
@@ -185,7 +197,7 @@ class RequestCustomRepositoryIT extends AbstractContainerBaseTest {
             MrtmRequestType.AER, ResourceType.ACCOUNT, String.valueOf(accountId), year.getValue());
 
         assertThat(result).isPresent();
-        assertThat(result.get()).isEqualTo(aerRequestTask2023_1);
+        assertThat(result).contains(aer2023RequestTask1);
     }
 
     @Test
@@ -204,10 +216,10 @@ class RequestCustomRepositoryIT extends AbstractContainerBaseTest {
 
         RequestTaskType requestTaskType = createRequestTaskType(AER_APPLICATION_SUBMIT, requestType);
 
-        Request aerRequest2023_1 = createRequest(accountId, CompetentAuthorityEnum.ENGLAND, null, requestType, "IN_PROGRESS",
+        Request aer2023Request1 = createRequest(accountId, CompetentAuthorityEnum.ENGLAND, null, requestType, "IN_PROGRESS",
             LocalDateTime.now(), requestMetadata);
 
-        createRequestTask(aerRequest2023_1, requestTaskType);
+        createRequestTask(aer2023Request1, requestTaskType, null);
 
         flushAndClear();
 
@@ -227,10 +239,10 @@ class RequestCustomRepositoryIT extends AbstractContainerBaseTest {
 
         RequestTaskType requestTaskType = createRequestTaskType(EMP_ISSUANCE_APPLICATION_SUBMIT, requestType);
 
-        Request empRequest2023_1 = createRequest(accountId, CompetentAuthorityEnum.ENGLAND, null, requestType, "IN_PROGRESS",
+        Request emp2023Request1 = createRequest(accountId, CompetentAuthorityEnum.ENGLAND, null, requestType, "IN_PROGRESS",
             LocalDateTime.now(), null);
 
-        RequestTask empRequestTask2023_1 = createRequestTask(empRequest2023_1, requestTaskType);
+        RequestTask emp2023RequestTask1 = createRequestTask(emp2023Request1, requestTaskType, null);
 
         flushAndClear();
 
@@ -238,7 +250,7 @@ class RequestCustomRepositoryIT extends AbstractContainerBaseTest {
             MrtmRequestType.EMP_ISSUANCE, ResourceType.ACCOUNT, String.valueOf(accountId));
 
         assertThat(result).isPresent();
-        assertThat(result.get()).isEqualTo(empRequestTask2023_1);
+        assertThat(result).contains(emp2023RequestTask1);
     }
 
     @Test
@@ -251,10 +263,10 @@ class RequestCustomRepositoryIT extends AbstractContainerBaseTest {
 
         RequestTaskType requestTaskType = createRequestTaskType(EMP_ISSUANCE_APPLICATION_SUBMIT, requestType);
 
-        Request empRequest2023_1 = createRequest(accountId, CompetentAuthorityEnum.ENGLAND, null, requestType, "IN_PROGRESS",
+        Request emp2023Request1 = createRequest(accountId, CompetentAuthorityEnum.ENGLAND, null, requestType, "IN_PROGRESS",
             LocalDateTime.now(), null);
 
-        createRequestTask(empRequest2023_1, requestTaskType);
+        createRequestTask(emp2023Request1, requestTaskType, null);
 
         flushAndClear();
 
@@ -262,6 +274,68 @@ class RequestCustomRepositoryIT extends AbstractContainerBaseTest {
             MrtmRequestType.EMP_ISSUANCE, ResourceType.ACCOUNT, String.valueOf(accountId));
 
         assertThat(result).isEmpty();
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void findPreviewFilesByRequestTaskId(boolean finalDocumentsGenerationInProgress) {
+        Long accountId = 1L;
+
+        RequestType requestType = createRequestType(MrtmRequestType.EMP_ISSUANCE, "descr1",
+            "processdef1", "REPORTING", false,
+            true, false, false, ResourceType.ACCOUNT);
+
+        RequestTaskType requestTaskType = createRequestTaskType(EMP_ISSUANCE_APPLICATION_SUBMIT, requestType);
+
+        Request emp2023Request1 = createRequest(accountId, CompetentAuthorityEnum.ENGLAND, null, requestType, "IN_PROGRESS",
+            LocalDateTime.now(), null);
+
+        Map<RequestGeneratedFileType, RequestTaskPreviewFileInfoDTO> previewFiles = Map.of(RequestGeneratedFileType.EMP,
+            RequestTaskPreviewFileInfoDTO.builder().status(RequestTaskPreviewFileStatus.IN_PROGRESS).build());
+        DocumentPreviewStatusResponseDTO expected = DocumentPreviewStatusResponseDTO.builder()
+            .previewFiles(previewFiles)
+            .finalDocumentsGenerationInProgress(finalDocumentsGenerationInProgress)
+            .finalDocumentsGenerationSuccessful(!finalDocumentsGenerationInProgress)
+            .build();
+        EmpIssuanceApplicationReviewRequestTaskPayload requestTaskPayload = EmpIssuanceApplicationReviewRequestTaskPayload.builder()
+            .payloadType(EMP_ISSUANCE_APPLICATION_REVIEW_PAYLOAD)
+            .previewFiles(previewFiles)
+            .finalDocumentsGenerationInProgress(finalDocumentsGenerationInProgress)
+            .finalDocumentsGenerationSuccessful(!finalDocumentsGenerationInProgress)
+            .build();
+        RequestTask requestTask = createRequestTask(emp2023Request1, requestTaskType, requestTaskPayload);
+
+        flushAndClear();
+
+        DocumentPreviewStatusResponseDTO actual = requestCustomRepository.findPreviewFilesByRequestTaskId(requestTask.getId());
+
+        assertThat(actual).isEqualTo(expected);
+    }
+
+    @Test
+    void findPreviewDocumentStatusByRequestTaskId_preview_files_is_null() {
+        Long accountId = 1L;
+
+        RequestType requestType = createRequestType(MrtmRequestType.EMP_ISSUANCE, "descr1",
+            "processdef1", "REPORTING", false,
+            true, false, false, ResourceType.ACCOUNT);
+
+        RequestTaskType requestTaskType = createRequestTaskType(EMP_ISSUANCE_APPLICATION_SUBMIT, requestType);
+
+        Request emp2023Request1 = createRequest(accountId, CompetentAuthorityEnum.ENGLAND, null, requestType, "IN_PROGRESS",
+            LocalDateTime.now(), null);
+        DocumentPreviewStatusResponseDTO expected = DocumentPreviewStatusResponseDTO.builder().build();
+
+        EmpIssuanceApplicationReviewRequestTaskPayload requestTaskPayload = EmpIssuanceApplicationReviewRequestTaskPayload.builder()
+            .payloadType(EMP_ISSUANCE_APPLICATION_REVIEW_PAYLOAD)
+            .build();
+        RequestTask requestTask = createRequestTask(emp2023Request1, requestTaskType, requestTaskPayload);
+
+        flushAndClear();
+
+        DocumentPreviewStatusResponseDTO result = requestCustomRepository.findPreviewFilesByRequestTaskId(requestTask.getId());
+
+        assertThat(result).isEqualTo(expected);
     }
 
     private RequestType createRequestType(String code, String description, String processDefinitionId,
@@ -312,9 +386,10 @@ class RequestCustomRepositoryIT extends AbstractContainerBaseTest {
         return request;
     }
 
-    private RequestTask createRequestTask(Request request, RequestTaskType type) {
+    private RequestTask createRequestTask(Request request, RequestTaskType type, RequestTaskPayload requestTaskPayload) {
         RequestTask requestTask = RequestTask.builder()
             .request(request)
+            .payload(requestTaskPayload)
             .type(type)
             .assignee("assignee")
             .startDate(LocalDateTime.now())

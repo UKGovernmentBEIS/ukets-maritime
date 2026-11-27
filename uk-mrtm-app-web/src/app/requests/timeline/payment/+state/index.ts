@@ -1,1 +1,1 @@
-export * from './payment.selecotrs';
+export * from './payment.selectors';

@@ -10,9 +10,6 @@ import { ABBREVIATIONS_SUB_TASK } from '@requests/common/emp/subtasks/abbreviati
 import { CONTROL_ACTIVITIES_SUB_TASK } from '@requests/common/emp/subtasks/control-activities';
 import { DATA_GAPS_SUB_TASK } from '@requests/common/emp/subtasks/data-gaps';
 import { EMISSION_SOURCES_SUB_TASK } from '@requests/common/emp/subtasks/emission-sources';
-import { GREENHOUSE_GAS_SUB_TASK } from '@requests/common/emp/subtasks/greenhouse-gas';
-import { MANAGEMENT_PROCEDURES_SUB_TASK } from '@requests/common/emp/subtasks/management-procedures';
-import { MANDATE_SUB_TASK } from '@requests/common/emp/subtasks/mandate';
 import {
   abbreviationsMap,
   additionalDocumentsMap,
@@ -25,7 +22,10 @@ import {
   managementProceduresMap,
   mandateMap,
   variationDetailsSubtaskMap,
-} from '@requests/common/emp/subtasks/subtask-list.map';
+} from '@requests/common/emp/subtasks/emp.subtask-map';
+import { GREENHOUSE_GAS_SUB_TASK } from '@requests/common/emp/subtasks/greenhouse-gas';
+import { MANAGEMENT_PROCEDURES_SUB_TASK } from '@requests/common/emp/subtasks/management-procedures';
+import { MANDATE_SUB_TASK } from '@requests/common/emp/subtasks/mandate';
 import { VARIATION_DETAILS_SUB_TASK } from '@requests/common/emp/subtasks/variation-details/variation-details.helper';
 import { ADDITIONAL_DOCUMENTS_SUB_TASK } from '@requests/common/utils/additional-documents';
 import { taskActionTypeToTitleMap } from '@shared/constants';

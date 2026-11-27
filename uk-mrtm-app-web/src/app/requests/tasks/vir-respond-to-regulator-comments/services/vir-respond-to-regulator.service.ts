@@ -8,7 +8,7 @@ import { VirSaveRespondToRegulatorCommentsRequestTaskActionPayload } from '@mrtm
 import { TaskService } from '@netz/common/forms';
 
 import { virRespondToRegulatorCommentsQuery } from '@requests/tasks/vir-respond-to-regulator-comments/+state';
-import { VirRespondToRegulatorApiService } from '@requests/tasks/vir-respond-to-regulator-comments/services/vir-respond-to-regulator.api-service';
+import { VirRespondToRegulatorApiService } from '@requests/tasks/vir-respond-to-regulator-comments/services/vir-respond-to-regulator-api.service';
 import { VirRespondToRegulatorCommentsTaskPayload } from '@requests/tasks/vir-respond-to-regulator-comments/vir-respond-to-regulator-comments.types';
 
 @Injectable()

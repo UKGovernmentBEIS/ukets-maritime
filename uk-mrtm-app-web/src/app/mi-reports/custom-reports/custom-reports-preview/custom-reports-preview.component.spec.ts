@@ -236,29 +236,16 @@ describe('CustomReportsPreviewComponent', () => {
   });
 
   describe('toggleFavourites', () => {
-    const createEvent = () => {
-      const event = new MouseEvent('click');
-      vi.spyOn(event, 'stopPropagation');
-      vi.spyOn(event, 'preventDefault');
-      return event;
-    };
-
     it('should add the report to favourites and update the signal', async () => {
-      const event = createEvent();
-
-      (component as any).toggleFavourites(event, true);
+      (component as any).toggleFavourites(true);
       await fixture.whenStable();
 
-      expect(event.stopPropagation).toHaveBeenCalled();
-      expect(event.preventDefault).toHaveBeenCalled();
       expect(service.addMiReportUserDefinedAsFavourite).toHaveBeenCalledWith(customReport.id);
       expect((component as any).favourite()).toBe(true);
     });
 
     it('should remove the report from favourites and update the signal', async () => {
-      const event = createEvent();
-
-      (component as any).toggleFavourites(event, false);
+      (component as any).toggleFavourites(false);
       await fixture.whenStable();
 
       expect(service.removeMiReportUserDefinedFromFavourites).toHaveBeenCalledWith(customReport.id);

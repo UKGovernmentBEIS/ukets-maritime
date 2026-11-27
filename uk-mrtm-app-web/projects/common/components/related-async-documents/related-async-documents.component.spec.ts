@@ -3,9 +3,10 @@ import { ActivatedRoute, provideRouter } from '@angular/router';
 
 import { of, throwError } from 'rxjs';
 
-import { DocumentPreviewService, RequestTaskItemDTO, TasksService } from '@mrtm/api';
+import { DocumentPreviewService, RequestTaskItemDTO } from '@mrtm/api';
 
 import { AuthStore } from '@netz/common/auth';
+import { ConfigStore } from '@netz/common/config';
 import { RequestTaskStore } from '@netz/common/store';
 import { ActivatedRouteStub, BasePage, mockClass } from '@netz/common/testing';
 
@@ -21,7 +22,6 @@ describe('RelatedAsyncDocumentsComponent', () => {
   let store: AuthStore;
   let requestTaskStore: RequestTaskStore;
   let feedbackBannerStore: FeedbackBannerStore;
-  let tasksService: TasksService;
   let documentPreviewService: DocumentPreviewService;
   let page: Page;
 
@@ -66,11 +66,19 @@ describe('RelatedAsyncDocumentsComponent', () => {
 
   class Page extends BasePage<RelatedAsyncDocumentsComponent> {
     get links() {
-      return this.queryAll<HTMLAnchorElement>('li a, li span');
+      return this.queryAll<HTMLElement>('li a, li span, li button');
     }
 
     get loadingSpinner() {
       return this.query('netz-loading-spinner');
+    }
+
+    get insetText() {
+      return this.query<HTMLDivElement>('.govuk-inset-text');
+    }
+
+    get updateStatusButton() {
+      return this.query<HTMLButtonElement>('button.link-button');
     }
   }
 
@@ -81,10 +89,6 @@ describe('RelatedAsyncDocumentsComponent', () => {
         {
           provide: ActivatedRoute,
           useValue: new ActivatedRouteStub(),
-        },
-        {
-          provide: TasksService,
-          useValue: mockClass(TasksService),
         },
         {
           provide: DocumentPreviewService,
@@ -101,12 +105,15 @@ describe('RelatedAsyncDocumentsComponent', () => {
     requestTaskStore = TestBed.inject(RequestTaskStore);
     requestTaskStore.setRequestTaskItem(mockRequestTaskItem);
 
+    TestBed.inject(ConfigStore).setState({
+      properties: { documentPreviewPollingInterval: '30000', documentPreviewMaxPollAttempts: '60' },
+    });
+
     feedbackBannerStore = TestBed.inject(FeedbackBannerStore);
-    tasksService = TestBed.inject(TasksService);
     documentPreviewService = TestBed.inject(DocumentPreviewService);
     // default state has an IN_PROGRESS file, so every created component auto-starts polling;
-    // give the poll a benign response so stray timers never call .pipe on undefined
-    (tasksService.getTaskItemInfoById as Mock).mockReturnValue(of(null));
+    // give the status poll a benign response so stray timers never call .pipe on undefined
+    (documentPreviewService.getDocumentPreviewStatus as Mock).mockReturnValue(of(null));
 
     fixture = TestBed.createComponent(RelatedAsyncDocumentsComponent);
     fixture.componentRef.setInput('previewDocuments', mockPreviewAsyncDocuments);
@@ -154,22 +161,18 @@ describe('RelatedAsyncDocumentsComponent', () => {
     vi.useFakeTimers();
     fixture.detectChanges();
     (documentPreviewService.triggerAsyncDocumentGeneration as Mock).mockReturnValue(of({}));
-    (tasksService.getTaskItemInfoById as Mock).mockReturnValue(
+    (documentPreviewService.getDocumentPreviewStatus as Mock).mockReturnValue(
       of({
-        requestTask: {
-          payload: {
-            previewFiles: {
-              OFFICIAL_NOTICE: {
-                status: 'COMPLETED',
-                file: { uuid: '11111111-1111-4111-a111-111111111111', name: 'emp_variation_approved.pdf' },
-                createdDate: '2023-01-01T00:00:00Z',
-              },
-              EMP: {
-                file: { uuid: '22222222-2222-4222-a222-222222222222', name: 'UK-E-MA-00033 v6.pdf' },
-                status: 'COMPLETED',
-                createdDate: '2023-01-01T00:00:00Z',
-              },
-            },
+        previewFiles: {
+          OFFICIAL_NOTICE: {
+            status: 'COMPLETED',
+            file: { uuid: '11111111-1111-4111-a111-111111111111', name: 'emp_variation_approved.pdf' },
+            createdDate: '2023-01-01T00:00:00Z',
+          },
+          EMP: {
+            file: { uuid: '22222222-2222-4222-a222-222222222222', name: 'UK-E-MA-00033 v6.pdf' },
+            status: 'COMPLETED',
+            createdDate: '2023-01-01T00:00:00Z',
           },
         },
       }),
@@ -183,7 +186,7 @@ describe('RelatedAsyncDocumentsComponent', () => {
       decisionNotification: { operators: [], externalContacts: [], signatory: 'test-user-id' },
       documentType: 'EMP',
     });
-    expect(tasksService.getTaskItemInfoById).toHaveBeenCalledWith(1337);
+    expect(documentPreviewService.getDocumentPreviewStatus).toHaveBeenCalledWith(1337);
 
     fixture.detectChanges();
     expect(page.links.map((el) => el.textContent?.trim())).toEqual([
@@ -247,14 +250,10 @@ describe('RelatedAsyncDocumentsComponent', () => {
     fixture.detectChanges();
     const setInvalidFormSpy = vi.spyOn(feedbackBannerStore, 'setInvalidForm');
     (documentPreviewService.triggerAsyncDocumentGeneration as Mock).mockReturnValue(of({}));
-    (tasksService.getTaskItemInfoById as Mock).mockReturnValue(
+    (documentPreviewService.getDocumentPreviewStatus as Mock).mockReturnValue(
       of({
-        requestTask: {
-          payload: {
-            previewFiles: {
-              OFFICIAL_NOTICE: { status: 'FAILED' },
-            },
-          },
+        previewFiles: {
+          OFFICIAL_NOTICE: { status: 'FAILED' },
         },
       }),
     );
@@ -264,7 +263,7 @@ describe('RelatedAsyncDocumentsComponent', () => {
     vi.advanceTimersByTime(0);
     fixture.detectChanges();
 
-    expect(tasksService.getTaskItemInfoById).toHaveBeenCalledWith(1337);
+    expect(documentPreviewService.getDocumentPreviewStatus).toHaveBeenCalledWith(1337);
     expect(setInvalidFormSpy).toHaveBeenCalled();
     const form = setInvalidFormSpy.mock.calls.at(-1)[0];
     expect(form.errors).toEqual({
@@ -276,29 +275,21 @@ describe('RelatedAsyncDocumentsComponent', () => {
     vi.useFakeTimers();
     fixture.detectChanges();
     (documentPreviewService.triggerAsyncDocumentGeneration as Mock).mockReturnValue(of({}));
-    (tasksService.getTaskItemInfoById as Mock)
+    (documentPreviewService.getDocumentPreviewStatus as Mock)
       .mockReturnValueOnce(
         of({
-          requestTask: {
-            payload: {
-              previewFiles: {
-                OFFICIAL_NOTICE: { status: 'IN_PROGRESS' },
-              },
-            },
+          previewFiles: {
+            OFFICIAL_NOTICE: { status: 'IN_PROGRESS' },
           },
         }),
       )
       .mockReturnValueOnce(
         of({
-          requestTask: {
-            payload: {
-              previewFiles: {
-                OFFICIAL_NOTICE: {
-                  status: 'COMPLETED',
-                  file: { uuid: '11111111-1111-4111-a111-111111111111', name: 'emp_variation_approved.pdf' },
-                  createdDate: '2023-01-01T00:00:00Z',
-                },
-              },
+          previewFiles: {
+            OFFICIAL_NOTICE: {
+              status: 'COMPLETED',
+              file: { uuid: '11111111-1111-4111-a111-111111111111', name: 'emp_variation_approved.pdf' },
+              createdDate: '2023-01-01T00:00:00Z',
             },
           },
         }),
@@ -308,13 +299,98 @@ describe('RelatedAsyncDocumentsComponent', () => {
     generateBtn.click();
     vi.advanceTimersByTime(0);
 
-    expect(tasksService.getTaskItemInfoById).toHaveBeenCalledTimes(1);
+    expect(documentPreviewService.getDocumentPreviewStatus).toHaveBeenCalledTimes(1);
 
     vi.advanceTimersByTime(30000); // next poll
 
-    expect(tasksService.getTaskItemInfoById).toHaveBeenCalledTimes(2);
+    expect(documentPreviewService.getDocumentPreviewStatus).toHaveBeenCalledTimes(2);
 
     fixture.detectChanges();
     expect(page.links[0].textContent?.trim()).toEqual('Letter_preview.pdf');
+  });
+
+  describe('when generation outlasts the polling window', () => {
+    const inProgressResponse = {
+      previewFiles: { OFFICIAL_NOTICE: { status: 'IN_PROGRESS' } },
+    };
+
+    beforeEach(() => {
+      vi.useFakeTimers();
+      (documentPreviewService.getDocumentPreviewStatus as Mock).mockReturnValue(of(inProgressResponse));
+      fixture.detectChanges();
+      vi.advanceTimersByTime(59 * 30000); // all 60 poll attempts
+      fixture.detectChanges();
+    });
+
+    it('should replace the files with the timeout message and a refresh preview link', () => {
+      expect(documentPreviewService.getDocumentPreviewStatus).toHaveBeenCalledTimes(60);
+      expect(page.insetText.textContent).toContain('Refresh the document preview to show the latest version.');
+      expect(page.updateStatusButton.textContent.trim()).toEqual('Refresh preview');
+      expect(page.links).toEqual([]);
+    });
+
+    it('should stop polling once timed out', () => {
+      vi.advanceTimersByTime(5 * 30000);
+
+      expect(documentPreviewService.getDocumentPreviewStatus).toHaveBeenCalledTimes(60);
+    });
+
+    it('should check the status again and show the files when update status is selected', () => {
+      (documentPreviewService.getDocumentPreviewStatus as Mock).mockReturnValue(
+        of({
+          previewFiles: {
+            OFFICIAL_NOTICE: {
+              status: 'COMPLETED',
+              file: { uuid: '11111111-1111-4111-a111-111111111111', name: 'emp_variation_approved.pdf' },
+              createdDate: '2023-01-01T00:00:00Z',
+            },
+          },
+        }),
+      );
+
+      page.updateStatusButton.click();
+      vi.advanceTimersByTime(0);
+      fixture.detectChanges();
+
+      expect(documentPreviewService.getDocumentPreviewStatus).toHaveBeenCalledTimes(61);
+      expect(page.insetText).toBeNull();
+      expect(page.links[0].textContent.trim()).toEqual('Letter_preview.pdf');
+    });
+  });
+
+  describe('when polling is configured', () => {
+    const inProgressResponse = {
+      previewFiles: { OFFICIAL_NOTICE: { status: 'IN_PROGRESS' } },
+    };
+
+    beforeEach(() => {
+      vi.useFakeTimers();
+      (documentPreviewService.getDocumentPreviewStatus as Mock).mockReturnValue(of(inProgressResponse));
+    });
+
+    it('should poll using the configured interval and max attempts', () => {
+      TestBed.inject(ConfigStore).setState({
+        properties: { documentPreviewPollingInterval: '1000', documentPreviewMaxPollAttempts: '3' },
+      });
+      fixture.detectChanges();
+
+      vi.advanceTimersByTime(1000);
+      expect(documentPreviewService.getDocumentPreviewStatus).toHaveBeenCalledTimes(2);
+
+      vi.advanceTimersByTime(5 * 1000);
+      fixture.detectChanges();
+      expect(documentPreviewService.getDocumentPreviewStatus).toHaveBeenCalledTimes(3);
+      expect(page.insetText.textContent).toContain('Refresh the document preview to show the latest version.');
+    });
+  });
+
+  it('should not show the timeout message when polling stops on a request error', () => {
+    vi.useFakeTimers();
+    (documentPreviewService.getDocumentPreviewStatus as Mock).mockReturnValue(throwError(() => new Error('Error')));
+    fixture.detectChanges();
+    vi.advanceTimersByTime(0);
+    fixture.detectChanges();
+
+    expect(page.insetText).toBeNull();
   });
 });

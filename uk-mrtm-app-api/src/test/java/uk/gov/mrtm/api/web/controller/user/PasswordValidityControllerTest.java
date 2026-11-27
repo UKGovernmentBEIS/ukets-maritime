@@ -23,7 +23,6 @@ import uk.gov.netz.api.security.AppSecurityComponent;
 import uk.gov.netz.api.security.AuthorizationAspectUserResolver;
 import uk.gov.netz.api.security.AuthorizedAspect;
 import uk.gov.netz.api.security.AuthorizedRoleAspect;
-import uk.gov.netz.api.user.core.domain.dto.EmailDTO;
 import uk.gov.netz.api.user.core.domain.dto.PasswordValidationRequestDTO;
 import uk.gov.netz.api.user.core.domain.dto.PasswordValidationResponseDTO;
 import uk.gov.netz.api.user.core.domain.dto.validation.PasswordPolicyValidityService;

@@ -6,7 +6,7 @@ import { RequestActionStore } from '@netz/common/store';
 import { ActivatedRouteStub, BasePage } from '@netz/common/testing';
 
 import { actionProviders } from '@requests/common/action.providers';
-import { greenhouseGasMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { greenhouseGasMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { mockSubmittedStateBuild } from '@requests/common/emp/testing/emp-action-data.mock';
 import { mockGreenhouseGas } from '@requests/common/emp/testing/emp-data.mock';
 import { GreenhouseGasSubmittedComponent } from '@requests/timeline/emp-submitted/subtasks/greenhouse-gas';

@@ -9,7 +9,7 @@ import {
   EmissionSourcesWizardStep,
 } from '@requests/common/emp/subtasks/emission-sources/emission-sources.helper';
 
-export class EmissionSourceFlowManager extends WizardFlowManager {
+export class EmissionSourcesFlowManager extends WizardFlowManager {
   override subtask: keyof EmissionsMonitoringPlan = EMISSION_SOURCES_SUB_TASK;
 
   nextStepPath(currentStep: string): Observable<string> {

@@ -24,17 +24,17 @@ import { getYearFromRequestId } from '@netz/common/utils';
 
 import { timelineCommonQuery } from '@requests/common';
 import { AerVerifierDetails } from '@requests/common/aer/aer.types';
-import { complianceMonitoringReportingMap } from '@requests/common/aer/subtasks/compliance-monitoring-reporting/compliance-monitoring-reporting-subtask-list.map';
-import { dataGapsMethodologiesMap } from '@requests/common/aer/subtasks/data-gaps-methodologies/data-gaps-methodologies-subtask-list.map';
-import { etsComplianceRulesMap } from '@requests/common/aer/subtasks/ets-compliance-rules/ets-compliance-rules-subtask-list.map';
-import { materialityLevelMap } from '@requests/common/aer/subtasks/materiality-level/materiality-level-subtask-list.map';
-import { opinionStatementMap } from '@requests/common/aer/subtasks/opinion-statement/opinion-statement-subtask-list.map';
-import { overallVerificationDecisionMap } from '@requests/common/aer/subtasks/overall-verification-decision/overall-verification-decision-subtask-list.map';
-import { recommendedImprovementsMap } from '@requests/common/aer/subtasks/recommended-improvements/recommended-improvements-subtask-list.map';
-import { uncorrectedMisstatementsMap } from '@requests/common/aer/subtasks/uncorrected-misstatements/uncorrected-misstatements-subtask-list.map';
-import { uncorrectedNonCompliancesMap } from '@requests/common/aer/subtasks/uncorrected-non-compliances/uncorrected-non-compliances-subtask-list.map';
-import { uncorrectedNonConformitiesMap } from '@requests/common/aer/subtasks/uncorrected-non-conformities/uncorrected-non-conformities-subtask-list.map';
-import { verifierDetailsMap } from '@requests/common/aer/subtasks/verifier-details/verifier-details-subtask-list.map';
+import { complianceMonitoringReportingMap } from '@requests/common/aer/subtasks/compliance-monitoring-reporting/compliance-monitoring-reporting.subtask-map';
+import { dataGapsMethodologiesMap } from '@requests/common/aer/subtasks/data-gaps-methodologies/data-gaps-methodologies.subtask-map';
+import { etsComplianceRulesMap } from '@requests/common/aer/subtasks/ets-compliance-rules/ets-compliance-rules.subtask-map';
+import { materialityLevelMap } from '@requests/common/aer/subtasks/materiality-level/materiality-level.subtask-map';
+import { opinionStatementMap } from '@requests/common/aer/subtasks/opinion-statement/opinion-statement.subtask-map';
+import { overallVerificationDecisionMap } from '@requests/common/aer/subtasks/overall-verification-decision/overall-verification-decision.subtask-map';
+import { recommendedImprovementsMap } from '@requests/common/aer/subtasks/recommended-improvements/recommended-improvements.subtask-map';
+import { uncorrectedMisstatementsMap } from '@requests/common/aer/subtasks/uncorrected-misstatements/uncorrected-misstatements.subtask-map';
+import { uncorrectedNonCompliancesMap } from '@requests/common/aer/subtasks/uncorrected-non-compliances/uncorrected-non-compliances.subtask-map';
+import { uncorrectedNonConformitiesMap } from '@requests/common/aer/subtasks/uncorrected-non-conformities/uncorrected-non-conformities.subtask-map';
+import { verifierDetailsMap } from '@requests/common/aer/subtasks/verifier-details/verifier-details.subtask-map';
 import { aerTimelineCommonQuery } from '@requests/common/timeline/aer-common';
 import { AerSubmittedReportComponent } from '@requests/common/timeline/components/aer-submitted-report';
 import {

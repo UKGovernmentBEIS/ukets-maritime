@@ -6,7 +6,7 @@ import {
   canActivateDataGapsSummary,
   DataGapsWizardStep,
 } from '@requests/common/emp/subtasks/data-gaps';
-import { dataGapsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { dataGapsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { backlinkResolver } from '@requests/common/task-navigation';
 
 export const DATA_GAPS_ROUTES: Routes = [

@@ -1,1 +1,1 @@
-export * from './vir-wait-for-review-task-content';
+export * from './vir-wait-for-review.task-content';

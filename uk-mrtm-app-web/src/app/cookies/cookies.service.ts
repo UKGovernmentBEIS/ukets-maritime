@@ -1,9 +1,10 @@
-import { Service } from '@angular/core';
+import { DOCUMENT, inject, Service } from '@angular/core';
 
 import { BehaviorSubject } from 'rxjs';
 
 @Service()
 export class CookiesService {
+  private readonly document = inject(DOCUMENT);
   private PREFERENCES_SET_COOKIE = 'uk_pmrv_cookies_preferences_set';
   private COOKIES_POLICY = 'uk_pmrv_cookies_policy';
   accepted$ = new BehaviorSubject(this.accepted());
@@ -54,7 +55,7 @@ export class CookiesService {
 
   getCookie(name) {
     const cookieName = name + '=';
-    const cookieValue = document.cookie.split(';');
+    const cookieValue = this.document.cookie.split(';');
     for (const cookie of cookieValue) {
       let c = cookie;
       while (c.charAt(0) === ' ') {
@@ -93,7 +94,7 @@ export class CookiesService {
         updatedCookie += '=' + optionValue;
       }
     });
-    document.cookie = updatedCookie;
+    this.document.cookie = updatedCookie;
   }
 
   hasAnalyticsConsent(): boolean {

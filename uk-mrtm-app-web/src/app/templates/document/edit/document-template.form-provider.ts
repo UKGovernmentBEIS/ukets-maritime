@@ -11,7 +11,7 @@ import { FileUploadEvent } from '@shared/types';
 
 export const DOCUMENT_TEMPLATE_FORM = new InjectionToken<UntypedFormGroup>('Document Template Form');
 
-export const DocumentTemplateFormProvider = {
+export const documentTemplateFormProvider = {
   provide: DOCUMENT_TEMPLATE_FORM,
   deps: [UntypedFormBuilder, ActivatedRoute, FileUploadService, DocumentTemplateFilesService],
   useFactory: (fb: UntypedFormBuilder, route: ActivatedRoute) => {

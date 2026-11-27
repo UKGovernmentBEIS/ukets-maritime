@@ -53,7 +53,7 @@ public class ReportableEmissionsService {
                         .isFromRegulator(isFromRegulator)
                         .build();
 
-        return saveReportableEmissions(reportableEmissionsSaveParams);
+        return this.saveReportableEmissions(reportableEmissionsSaveParams);
     }
 
     public AerTotalReportableEmissions calculateTotalReportableEmissions(AerContainer aerContainer) {

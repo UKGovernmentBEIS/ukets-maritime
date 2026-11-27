@@ -37,7 +37,7 @@ class AerEmissionsReductionDataTest {
     void test_aerPortDetails(int violationsSize, boolean isInvalid, AerPortDetails shipDetails, String errorMessage) {
         final Set<ConstraintViolation<AerPortDetails>> violations = validator.validate(shipDetails);
 
-        assertThat(violations.size()).isEqualTo(violationsSize);
+        assertThat(violations).hasSize(violationsSize);
         assertEquals(isInvalid, violations.stream().map(ConstraintViolation::getMessage)
             .collect(Collectors.toSet())
             .contains(errorMessage));
@@ -80,7 +80,7 @@ class AerEmissionsReductionDataTest {
     void test_aerVoyageDetails(int violationsSize, boolean isInvalid, AerVoyageDetails shipDetails) {
         final Set<ConstraintViolation<AerVoyageDetails>> violations = validator.validate(shipDetails);
 
-        assertThat(violations.size()).isEqualTo(violationsSize);
+        assertThat(violations).hasSize(violationsSize);
         assertEquals(isInvalid, violations.stream().map(ConstraintViolation::getMessage)
             .collect(Collectors.toSet())
             .contains("{aer.voyage.details.arrival.and.departure.invalid}"));

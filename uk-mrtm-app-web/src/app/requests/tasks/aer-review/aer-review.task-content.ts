@@ -5,7 +5,7 @@ import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 
 import { TaskItemStatus } from '@requests/common';
 import { aerCommonQuery } from '@requests/common/aer/+state';
-import { reportingObligationMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
+import { reportingObligationMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import {
   REPORTING_OBLIGATION_SUB_TASK,
   REPORTING_OBLIGATION_SUB_TASK_PATH,

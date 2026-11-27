@@ -29,7 +29,7 @@ import {
   SECTIONS_COMPLETED_SELECTOR,
   SUBTASKS_AFFECTED_BY_IMPORT,
   SUCCESS_MESSAGES,
-} from '@requests/common/third-party-data-provider/third-party-data-provider.const';
+} from '@requests/common/third-party-data-provider/third-party-data-provider.constants';
 import { isAer, isNil } from '@shared/utils';
 
 @Component({

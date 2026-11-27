@@ -12,7 +12,7 @@ import { EmissionsWizardStep } from '@requests/common/emp/subtasks/emissions/emi
 import { TaskItemStatus } from '@requests/common/task-item-status';
 import { isNil } from '@shared/utils';
 
-export class BasicShipDetailPayloadMutator extends PayloadMutator {
+export class BasicShipDetailsPayloadMutator extends PayloadMutator {
   subtask = EMISSIONS_SUB_TASK;
   step = EmissionsWizardStep.BASIC_DETAILS;
 

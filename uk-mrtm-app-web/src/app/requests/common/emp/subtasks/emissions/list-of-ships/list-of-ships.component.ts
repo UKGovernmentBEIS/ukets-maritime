@@ -16,7 +16,7 @@ import { TaskItemStatus } from '@requests/common';
 import { ListOfShipsTableComponent } from '@requests/common/components/emissions';
 import { empCommonQuery } from '@requests/common/emp/+state';
 import { EmissionsWizardStep } from '@requests/common/emp/subtasks/emissions/emissions.helpers';
-import { emissionsSubTasksMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { emissionsSubTasksMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { MultiSelectedItem } from '@shared/components';
 import { ShipEmissionTableListItem } from '@shared/types';
 

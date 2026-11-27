@@ -37,13 +37,13 @@ public class RegulatorNoticeResponseHandler {
     private final RegistryIntegrationEmailProperties emailProperties;
     private final NotifyRegistryEmailService notifyRegistryEmailService;
 
-    private final static List<IntegrationEventError> INFO_ERRORS = List.of(
+    private static final List<IntegrationEventError> INFO_ERRORS = List.of(
         IntegrationEventError.ERROR_0601,
         IntegrationEventError.ERROR_0602,
         IntegrationEventError.ERROR_0604,
         IntegrationEventError.ERROR_0605
     );
-    private final static List<IntegrationEventError> ACTION_ERRORS = List.of(
+    private static final List<IntegrationEventError> ACTION_ERRORS = List.of(
         IntegrationEventError.ERROR_0603
     );
 

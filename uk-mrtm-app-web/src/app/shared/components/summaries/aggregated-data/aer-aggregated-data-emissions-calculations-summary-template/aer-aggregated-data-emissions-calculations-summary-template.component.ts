@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 
 import { GovukTableColumn, TableComponent } from '@netz/govuk-components';
 
-import { provideAggregatedDataEmissionsSummaryColumns } from '@shared/components/summaries/aggregated-data/aer-aggregated-data-emissions-calculations-summary-template/aer-aggregated-data-emissions-calculations-summary-template.consts';
+import { provideAggregatedDataEmissionsSummaryColumns } from '@shared/components/summaries/aggregated-data/aer-aggregated-data-emissions-calculations-summary-template/aer-aggregated-data-emissions-calculations-summary-template.constants';
 import { BigNumberPipe } from '@shared/pipes';
 import { AerAggregatedDataEmissionDto } from '@shared/types';
 

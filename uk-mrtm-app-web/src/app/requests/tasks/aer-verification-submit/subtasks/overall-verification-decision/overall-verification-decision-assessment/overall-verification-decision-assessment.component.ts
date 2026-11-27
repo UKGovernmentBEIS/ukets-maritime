@@ -16,7 +16,7 @@ import {
   OverallVerificationDecisionStep,
 } from '@requests/common/aer';
 import { AerVerificationSubmitTaskPayload } from '@requests/common/aer/aer.types';
-import { overallVerificationDecisionAssessmentProvider } from '@requests/tasks/aer-verification-submit/subtasks/overall-verification-decision/overall-verification-decision-assessment/overall-verification-decision-assessment.form-provider';
+import { overallVerificationDecisionAssessmentFormProvider } from '@requests/tasks/aer-verification-submit/subtasks/overall-verification-decision/overall-verification-decision-assessment/overall-verification-decision-assessment.form-provider';
 import { WizardStepComponent } from '@shared/components';
 import { OverallVerificationDecisionPipe } from '@shared/pipes';
 
@@ -31,7 +31,7 @@ import { OverallVerificationDecisionPipe } from '@shared/pipes';
   ],
   standalone: true,
   templateUrl: './overall-verification-decision-assessment.component.html',
-  providers: [overallVerificationDecisionAssessmentProvider],
+  providers: [overallVerificationDecisionAssessmentFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OverallVerificationDecisionAssessmentComponent {

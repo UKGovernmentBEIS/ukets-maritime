@@ -10,9 +10,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.mockito.junit.jupiter.MockitoExtension;
-import uk.gov.mrtm.api.workflow.request.feedback.domain.aer.submit.AerFeedbackCompletionMethod;
-import uk.gov.mrtm.api.workflow.request.feedback.domain.aer.submit.AerFeedbackReviewGroups;
-import uk.gov.mrtm.api.workflow.request.feedback.domain.aer.submit.AerSubmitRequestFeedbackPayload;
 import uk.gov.mrtm.api.workflow.request.feedback.domain.common.FeedbackEaseRating;
 
 import java.util.Set;

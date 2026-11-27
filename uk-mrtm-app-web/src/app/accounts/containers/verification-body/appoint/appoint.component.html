@@ -5,22 +5,43 @@
     <mrtm-confirmation [verificationAccount]="appointedAccount.text" />
   }
 } @else {
+  @let currentVerificationBody = currentVerificationBody$ | async;
   @if (isSummaryDisplayed$ | async) {
     <govuk-error-summary [form]="form" />
   }
-  <netz-page-heading size="xl">
-    {{ (currentVerificationBody$ | async) ? 'Replace a verifier' : 'Appoint a verifier' }}
+  <netz-page-heading size="l">
+    {{ currentVerificationBody ? 'Replace or remove a verifier' : 'Appoint a verifier' }}
   </netz-page-heading>
 
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <p class="govuk-body">
-        Appointing a verifier will grant personnel at the verifier organisation read-only access to your account.
-      </p>
-      <p class="govuk-body">
-        This is useful for the verifier to prepare in advance to undertake the necessary tasks involved with reviewing
-        and verifying your Annual Emissions report (AER).
-      </p>
+      @if (currentVerificationBody) {
+        <p class="govuk-body">You can replace or remove the verification body assigned to your account at any time.</p>
+        <h2 class="govuk-heading-m">Replacing a verifier</h2>
+        <p class="govuk-body">
+          Select the verification body you want to appoint from the list, then select
+          <strong>Submit</strong>
+          .
+        </p>
+        <p class="govuk-body">
+          Appointing a verifier will grant personnel at the verifier organisation read-only access to your account. This
+          will help the verifier prepare to review and verify your annual emissions report.
+        </p>
+        <h2 class="govuk-heading-m">Removing a verifier</h2>
+        <p class="govuk-body govuk-!-margin-bottom-6">
+          Select
+          <strong>Remove verifier</strong>
+          from the verification body list, then select
+          <strong>Submit</strong>
+          .
+        </p>
+      } @else {
+        <p class="govuk-body">
+          Appointing a verifier will grant personnel at the verifier organisation read-only access to your account.
+        </p>
+        <p class="govuk-body">This will help the verifier prepare to review and verify your annual emissions report.</p>
+        <p class="govuk-body">You can replace or remove a verifier at any time.</p>
+      }
 
       <form (ngSubmit)="onSubmit()" [formGroup]="form">
         <div

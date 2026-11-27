@@ -16,7 +16,7 @@ import { emissionsShipSubtaskMap } from '@requests/common/components/emissions';
 import { basicShipDetailsFormProvider } from '@requests/common/components/emissions/basic-ship-details/basic-ship-details.form-provider';
 import { BASIC_SHIP_DETAILS_STEP } from '@requests/common/components/emissions/basic-ship-details/basic-ship-details.helpers';
 import { EMISSIONS_SUB_TASK } from '@requests/common/components/emissions/emissions.helpers';
-import { emissionsSubtaskMap } from '@requests/common/components/emissions/emissions-subtask-list.map';
+import { emissionsSubtaskMap } from '@requests/common/components/emissions/emissions.subtask-map';
 import { ShipStepTitlePipe } from '@requests/common/components/emissions/pipes';
 import { ReturnToShipsListTableComponent } from '@requests/common/components/emissions/return-to-ships-list-table';
 import { TASK_FORM } from '@requests/common/task-form.token';

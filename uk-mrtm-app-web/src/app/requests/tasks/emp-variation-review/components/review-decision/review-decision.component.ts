@@ -18,7 +18,7 @@ import { ReviewDecisionFormModel } from '@requests/tasks/emp-variation-review/co
 import {
   createAnotherRequiredChange,
   createAnotherVariationSchedule,
-} from '@requests/tasks/emp-variation-review/components/review-decision/review-emp-subtask-decision-form.provider';
+} from '@requests/tasks/emp-variation-review/components/review-decision/review-emp-subtask-decision-form.form-provider';
 import { MultipleFileInputComponent } from '@shared/components';
 import { existingControlContainer } from '@shared/providers';
 import { RequestTaskFileService } from '@shared/services';

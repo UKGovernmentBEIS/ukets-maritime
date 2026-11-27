@@ -300,13 +300,13 @@ class EmpEmissionsValidatorTest {
             .containsExactlyInAnyOrder(Set.of(EMISSION_SOURCES_NAME_3).toArray());
     }
 
-    private EmissionsMonitoringPlanContainer createEmpContainer(EmpEmissions NEW) {
+    private EmissionsMonitoringPlanContainer createEmpContainer(EmpEmissions emissions) {
         return EmissionsMonitoringPlanContainer
             .builder()
             .emissionsMonitoringPlan(
                 EmissionsMonitoringPlan
                     .builder()
-                    .emissions(NEW)
+                    .emissions(emissions)
                     .build()
             )
             .build();

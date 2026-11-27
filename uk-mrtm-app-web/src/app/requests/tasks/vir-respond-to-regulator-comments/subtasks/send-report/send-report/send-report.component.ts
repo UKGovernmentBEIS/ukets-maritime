@@ -6,8 +6,8 @@ import { PendingButtonDirective } from '@netz/common/directives';
 import { TaskService } from '@netz/common/forms';
 import { ButtonDirective, WarningTextComponent } from '@netz/govuk-components';
 
-import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
 import { VirRespondToRegulatorService } from '@requests/tasks/vir-respond-to-regulator-comments/services';
+import { VirRespondToRegulatorCommentsTaskPayload } from '@requests/tasks/vir-respond-to-regulator-comments/vir-respond-to-regulator-comments.types';
 
 @Component({
   selector: 'mrtm-send-report',
@@ -24,7 +24,7 @@ import { VirRespondToRegulatorService } from '@requests/tasks/vir-respond-to-reg
 })
 export class SendReportComponent {
   private readonly service: VirRespondToRegulatorService = inject(
-    TaskService<AerSubmitTaskPayload>,
+    TaskService<VirRespondToRegulatorCommentsTaskPayload>,
   ) as VirRespondToRegulatorService;
   private readonly router: Router = inject(Router);
   private readonly activatedRoute: ActivatedRoute = inject(ActivatedRoute);

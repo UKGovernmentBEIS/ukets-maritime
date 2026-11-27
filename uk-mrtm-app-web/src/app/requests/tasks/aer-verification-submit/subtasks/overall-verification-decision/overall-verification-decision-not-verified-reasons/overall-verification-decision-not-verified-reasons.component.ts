@@ -19,7 +19,7 @@ import {
   OverallVerificationDecisionStep,
 } from '@requests/common/aer';
 import { AerVerificationSubmitTaskPayload } from '@requests/common/aer/aer.types';
-import { overallVerificationDecisionNotVerifiedReasonsProvider } from '@requests/tasks/aer-verification-submit/subtasks/overall-verification-decision/overall-verification-decision-not-verified-reasons/overall-verification-decision-not-verified-reasons.form-provider';
+import { overallVerificationDecisionNotVerifiedReasonsFormProvider } from '@requests/tasks/aer-verification-submit/subtasks/overall-verification-decision/overall-verification-decision-not-verified-reasons/overall-verification-decision-not-verified-reasons.form-provider';
 import { WizardStepComponent } from '@shared/components';
 import { NotVerifiedReasonTypePipe } from '@shared/pipes';
 
@@ -36,7 +36,7 @@ import { NotVerifiedReasonTypePipe } from '@shared/pipes';
   ],
   standalone: true,
   templateUrl: './overall-verification-decision-not-verified-reasons.component.html',
-  providers: [overallVerificationDecisionNotVerifiedReasonsProvider],
+  providers: [overallVerificationDecisionNotVerifiedReasonsFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OverallVerificationDecisionNotVerifiedReasonsComponent {

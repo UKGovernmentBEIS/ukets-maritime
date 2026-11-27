@@ -11,7 +11,7 @@ import { ButtonDirective } from '@netz/govuk-components';
 
 import { empCommonQuery, empReviewQuery } from '@requests/common/emp/+state';
 import { rfiQuery } from '@requests/common/emp/request-for-information/+state';
-import { RfiWizardSteps } from '@requests/common/emp/request-for-information/request-for-information.consts';
+import { RfiWizardSteps } from '@requests/common/emp/request-for-information/request-for-information.constants';
 import {
   RequestForInformationApiService,
   RequestForInformationStore,

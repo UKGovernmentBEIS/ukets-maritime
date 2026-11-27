@@ -16,7 +16,7 @@ import { EmissionsWizardStep } from '@requests/common/emp/subtasks/emissions/emi
 import { TaskItemStatus } from '@requests/common/task-item-status';
 import { isNil } from '@shared/utils';
 
-export class EmissionSourcesAndFuelTypesUsedPayloadMutator extends PayloadMutator {
+export class EmissionSourcesAndFuelTypesUsedFormPayloadMutator extends PayloadMutator {
   subtask = EMISSIONS_SUB_TASK;
   step = EmissionsWizardStep.EMISSION_SOURCES_FORM;
 

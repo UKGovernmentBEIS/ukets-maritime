@@ -4,7 +4,7 @@ import {
   canActivateAerAdditionalDocumentsStep,
   canActivateAerAdditionalDocumentsSummary,
 } from '@requests/common/aer/subtasks/aer-additional-documents/aer-additional-documents.guard';
-import { aerAdditionalDocumentsMap } from '@requests/common/aer/subtasks/aer-additional-documents/aer-additional-documents-subtasks-list.map';
+import { aerAdditionalDocumentsMap } from '@requests/common/aer/subtasks/aer-additional-documents/aer-additional-documents.subtask-map';
 import { backlinkResolver } from '@requests/common/task-navigation';
 import { AdditionalDocumentsWizardStep } from '@requests/common/utils/additional-documents/additional-documents.helper';
 

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { NON_COMPLIANCE_CLOSE_SUCCESS_MESSAGE_PATH } from '@requests/common/non-compliance/non-compliance-close/non-compliance-close.const';
+import { NON_COMPLIANCE_CLOSE_SUCCESS_MESSAGE_PATH } from '@requests/common/non-compliance/non-compliance-close/non-compliance-close.constants';
 import { NonComplianceCloseService } from '@requests/common/non-compliance/non-compliance-close/non-compliance-close.service';
 
 export const NON_COMPLIANCE_CLOSE_ROUTES: Routes = [

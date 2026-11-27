@@ -14,7 +14,6 @@ import uk.gov.mrtm.api.web.orchestrator.authorization.dto.RegulatorUsersAuthorit
 import uk.gov.mrtm.api.web.orchestrator.authorization.transform.RegulatorUserAuthorityInfoMapper;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor

@@ -8,7 +8,7 @@ import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 import { RadioComponent, RadioOptionComponent } from '@netz/govuk-components';
 
 import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
-import { aerAdditionalDocumentsMap } from '@requests/common/aer/subtasks/aer-additional-documents/aer-additional-documents-subtasks-list.map';
+import { aerAdditionalDocumentsMap } from '@requests/common/aer/subtasks/aer-additional-documents/aer-additional-documents.subtask-map';
 import { aerAdditionalDocumentsUploadFormProvider } from '@requests/common/aer/subtasks/aer-additional-documents/aer-additional-documents-upload/aer-additional-documents-upload.form-provider';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import {

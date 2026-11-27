@@ -13,7 +13,7 @@ import {
 } from '@netz/govuk-components';
 
 import { ComplianceMonitoringReportingStep } from '@requests/common/aer/subtasks/compliance-monitoring-reporting/compliance-monitoring-reporting.helpers';
-import { complianceMonitoringReportingMap } from '@requests/common/aer/subtasks/compliance-monitoring-reporting/compliance-monitoring-reporting-subtask-list.map';
+import { complianceMonitoringReportingMap } from '@requests/common/aer/subtasks/compliance-monitoring-reporting/compliance-monitoring-reporting.subtask-map';
 import { NotProvidedDirective } from '@shared/directives';
 import { ComplianceToTextPipe } from '@shared/pipes';
 

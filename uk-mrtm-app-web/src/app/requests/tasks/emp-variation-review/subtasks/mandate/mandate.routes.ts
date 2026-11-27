@@ -1,5 +1,6 @@
 import { Route } from '@angular/router';
 
+import { mandateMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   MANDATE_REGISTERED_OWNER_FORM_MODE,
   MANDATE_REGISTERED_OWNER_PARAM,
@@ -10,7 +11,6 @@ import {
   canActivateMandateStep,
   canActivateRegisteredOwners,
 } from '@requests/common/emp/subtasks/mandate/mandate.guard';
-import { mandateMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { backlinkResolver } from '@requests/common/task-navigation';
 import { canActivateMandateSummary } from '@requests/tasks/emp-variation-review/subtasks/mandate/mandate.guard';
 

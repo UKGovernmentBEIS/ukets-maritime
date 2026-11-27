@@ -16,8 +16,8 @@ import {
   empVariationReviewQuery,
 } from '@requests/common/emp/+state';
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
+import { greenhouseGasMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { GREENHOUSE_GAS_SUB_TASK, GreenhouseGasWizardStep } from '@requests/common/emp/subtasks/greenhouse-gas';
-import { greenhouseGasMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { GreenhousesSummaryTemplateComponent, ReviewDecisionSummaryTemplateComponent } from '@shared/components';
 import { VariationRegulatorDecisionPartialSummaryTemplateComponent } from '@shared/components/summaries/variation-regulator-decision-partial-summary-template';
 import { EmpVariationReviewDecisionDto, SubTaskListMap } from '@shared/types';

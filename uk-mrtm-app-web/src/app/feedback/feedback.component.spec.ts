@@ -8,6 +8,7 @@ import { UsersService } from '@mrtm/api';
 import { ActivatedRouteStub, BasePage, MockType } from '@netz/common/testing';
 
 import { FeedbackComponent } from '@feedback/feedback.component';
+import { ServiceFeedbackLinkService } from '@shared/services';
 
 describe('FeedbackComponent', () => {
   let component: FeedbackComponent;
@@ -96,6 +97,16 @@ describe('FeedbackComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should hide the service feedback link until destroyed', () => {
+    const serviceFeedbackLinkService = TestBed.inject(ServiceFeedbackLinkService);
+
+    expect(serviceFeedbackLinkService.isVisible()).toBe(false);
+
+    fixture.destroy();
+
+    expect(serviceFeedbackLinkService.isVisible()).toBe(true);
+  });
+
   it('should send feedback form', () => {
     const navigateSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
 
@@ -141,6 +152,7 @@ describe('FeedbackComponent', () => {
     expect(page.errorSummary).toBeFalsy();
     expect(usersService.provideUserFeedback).toHaveBeenCalledTimes(1);
     expect(usersService.provideUserFeedback).toHaveBeenCalledWith({
+      payloadType: 'SERVICE_REVIEW_PAYLOAD',
       userRegistrationRate: 'VERY_DISSATISFIED',
       userRegistrationRateReason: 'bad UX',
 

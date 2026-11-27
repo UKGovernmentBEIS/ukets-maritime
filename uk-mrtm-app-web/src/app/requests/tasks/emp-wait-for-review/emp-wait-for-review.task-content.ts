@@ -1,0 +1,127 @@
+import { inject } from '@angular/core';
+
+import { RequestTaskPageContentFactory } from '@netz/common/request-task';
+import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
+
+import { empCommonQuery, TaskItemStatus } from '@requests/common';
+import { EMISSIONS_SUB_TASK } from '@requests/common/components/emissions/emissions.helpers';
+import { OPERATOR_DETAILS_SUB_TASK } from '@requests/common/components/operator-details';
+import { ABBREVIATIONS_SUB_TASK } from '@requests/common/emp/subtasks/abbreviations';
+import { CONTROL_ACTIVITIES_SUB_TASK } from '@requests/common/emp/subtasks/control-activities';
+import { DATA_GAPS_SUB_TASK } from '@requests/common/emp/subtasks/data-gaps';
+import { EMISSION_SOURCES_SUB_TASK } from '@requests/common/emp/subtasks/emission-sources';
+import {
+  abbreviationsMap,
+  additionalDocumentsMap,
+  controlActivitiesMap,
+  dataGapsMap,
+  emissionSourcesMap,
+  emissionsSubTasksMap,
+  greenhouseGasMap,
+  identifyMaritimeOperatorMap,
+  managementProceduresMap,
+  mandateMap,
+} from '@requests/common/emp/subtasks/emp.subtask-map';
+import { GREENHOUSE_GAS_SUB_TASK } from '@requests/common/emp/subtasks/greenhouse-gas';
+import { MANAGEMENT_PROCEDURES_SUB_TASK } from '@requests/common/emp/subtasks/management-procedures';
+import { MANDATE_SUB_TASK } from '@requests/common/emp/subtasks/mandate';
+import { ADDITIONAL_DOCUMENTS_SUB_TASK } from '@requests/common/utils/additional-documents';
+import { taskActionTypeToTitleMap } from '@shared/constants';
+
+const routePrefix = 'emp-wait-for-review';
+
+export const empWaitForReviewTaskContent: RequestTaskPageContentFactory = () => {
+  const store = inject(RequestTaskStore);
+  const requestTaskType = store.select(requestTaskQuery.selectRequestTaskType)();
+
+  return {
+    header: taskActionTypeToTitleMap?.[requestTaskType],
+    sections: [
+      {
+        title: 'Account details',
+        tasks: [
+          {
+            name: OPERATOR_DETAILS_SUB_TASK,
+            status: TaskItemStatus.COMPLETED,
+            linkText: identifyMaritimeOperatorMap.title,
+            link: `${routePrefix}/operator-details`,
+          },
+        ],
+      },
+      {
+        title: 'Emissions monitoring',
+        tasks: [
+          {
+            name: EMISSIONS_SUB_TASK,
+            status: TaskItemStatus.COMPLETED,
+            linkText: emissionsSubTasksMap.title,
+            link: `${routePrefix}/emissions`,
+          },
+          {
+            name: EMISSION_SOURCES_SUB_TASK,
+            status: TaskItemStatus.COMPLETED,
+            linkText: emissionSourcesMap.title,
+            link: `${routePrefix}/emission-sources`,
+          },
+          {
+            name: GREENHOUSE_GAS_SUB_TASK,
+            status: TaskItemStatus.COMPLETED,
+            linkText: greenhouseGasMap.title,
+            link: `${routePrefix}/greenhouse-gas`,
+          },
+          {
+            name: DATA_GAPS_SUB_TASK,
+            status: TaskItemStatus.COMPLETED,
+            linkText: dataGapsMap.title,
+            link: `${routePrefix}/data-gaps`,
+          },
+        ],
+      },
+      {
+        title: 'Delegated UK ETS responsibility',
+        tasks: [
+          {
+            name: MANDATE_SUB_TASK,
+            status: store.select(empCommonQuery.selectStatusForSubtask(MANDATE_SUB_TASK))(),
+            linkText: mandateMap.title,
+            link: `${routePrefix}/mandate`,
+          },
+        ],
+      },
+      {
+        title: 'Management procedures',
+        tasks: [
+          {
+            name: MANAGEMENT_PROCEDURES_SUB_TASK,
+            status: TaskItemStatus.COMPLETED,
+            linkText: managementProceduresMap.title,
+            link: `${routePrefix}/management-procedures`,
+          },
+          {
+            name: CONTROL_ACTIVITIES_SUB_TASK,
+            status: TaskItemStatus.COMPLETED,
+            linkText: controlActivitiesMap.title,
+            link: `${routePrefix}/control-activities`,
+          },
+        ],
+      },
+      {
+        title: 'Additional information',
+        tasks: [
+          {
+            name: ABBREVIATIONS_SUB_TASK,
+            status: TaskItemStatus.COMPLETED,
+            linkText: abbreviationsMap.title,
+            link: `${routePrefix}/abbreviations`,
+          },
+          {
+            name: ADDITIONAL_DOCUMENTS_SUB_TASK,
+            status: TaskItemStatus.COMPLETED,
+            linkText: additionalDocumentsMap.title,
+            link: `${routePrefix}/additional-documents`,
+          },
+        ],
+      },
+    ],
+  };
+};

@@ -241,7 +241,7 @@ class AerPortEmissionsValidatorTest {
         AerValidationResult result = validator.validate(aerContainer, ACCOUNT_ID);
 
         assertFalse(result.isValid());
-        assertThat(result.getAerViolations().size()).isEqualTo(3);
+        assertThat(result.getAerViolations()).hasSize(3);
         assertThat(result.getAerViolations()).allMatch(aerViolation ->
             aerViolation.getMessage().equals(OVERLAPPING_VISIT_FOUND.getMessage()));
     }

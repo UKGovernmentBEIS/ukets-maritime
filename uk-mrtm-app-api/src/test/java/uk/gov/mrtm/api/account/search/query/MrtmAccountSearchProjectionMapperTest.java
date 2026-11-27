@@ -15,10 +15,10 @@ class MrtmAccountSearchProjectionMapperTest {
         var expressions = mapper.constructorProjection(paths).getArgs();
 
         assertThat(expressions).hasSize(5);
-        assertThat(expressions.get(0).toString()).isEqualTo("mrtmAccount.id");
-        assertThat(expressions.get(1).toString()).isEqualTo("mrtmAccount.name");
-        assertThat(expressions.get(2).toString()).isEqualTo("mrtmAccount.businessId");
-        assertThat(expressions.get(4).toString()).isEqualTo("mrtmAccount.imoNumber");
+        assertThat(expressions.get(0).toString()).hasToString("mrtmAccount.id");
+        assertThat(expressions.get(1).toString()).hasToString("mrtmAccount.name");
+        assertThat(expressions.get(2).toString()).hasToString("mrtmAccount.businessId");
+        assertThat(expressions.get(4).toString()).hasToString("mrtmAccount.imoNumber");
     }
 
     @Test

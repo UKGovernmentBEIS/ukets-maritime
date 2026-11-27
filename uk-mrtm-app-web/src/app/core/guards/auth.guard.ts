@@ -4,9 +4,8 @@ import { CanActivate, Router, UrlTree } from '@angular/router';
 import { combineLatest, first, map, Observable, of, switchMap } from 'rxjs';
 
 import { AuthStore } from '@netz/common/auth';
+import { ConfigStore, selectIsFeatureEnabled } from '@netz/common/config';
 
-import { selectIsFeatureEnabled } from '@core/config/config.selectors';
-import { ConfigStore } from '@core/config/config.store';
 import { AuthService } from '@core/services/auth.service';
 import { LatestTermsStore } from '@core/store/latest-terms/latest-terms.store';
 import { loginDisabled } from '@core/util/user-status-util';
@@ -24,7 +23,7 @@ export class AuthGuard implements CanActivate {
       switchMap(() =>
         combineLatest([
           of(this.store.state),
-          this.configStore.pipe(selectIsFeatureEnabled('terms')),
+          this.configStore.rxSelect(selectIsFeatureEnabled('terms')),
           this.latestTermsStore,
         ]),
       ),

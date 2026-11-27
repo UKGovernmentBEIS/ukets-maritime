@@ -13,7 +13,7 @@ import {
 } from '@netz/govuk-components';
 
 import { DataGapsMethodologiesStep } from '@requests/common/aer/subtasks/data-gaps-methodologies/data-gaps-methodologies.helpers';
-import { dataGapsMethodologiesMap } from '@requests/common/aer/subtasks/data-gaps-methodologies/data-gaps-methodologies-subtask-list.map';
+import { dataGapsMethodologiesMap } from '@requests/common/aer/subtasks/data-gaps-methodologies/data-gaps-methodologies.subtask-map';
 import { NotProvidedDirective } from '@shared/directives';
 import { BooleanToTextPipe } from '@shared/pipes';
 

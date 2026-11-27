@@ -33,7 +33,7 @@ import uk.gov.netz.api.workflow.request.flow.common.domain.review.ChangesRequire
 import uk.gov.netz.api.workflow.request.flow.common.domain.review.ReviewDecisionDetails;
 import uk.gov.netz.api.workflow.request.flow.common.domain.review.ReviewDecisionRequiredChange;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -60,7 +60,7 @@ class RequestEmpReviewServiceTest {
                 "additionalDocuments", "COMPLETED",
                 "methodAProcedures", "COMPLETED"
             ))
-            .reviewGroupDecisions(new HashMap<>(Map.of(
+            .reviewGroupDecisions(new EnumMap<>(Map.of(
                 EmpReviewGroup.ADDITIONAL_DOCUMENTS, EmpIssuanceReviewDecision.builder().type(EmpReviewDecisionType.ACCEPTED).build()
             )))
             .build();
@@ -107,7 +107,7 @@ class RequestEmpReviewServiceTest {
                 "additionalDocuments", "COMPLETED",
                 "managementProcedures", "COMPLETED"
             ))
-            .reviewGroupDecisions(new HashMap<>(Map.of(
+            .reviewGroupDecisions(new EnumMap<>(Map.of(
                 EmpReviewGroup.ADDITIONAL_DOCUMENTS, EmpIssuanceReviewDecision.builder().type(EmpReviewDecisionType.ACCEPTED).build()
             )))
             .determination(EmpIssuanceDetermination.builder().type(EmpIssuanceDeterminationType.APPROVED).build())
@@ -154,7 +154,7 @@ class RequestEmpReviewServiceTest {
             .empSectionsCompleted(Map.of(
                 "additionalDocuments", "COMPLETED"
             ))
-            .reviewGroupDecisions(new HashMap<>(Map.of(
+            .reviewGroupDecisions(new EnumMap<>(Map.of(
                 EmpReviewGroup.ADDITIONAL_DOCUMENTS, EmpIssuanceReviewDecision.builder().type(EmpReviewDecisionType.ACCEPTED).build()
             )))
             .build();
@@ -199,7 +199,7 @@ class RequestEmpReviewServiceTest {
             .empSectionsCompleted(Map.of(
                 "additionalDocuments", "COMPLETED"
             ))
-            .reviewGroupDecisions(new HashMap<>(Map.of(
+            .reviewGroupDecisions(new EnumMap<>(Map.of(
                 EmpReviewGroup.ADDITIONAL_DOCUMENTS, EmpIssuanceReviewDecision.builder().type(EmpReviewDecisionType.ACCEPTED).build()
             )))
             .determination(EmpIssuanceDetermination.builder().type(EmpIssuanceDeterminationType.APPROVED).build())
@@ -245,7 +245,7 @@ class RequestEmpReviewServiceTest {
                 .empSectionsCompleted(Map.of(
                         "additionalDocuments", "COMPLETED"
                 ))
-                .reviewGroupDecisions(new HashMap<>(Map.of(
+                .reviewGroupDecisions(new EnumMap<>(Map.of(
                         EmpReviewGroup.ADDITIONAL_DOCUMENTS, EmpIssuanceReviewDecision.builder().type(EmpReviewDecisionType.ACCEPTED).build()
                 )))
                 .determination(EmpIssuanceDetermination.builder().type(EmpIssuanceDeterminationType.DEEMED_WITHDRAWN).build())
@@ -531,7 +531,7 @@ class RequestEmpReviewServiceTest {
     void submitAmend() {
         Set<EmpReviewGroup> updatedSubtasks =
             Set.of(EmpReviewGroup.ADDITIONAL_DOCUMENTS, EmpReviewGroup.MARITIME_OPERATOR_DETAILS);
-        Map<EmpReviewGroup, EmpIssuanceReviewDecision> reviewGroupDecisions = new HashMap<>();
+        Map<EmpReviewGroup, EmpIssuanceReviewDecision> reviewGroupDecisions = new EnumMap<>(EmpReviewGroup.class);
         UUID fileUuuid = UUID.randomUUID();
         reviewGroupDecisions.put(
             EmpReviewGroup.ADDITIONAL_DOCUMENTS,

@@ -1,10 +1,11 @@
+@let isEditable = isEditable$ | async;
 <h2 class="govuk-heading-m">Regulator users</h2>
-@if (isEditable$ | async) {
+@if (isEditable) {
   <button govukButton id="add-regulator" routerLink="regulator-users/add" type="button">Add a new user</button>
 }
 <form (ngSubmit)="saveRegulators()" [formGroup]="regulatorsForm" id="regulators-form">
   <govuk-table
-    [columns]="(isEditable$ | async) ? editableCols : nonEditableCols"
+    [columns]="isEditable ? editableCols : nonEditableCols"
     [form]="regulatorsForm"
     [users]="regulators$"
     mrtmUsersTable>
@@ -13,7 +14,7 @@
         <div [formGroupName]="index">
           @switch (column.field) {
             @case ('name') {
-              @if ((isEditable$ | async) || row.userId === (userId$ | async)) {
+              @if (isEditable || row.userId === (userId$ | async)) {
                 <a [routerLink]="['regulator-users', row.userId]" govukLink>{{ row | userFullName }}</a>
               } @else {
                 {{ row | userFullName }}
@@ -45,7 +46,7 @@
       </ng-container>
     </ng-template>
   </govuk-table>
-  @if ((isEditable$ | async) && (regulators$ | async)?.length > 0) {
+  @if (isEditable && (regulators$ | async)?.length > 0) {
     <div class="govuk-button-group">
       <button govukButton netzPendingButton type="submit">Save</button>
       <button (click)="discardChanges()" govukSecondaryButton type="button">Discard changes</button>

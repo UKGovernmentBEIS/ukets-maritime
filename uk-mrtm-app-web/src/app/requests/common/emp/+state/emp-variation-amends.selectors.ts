@@ -4,7 +4,7 @@ import { createAggregateSelector, createDescendingSelector, RequestTaskState, St
 
 import { empCommonQuery } from '@requests/common/emp/+state/emp-common.selectors';
 import { EmpVariationAmendTaskPayload } from '@requests/common/emp/emp.types';
-import { EMP_SUBTASKS } from '@requests/common/emp/emp-subtasks.constant';
+import { EMP_SUBTASKS } from '@requests/common/emp/emp-subtasks.constants';
 import { REQUESTED_CHANGES_SUB_TASK } from '@requests/common/emp/subtasks/requested-changes';
 import { TaskItemStatus } from '@requests/common/task-item-status';
 

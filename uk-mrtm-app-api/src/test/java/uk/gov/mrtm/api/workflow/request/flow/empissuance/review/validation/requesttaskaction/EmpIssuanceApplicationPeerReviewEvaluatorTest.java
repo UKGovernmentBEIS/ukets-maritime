@@ -11,9 +11,6 @@ import uk.gov.mrtm.api.workflow.request.core.domain.constants.MrtmRequestTaskAct
 import uk.gov.mrtm.api.workflow.request.core.domain.constants.MrtmRequestTaskType;
 import uk.gov.mrtm.api.workflow.request.flow.common.domain.RequestGeneratedFileType;
 import uk.gov.mrtm.api.workflow.request.flow.empissuance.review.domain.EmpIssuanceApplicationReviewRequestTaskPayload;
-import uk.gov.mrtm.api.workflow.request.flow.empvariation.domain.EmpVariationApplicationSubmitRegulatorLedRequestTaskPayload;
-import uk.gov.mrtm.api.workflow.request.flow.empvariation.validator.requesttaskaction.EmpVariationRegulatorLedApplicationSubmitEvaluator;
-import uk.gov.netz.api.workflow.request.core.domain.constants.RequestTaskActionTypes;
 import uk.gov.netz.api.workflow.request.core.domain.dto.RequestTaskPreviewFileInfoDTO;
 import uk.gov.netz.api.workflow.request.core.domain.dto.RequestTaskPreviewFileStatus;
 

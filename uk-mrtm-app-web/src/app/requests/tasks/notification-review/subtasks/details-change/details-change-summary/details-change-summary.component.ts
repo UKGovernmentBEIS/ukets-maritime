@@ -15,7 +15,7 @@ import {
   DETAILS_CHANGE_SUB_TASK,
   DetailsChangeWizardStep,
 } from '@requests/tasks/notification-review/subtasks/details-change';
-import { detailsChangeMap } from '@requests/tasks/notification-review/subtasks/subtask-list.map';
+import { detailsChangeMap } from '@requests/tasks/notification-review/subtasks/review.subtask-map';
 import { NotificationDetailsOfChangeSummaryTemplateComponent } from '@shared/components';
 import { NotificationReviewDecisionSummaryTemplateComponent } from '@shared/components/summaries/notification-review-decision-summary-template/notification-review-decision-summary-template.component';
 import { AttachedFile, NotificationReviewDecisionUnion, SubTaskListMap } from '@shared/types';

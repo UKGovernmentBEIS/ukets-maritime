@@ -64,7 +64,7 @@ public interface AerReviewMapper {
         Set<UUID> amendFiles = actionPayload.getReviewGroupDecisions().values().stream()
             .filter(aerReviewDecision -> aerReviewDecision.getReviewDataType() == AerReviewDataType.AER_DATA)
             .filter(aerReviewDecision -> ((AerDataReviewDecision) aerReviewDecision).getType().equals(AerDataReviewDecisionType.OPERATOR_AMENDS_NEEDED))
-            .map(aerReviewDecision -> (AerDataReviewDecision) aerReviewDecision)
+            .map(AerDataReviewDecision.class::cast)
             .flatMap(
                 aerDataReviewDecision -> ((ChangesRequiredDecisionDetails) aerDataReviewDecision.getDetails()).getRequiredChanges().stream()
                     .map(ReviewDecisionRequiredChange::getFiles))

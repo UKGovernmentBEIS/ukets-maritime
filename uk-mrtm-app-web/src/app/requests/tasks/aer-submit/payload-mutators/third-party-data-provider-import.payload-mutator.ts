@@ -13,7 +13,7 @@ import { TaskItemStatus } from '@requests/common/task-item-status';
 import {
   IMPORT_THIRD_PARTY_DATA_PROVIDER_SUB_TASK,
   SUBTASKS_AFFECTED_BY_IMPORT,
-} from '@requests/common/third-party-data-provider/third-party-data-provider.const';
+} from '@requests/common/third-party-data-provider/third-party-data-provider.constants';
 import { ThirdPartyDataProviderPayload } from '@requests/common/third-party-data-provider/third-party-data-provider.types';
 
 export class ThirdPartyDataProviderImportPayloadMutator extends PayloadMutator {

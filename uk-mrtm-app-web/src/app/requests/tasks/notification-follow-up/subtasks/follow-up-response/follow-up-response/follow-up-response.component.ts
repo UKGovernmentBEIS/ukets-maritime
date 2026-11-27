@@ -10,12 +10,12 @@ import { empCommonQuery } from '@requests/common/emp/+state';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { followUpQuery } from '@requests/tasks/notification-follow-up/+state';
 import { FollowUpTaskPayload } from '@requests/tasks/notification-follow-up/follow-up.types';
+import { respondToFollowUpMap } from '@requests/tasks/notification-follow-up/subtasks/follow-up.subtask-map';
 import {
   FOLLOW_UP_RESPONSE_SUB_TASK,
   FollowUpResponseWizardStep,
 } from '@requests/tasks/notification-follow-up/subtasks/follow-up-response/follow-up-response.helper';
 import { followUpResponseFormProvider } from '@requests/tasks/notification-follow-up/subtasks/follow-up-response/follow-up-response/follow-up-response.form-provider';
-import { respondToFollowUpMap } from '@requests/tasks/notification-follow-up/subtasks/subtask-list.map';
 import { MultipleFileInputComponent, WizardStepComponent } from '@shared/components';
 
 @Component({

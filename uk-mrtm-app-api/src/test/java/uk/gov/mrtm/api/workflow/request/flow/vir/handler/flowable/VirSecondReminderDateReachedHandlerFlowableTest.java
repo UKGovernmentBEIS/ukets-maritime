@@ -29,7 +29,7 @@ class VirSecondReminderDateReachedHandlerFlowableTest {
     private DelegateExecution execution;
 
     @Test
-    void execute() throws Exception {
+    void execute() {
         
         final String requestId = "1";
         

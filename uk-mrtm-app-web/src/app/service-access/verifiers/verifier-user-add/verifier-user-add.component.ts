@@ -1,4 +1,3 @@
-import { AsyncPipe } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -11,7 +10,7 @@ import {
 import { FormGroup, ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { filter, map, take } from 'rxjs';
+import { filter, take } from 'rxjs';
 
 import { selectSubmissionErrors } from '@service-access/verifiers/+state/verifier-user.selectors';
 import { VerifierUserStore } from '@service-access/verifiers/+state/verifier-user.store';
@@ -24,7 +23,7 @@ import { isNil } from '@shared/utils';
 
 @Component({
   selector: 'mrtm-verifier-user-add',
-  imports: [WizardStepComponent, UserAccountFormComponent, ReactiveFormsModule, AsyncPipe],
+  imports: [WizardStepComponent, UserAccountFormComponent, ReactiveFormsModule],
   standalone: true,
   templateUrl: './verifier-user-add.component.html',
   providers: [verifierUserAddFormProvider],
@@ -38,14 +37,7 @@ export class VerifierUserAddComponent implements AfterViewInit {
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
   public readonly wizardStep = viewChild(WizardStepComponent, { read: ElementRef });
   private readonly submissionErrors$ = this.store.pipe(selectSubmissionErrors);
-  public readonly formHint$ = this.activatedRoute.paramMap.pipe(
-    map((params) => {
-      const userType = params.get('userType');
-
-      return userType === 'verifier_admin' ? 'Add a new verifier admin' : 'Add a new user';
-    }),
-    take(1),
-  );
+  public readonly isVerifierAdmin = this.activatedRoute.snapshot.paramMap.get('userType') === 'verifier_admin';
 
   public handleSubmit(): void {
     this.store.setNewUserAuthority(this.formGroup.value);

@@ -1,4 +1,4 @@
-export * from './aer-subtasks-list.map';
+export * from './aer.subtask-map';
 export * from './aer-ports';
 export * from './aer-total-emissions';
 export * from './aer-additional-documents';

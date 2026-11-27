@@ -7,14 +7,14 @@ import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 import { TaskItemStatus } from '@requests/common';
 import { reportingObligationMap } from '@requests/common/aer';
 import { aerCommonQuery } from '@requests/common/aer/+state';
-import { AER_AMEND_ROUTE_PREFIX } from '@requests/common/aer/aer.consts';
+import { AER_AMEND_ROUTE_PREFIX } from '@requests/common/aer/aer.constants';
 import { getGuardedSections } from '@requests/common/aer/subtasks/aer-subtasks.helpers';
 import {
   REPORTING_OBLIGATION_SUB_TASK,
   REPORTING_OBLIGATION_SUB_TASK_PATH,
 } from '@requests/common/aer/subtasks/reporting-obligation';
+import { regulatorCommentsSubtaskMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { REQUESTED_CHANGES_SUB_TASK } from '@requests/common/emp/subtasks/requested-changes';
-import { regulatorCommentsSubtaskMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { ThirdPartyDataProviderInfoComponent } from '@requests/common/third-party-data-provider';
 import { aerAmendQuery } from '@requests/tasks/aer-amend/+state';
 import { getCanSubmitAmendAer } from '@requests/tasks/aer-amend/aer-amend.helpers';

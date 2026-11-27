@@ -116,7 +116,6 @@ class AerApplicationSubmitInitializerTest {
             .build();
 
         AddressStateDTO oldAddressDto = mock(AddressStateDTO.class);
-        AddressStateDTO newAddressDto = mock(AddressStateDTO.class);
         Aer aer = Aer.builder()
             .operatorDetails(
                 AerOperatorDetails

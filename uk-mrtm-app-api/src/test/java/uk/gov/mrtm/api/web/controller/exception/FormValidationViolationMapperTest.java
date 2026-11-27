@@ -70,10 +70,7 @@ class FormValidationViolationMapperTest {
 
     @Test
     void fallbackFromHttpMessageNotReadable_returnsControlledGenericViolation() {
-        HttpMessageNotReadableException exception =
-            new HttpMessageNotReadableException("raw internal parse message");
-
-        Violation[] violations = FormValidationViolationMapper.fallbackFromHttpMessageNotReadable(exception);
+        Violation[] violations = FormValidationViolationMapper.fallbackFromHttpMessageNotReadable();
 
         assertThat(violations).hasSize(1);
         assertThat(violations[0].getFieldName()).isEqualTo("requestBody");
@@ -298,6 +295,37 @@ class FormValidationViolationMapperTest {
         var violations = FormValidationViolationMapper.fromHttpMessageNotReadable(exception);
 
         assertThat(violations).isEmpty();
+    }
+
+    @Test
+    void buildJsonPath_nullOrEmpty_returnsEmptyString() {
+        assertThat(FormValidationViolationMapper.buildJsonPath(null)).isEmpty();
+        assertThat(FormValidationViolationMapper.buildJsonPath(List.of())).isEmpty();
+    }
+
+    @Test
+    void formatInvalidFormatMessage_nonEnumNonDate_usesOriginalOrDefault() throws Exception {
+        InvalidFormatException withMessage = null;
+        try {
+            new ObjectMapper().readValue("\"not-a-number\"", Integer.class);
+        } catch (InvalidFormatException ex) {
+            withMessage = ex;
+        }
+        assertThat(FormValidationViolationMapper.formatInvalidFormatMessage(withMessage))
+            .isNotBlank();
+
+        InvalidFormatException blankOriginal = InvalidFormatException.from(
+            null, null, "x", String.class);
+        assertThat(FormValidationViolationMapper.formatInvalidFormatMessage(blankOriginal))
+            .isEqualTo("Invalid value");
+    }
+
+    @Test
+    void extractLeafFieldName_fallbacks() {
+        assertThat(FormValidationViolationMapper.extractLeafFieldName(null)).isEqualTo("value");
+        assertThat(FormValidationViolationMapper.extractLeafFieldName(List.of())).isEqualTo("value");
+        assertThat(FormValidationViolationMapper.extractLeafFieldName(
+            List.of(new JsonMappingException.Reference(null, 0)))).isEqualTo("value");
     }
 
     @Test

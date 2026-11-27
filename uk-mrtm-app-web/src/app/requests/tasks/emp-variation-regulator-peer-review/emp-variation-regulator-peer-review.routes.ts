@@ -13,7 +13,7 @@ import {
   identifyMaritimeOperatorMap,
   managementProceduresMap,
   mandateMap,
-} from '@requests/common/emp/subtasks/subtask-list.map';
+} from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   peerReviewDecisionProviders,
   provideEmpPeerReviewPayloadMutators,

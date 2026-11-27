@@ -45,7 +45,7 @@ class AerCompletedAddRequestActionHandlerFlowableTest {
     }
 
     @Test
-    void execute_completed() throws Exception {
+    void execute_completed() {
 
         when(delegateExecution.getVariable(MrtmBpmnProcessConstants.AER_REVIEW_OUTCOME))
                 .thenReturn(ReviewOutcome.COMPLETED);

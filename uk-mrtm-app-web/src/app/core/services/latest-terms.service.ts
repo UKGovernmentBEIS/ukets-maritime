@@ -5,9 +5,8 @@ import { combineLatest, map, Observable, of, switchMap, tap } from 'rxjs';
 import { TermsAndConditionsService, TermsDTO } from '@mrtm/api';
 
 import { AuthStore } from '@netz/common/auth';
+import { ConfigStore, selectIsFeatureEnabled } from '@netz/common/config';
 
-import { selectIsFeatureEnabled } from '@core/config/config.selectors';
-import { ConfigStore } from '@core/config/config.store';
 import { LatestTermsStore } from '@core/store/latest-terms/latest-terms.store';
 
 @Service()
@@ -18,7 +17,7 @@ export class LatestTermsService {
   private readonly termsAndConditionsService = inject(TermsAndConditionsService);
 
   initLatestTerms(): Observable<TermsDTO> {
-    return combineLatest([this.configStore.pipe(selectIsFeatureEnabled('terms')), of(this.authStore.state)]).pipe(
+    return combineLatest([this.configStore.rxSelect(selectIsFeatureEnabled('terms')), of(this.authStore.state)]).pipe(
       switchMap(([termsEnabled, authState]) =>
         termsEnabled && authState.isLoggedIn ? this.termsAndConditionsService.getLatestTerms() : of(null),
       ),

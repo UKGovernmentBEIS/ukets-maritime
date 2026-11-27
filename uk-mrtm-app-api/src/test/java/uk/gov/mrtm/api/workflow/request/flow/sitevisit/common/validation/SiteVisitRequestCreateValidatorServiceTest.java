@@ -352,4 +352,65 @@ class SiteVisitRequestCreateValidatorServiceTest {
 
         verifyNoMoreInteractions(accountQueryService, accountReportingStatusRepository, requestRepository);
     }
+
+    @Test
+    void validateCreation_is_valid_for_last_year() {
+        Long accountId = 1L;
+        Year lastYear = Year.now().minusYears(1);
+        Set<AccountStatus> applicableAccountStatuses = Set.of(MrtmAccountStatus.LIVE);
+        RequestCreateValidationResult expected = RequestCreateValidationResult.builder().valid(true).build();
+        SiteVisitRequestCreateActionPayload payload = SiteVisitRequestCreateActionPayload.builder().year(lastYear).build();
+        AccountReportingStatus reportingStatus = AccountReportingStatus.builder()
+            .status(MrtmAccountReportingStatus.REQUIRED_TO_REPORT)
+            .build();
+
+        when(accountQueryService.getAccountStatus(accountId)).thenReturn(MrtmAccountStatus.LIVE);
+        when(requestRepository.findByRequestTypeAndResourceAndStatusAndYear(MrtmRequestType.SITE_VISIT, ResourceType.ACCOUNT,
+            accountId.toString(), Set.of(RequestStatuses.IN_PROGRESS, SiteVisitDeterminationType.APPROVED.name()),
+            lastYear.getValue())).thenReturn(Optional.empty());
+        when(accountReportingStatusRepository.findByAccountIdAndYear(accountId, lastYear)).thenReturn(reportingStatus);
+
+        RequestCreateValidationResult actual = validatorService.validateCreation(accountId, applicableAccountStatuses, payload);
+
+        assertEquals(expected, actual);
+        verify(accountQueryService).getAccountStatus(accountId);
+        verify(requestRepository).findByRequestTypeAndResourceAndStatusAndYear(MrtmRequestType.SITE_VISIT, ResourceType.ACCOUNT,
+            accountId.toString(), Set.of(RequestStatuses.IN_PROGRESS, SiteVisitDeterminationType.APPROVED.name()),
+            lastYear.getValue());
+        verify(accountReportingStatusRepository).findByAccountIdAndYear(accountId, lastYear);
+        verifyNoMoreInteractions(accountQueryService, accountReportingStatusRepository, requestRepository);
+    }
+
+    @Test
+    void checkAvailability_whenApplicableStatusesEmpty_ignoresAccountStatus() {
+        Long accountId = 1L;
+        RequestCreateValidationResult expected = RequestCreateValidationResult.builder().valid(true).build();
+        AccountReportingStatus reportingStatus = AccountReportingStatus.builder()
+            .status(MrtmAccountReportingStatus.REQUIRED_TO_REPORT)
+            .build();
+
+        when(accountQueryService.getAccountStatus(accountId)).thenReturn(MrtmAccountStatus.WITHDRAWN);
+        when(requestRepository.findByRequestTypeAndResourceAndStatusAndYear(MrtmRequestType.SITE_VISIT, ResourceType.ACCOUNT,
+            accountId.toString(), Set.of(RequestStatuses.IN_PROGRESS, SiteVisitDeterminationType.APPROVED.name()),
+            Year.now().getValue())).thenReturn(Optional.empty());
+        when(requestRepository.findByRequestTypeAndResourceAndStatusAndYear(MrtmRequestType.SITE_VISIT, ResourceType.ACCOUNT,
+            accountId.toString(), Set.of(RequestStatuses.IN_PROGRESS, SiteVisitDeterminationType.APPROVED.name()),
+            Year.now().minusYears(1).getValue())).thenReturn(Optional.of(Request.builder().build()));
+        when(accountReportingStatusRepository.findByAccountIdAndYear(accountId, Year.now())).thenReturn(reportingStatus);
+        when(accountReportingStatusRepository.findByAccountIdAndYear(accountId, Year.now().minusYears(1))).thenReturn(reportingStatus);
+
+        RequestCreateValidationResult actual = validatorService.checkAvailability(accountId, Set.of());
+
+        assertEquals(expected, actual);
+        verify(accountQueryService).getAccountStatus(accountId);
+        verify(requestRepository).findByRequestTypeAndResourceAndStatusAndYear(MrtmRequestType.SITE_VISIT, ResourceType.ACCOUNT,
+            accountId.toString(), Set.of(RequestStatuses.IN_PROGRESS, SiteVisitDeterminationType.APPROVED.name()),
+            Year.now().getValue());
+        verify(requestRepository).findByRequestTypeAndResourceAndStatusAndYear(MrtmRequestType.SITE_VISIT, ResourceType.ACCOUNT,
+            accountId.toString(), Set.of(RequestStatuses.IN_PROGRESS, SiteVisitDeterminationType.APPROVED.name()),
+            Year.now().minusYears(1).getValue());
+        verify(accountReportingStatusRepository).findByAccountIdAndYear(accountId, Year.now());
+        verify(accountReportingStatusRepository).findByAccountIdAndYear(accountId, Year.now().minusYears(1));
+        verifyNoMoreInteractions(accountQueryService, accountReportingStatusRepository, requestRepository);
+    }
 }

@@ -13,7 +13,6 @@ import uk.gov.netz.api.authorization.rules.services.authorityinfo.dto.ResourceAu
 import uk.gov.netz.api.authorization.rules.services.authorityinfo.providers.RequestAuthorityInfoProvider;
 import uk.gov.netz.api.authorization.rules.services.authorization.AppAuthorizationService;
 import uk.gov.netz.api.authorization.rules.services.authorization.AuthorizationCriteria;
-import uk.gov.netz.api.workflow.request.core.domain.RequestResource;
 
 import java.util.Map;
 import java.util.Set;

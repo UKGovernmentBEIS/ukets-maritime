@@ -7,7 +7,7 @@ import { rdeQuery } from '@requests/common/emp/request-deadline-extension/+state
 import {
   RDE_TASK_NAME,
   RdeWizardSteps,
-} from '@requests/common/emp/request-deadline-extension/request-deadline-extension.consts';
+} from '@requests/common/emp/request-deadline-extension/request-deadline-extension.constants';
 import {
   isRdeFormCompleted,
   isRdeSubmitCompleted,

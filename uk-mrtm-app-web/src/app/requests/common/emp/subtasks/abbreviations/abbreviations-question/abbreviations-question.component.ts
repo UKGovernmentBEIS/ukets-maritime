@@ -19,7 +19,7 @@ import {
   abbreviationsQuestionFormProvider,
   addAbbreviationDefinitionGroup,
 } from '@requests/common/emp/subtasks/abbreviations/abbreviations-question/abbreviations-question.form-provider';
-import { abbreviationsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { abbreviationsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { WizardStepComponent } from '@shared/components';
 

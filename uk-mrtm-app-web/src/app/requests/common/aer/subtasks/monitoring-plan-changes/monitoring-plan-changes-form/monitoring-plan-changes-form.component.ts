@@ -15,7 +15,7 @@ import {
 
 import { aerCommonQuery } from '@requests/common/aer/+state';
 import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
-import { monitoringPlanChangesMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
+import { monitoringPlanChangesMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import {
   MONITORING_PLAN_CHANGES_SUB_TASK,
   MonitoringPlanChangesWizardStep,

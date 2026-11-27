@@ -1,3 +1,4 @@
+@let isOpened = isOpen | async;
 <label [for]="identifier" [id]="`l.${identifier}`" [class]="currentLabelSize()">
   {{ label() }}
 </label>
@@ -11,8 +12,8 @@
   type="button"
   class="govuk-input"
   [class.govuk-input--error]="shouldDisplayErrors"
-  [class.no-bottom-border]="currentValue().length > 0 && (isOpen | async) === false"
-  [attr.aria-expanded]="(isOpen | async) === true"
+  [class.no-bottom-border]="currentValue().length > 0 && isOpened === false"
+  [attr.aria-expanded]="isOpened === true"
   aria-live="polite"
   aria-owns="available-options selected-options"
   aria-controls="available-options selected-options"
@@ -22,7 +23,7 @@
   <span class="arrow"></span>
 </button>
 
-@if (isOpen | async) {
+@if (isOpened) {
   <div class="options-container options-valid" id="available-options">
     <div class="govuk-checkboxes govuk-checkboxes--small options">
       <ng-content />

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 
+import { mandateMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   canActivateMandateStep,
   canActivateMandateSummary,
@@ -10,7 +11,6 @@ import {
   MANDATE_REGISTERED_OWNER_PARAM,
   MandateWizardStep,
 } from '@requests/common/emp/subtasks/mandate/mandate.helper';
-import { mandateMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { backlinkResolver } from '@requests/common/task-navigation';
 
 export const MANDATE_ROUTES: Routes = [

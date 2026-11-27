@@ -4,7 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { LinkDirective } from '@netz/govuk-components';
 
 import { EMISSIONS_SUB_TASK_PATH } from '@requests/common/components/emissions/emissions.helpers';
-import { emissionsSubtaskMap } from '@requests/common/components/emissions/emissions-subtask-list.map';
+import { emissionsSubtaskMap } from '@requests/common/components/emissions/emissions.subtask-map';
 
 @Component({
   selector: 'mrtm-return-to-ships-list-table',

@@ -95,7 +95,7 @@ class AerRequestQueryServiceTest {
 
         final Optional<Request> actual = aerRequestQueryService.findRequestByAccountAndTypeForYear(accountId, year);
         assertThat(actual).isPresent();
-        assertThat(actual.get()).isEqualTo(request);
+        assertThat(actual).contains(request);
     }
 
 

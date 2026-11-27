@@ -7,12 +7,12 @@ import { TaskService } from '@netz/common/forms';
 import { RequestTaskStore } from '@netz/common/store';
 import { ActivatedRouteStub, BasePage, MockType } from '@netz/common/testing';
 
+import { greenhouseGasMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   GREENHOUSE_GAS_SUB_TASK,
   GreenhouseGasSummaryComponent,
   GreenhouseGasWizardStep,
 } from '@requests/common/emp/subtasks/greenhouse-gas';
-import { greenhouseGasMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { mockGreenhouseGas, mockStateBuild } from '@requests/common/emp/testing/emp-data.mock';
 import { taskProviders } from '@requests/common/task.providers';
 import { TaskItemStatus } from '@requests/common/task-item-status';

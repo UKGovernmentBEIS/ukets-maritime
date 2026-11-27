@@ -16,11 +16,11 @@ import {
   empVariationReviewQuery,
 } from '@requests/common/emp/+state';
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
+import { managementProceduresMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   MANAGEMENT_PROCEDURES_SUB_TASK,
   ManagementProceduresWizardStep,
 } from '@requests/common/emp/subtasks/management-procedures';
-import { managementProceduresMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import {
   ManagementProceduresSummaryTemplateComponent,
   ReviewDecisionSummaryTemplateComponent,

@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { ErrorHandler, inject, NgZone, Service } from '@angular/core';
+import { ErrorHandler, inject, Service } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { EMPTY, first, from, Observable, switchMap, throwError } from 'rxjs';
@@ -12,16 +12,15 @@ import { AuthService } from '@core/services/auth.service';
 export class GlobalErrorHandlingService implements ErrorHandler {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
-  private readonly ngZone = inject(NgZone);
 
   excludedUrls = ['.+/account/+\\w+/header-info$'];
 
   handleError(error: unknown): void {
-    this.ngZone.run(() =>
-      error instanceof HttpErrorResponse && error.status === HttpStatuses.NotFound
-        ? this.router.navigate(['/error', '404'], { state: { forceNavigation: true } })
-        : this.router.navigate(['/error', '500'], { state: { forceNavigation: true }, skipLocationChange: true }),
-    );
+    if (error instanceof HttpErrorResponse && error.status === HttpStatuses.NotFound) {
+      this.router.navigate(['/error', '404'], { state: { forceNavigation: true } });
+    } else {
+      this.router.navigate(['/error', '500'], { state: { forceNavigation: true }, skipLocationChange: true });
+    }
     console.error('ERROR', error);
   }
 

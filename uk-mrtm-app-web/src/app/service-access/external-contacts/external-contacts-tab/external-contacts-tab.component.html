@@ -1,6 +1,7 @@
+@let isEditable = isEditable$ | async;
 <h2 class="govuk-heading-m">External contacts</h2>
 
-@if (isEditable$ | async) {
+@if (isEditable) {
   <button (click)="router.navigate(['external-contacts', 'add'], { relativeTo: route })" govukButton type="button">
     Add an external contact
   </button>
@@ -8,12 +9,12 @@
 
 <govuk-table
   (sort)="sorting$.next($event)"
-  [columns]="(isEditable$ | async) ? editableColumns : nonEditableColumns"
+  [columns]="isEditable ? editableColumns : nonEditableColumns"
   [data]="contacts$ | async">
   <ng-template let-column="column" let-row="row">
     @switch (column.field) {
       @case ('name') {
-        @if (isEditable$ | async) {
+        @if (isEditable) {
           <a [routerLink]="['external-contacts', row.id]" govukLink>
             {{ row[column.field] }}
           </a>

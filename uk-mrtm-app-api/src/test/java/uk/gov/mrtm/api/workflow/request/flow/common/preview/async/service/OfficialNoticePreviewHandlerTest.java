@@ -77,7 +77,7 @@ class OfficialNoticePreviewHandlerTest {
 
         assertThat(actual).isEqualTo(expectedRequestTaskPayload);
 
-        assertThat(requestTaskPayload.getPreviewFiles().get(RequestGeneratedFileType.OFFICIAL_NOTICE)).isEqualTo(
+        assertThat(requestTaskPayload.getPreviewFiles()).containsEntry(RequestGeneratedFileType.OFFICIAL_NOTICE,
             RequestTaskPreviewFileInfoDTO.builder()
                 .asyncJobId(asyncJobId)
                 .status(RequestTaskPreviewFileStatus.IN_PROGRESS).build());

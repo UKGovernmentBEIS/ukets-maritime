@@ -1,14 +1,15 @@
-import { inject, Service } from '@angular/core';
+import { DOCUMENT, inject, Service } from '@angular/core';
 
-import { ConfigStore } from '@core/config';
+import { ConfigStore } from '@netz/common/config';
 
 @Service()
 export class AnalyticsService {
   private readonly configStore = inject(ConfigStore);
+  private readonly document = inject(DOCUMENT);
   private currentScript: HTMLScriptElement;
 
   enableGoogleTagManager() {
-    const gtmContainerId = this.configStore.getState()?.analytics?.gtmContainerId;
+    const gtmContainerId = this.configStore.state?.analytics?.gtmContainerId;
     if (!gtmContainerId) {
       console.warn('No google tag manager container id found. Environment will not log google analytics.');
       return;
@@ -26,16 +27,16 @@ export class AnalyticsService {
       event: 'gtm.js',
     });
 
-    const gtmScript = document.createElement('script');
+    const gtmScript = this.document.createElement('script');
     gtmScript.async = true;
     gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${gtmContainerId}`;
-    const firstHeadChild = document.head.childNodes[0];
-    document.head.insertBefore(gtmScript, firstHeadChild);
+    const firstHeadChild = this.document.head.childNodes[0];
+    this.document.head.insertBefore(gtmScript, firstHeadChild);
     this.currentScript = gtmScript;
   }
 
   removeGoogleTagManager() {
-    document.head.removeChild(this.currentScript);
+    this.document.head.removeChild(this.currentScript);
     delete (window as any).dataLayer;
     this.currentScript = null;
   }

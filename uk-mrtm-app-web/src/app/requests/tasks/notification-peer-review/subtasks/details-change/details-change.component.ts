@@ -8,7 +8,7 @@ import { RequestTaskStore } from '@netz/common/store';
 import { peerReviewQuery } from '@requests/tasks/notification-peer-review/+state';
 import { PeerReviewTaskPayload } from '@requests/tasks/notification-peer-review/peer-review.types';
 import { DetailsChangeWizardStep } from '@requests/tasks/notification-peer-review/subtasks/details-change';
-import { detailsChangeMap } from '@requests/tasks/notification-peer-review/subtasks/subtask-list.map';
+import { detailsChangeMap } from '@requests/tasks/notification-peer-review/subtasks/peer-review.subtask-map';
 import { NotificationDetailsOfChangeSummaryTemplateComponent } from '@shared/components';
 import { NotificationReviewDecisionSummaryTemplateComponent } from '@shared/components/summaries/notification-review-decision-summary-template/notification-review-decision-summary-template.component';
 import { AttachedFile, NotificationReviewDecisionUnion, SubTaskListMap } from '@shared/types';

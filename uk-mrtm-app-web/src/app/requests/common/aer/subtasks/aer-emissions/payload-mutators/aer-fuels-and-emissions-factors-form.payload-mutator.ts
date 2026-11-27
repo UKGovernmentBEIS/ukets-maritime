@@ -9,7 +9,7 @@ import { EMISSIONS_SUB_TASK } from '@requests/common/components/emissions/emissi
 import { FuelsAndEmissionsFactorsFormType } from '@requests/common/components/emissions/fuels-and-emissions-factors-form/fuels-and-emissions-factors-form.types';
 import { TaskItemStatus } from '@requests/common/task-item-status';
 
-export class AerFuelsAndEmissionFactorsFormPayloadMutator extends PayloadMutator {
+export class AerFuelsAndEmissionsFactorsFormPayloadMutator extends PayloadMutator {
   readonly subtask = EMISSIONS_SUB_TASK;
   step = AerEmissionsWizardStep.FUELS_AND_EMISSIONS_FORM;
 

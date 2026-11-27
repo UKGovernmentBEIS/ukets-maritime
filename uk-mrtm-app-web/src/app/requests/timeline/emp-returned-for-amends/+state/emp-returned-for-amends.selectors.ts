@@ -8,7 +8,7 @@ import {
 } from '@netz/common/store';
 
 import { timelineCommonQuery, timelineUtils } from '@requests/common';
-import { EMP_SUBTASKS } from '@requests/common/emp/emp-subtasks.constant';
+import { EMP_SUBTASKS } from '@requests/common/emp/emp-subtasks.constants';
 import { subtaskReviewGroupMap } from '@requests/common/emp/utils';
 import { EmpReturnedForAmendsPayload } from '@requests/timeline/emp-returned-for-amends/emp-returned-for-amends.types';
 import { ReviewDecisionDto, ReviewDecisionUnion } from '@shared/types';

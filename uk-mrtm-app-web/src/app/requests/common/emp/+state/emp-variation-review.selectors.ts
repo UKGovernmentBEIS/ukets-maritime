@@ -20,7 +20,7 @@ import { createAggregateSelector, createDescendingSelector, RequestTaskState, St
 import { empCommonQuery } from '@requests/common/emp/+state/emp-common.selectors';
 import { empReviewQuery } from '@requests/common/emp/+state/emp-review.selectors';
 import { EmpVariationReviewTaskPayload } from '@requests/common/emp/emp.types';
-import { EMP_SUBTASKS } from '@requests/common/emp/emp-subtasks.constant';
+import { EMP_SUBTASKS } from '@requests/common/emp/emp-subtasks.constants';
 import { ReviewAmendDecisionDTO } from '@requests/common/emp/return-for-amends';
 import { OVERALL_DECISION_SUB_TASK } from '@requests/common/emp/subtasks/overall-decision';
 import { VARIATION_DETAILS_SUB_TASK } from '@requests/common/emp/subtasks/variation-details/variation-details.helper';

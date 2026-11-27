@@ -6,7 +6,7 @@ import { UserStateDTO } from '@mrtm/api';
 import { AuthStore } from '@netz/common/auth';
 import { ActivatedRouteStub, BasePage } from '@netz/common/testing';
 
-import { doeTotalMaritimeEmissionsMap, maritimeEmissionsMap } from '@requests/common/doe/subtasks/subtask-list.map';
+import { doeTotalMaritimeEmissionsMap, maritimeEmissionsMap } from '@requests/common/doe/subtasks/doe.subtask-map';
 import { DoeMaritimeEmissionsSummaryTemplateComponent } from '@shared/components/summaries/doe/doe-maritime-emissions-summary-template';
 
 describe('DoeMaritimeEmissionsSummaryTemplateComponent', () => {

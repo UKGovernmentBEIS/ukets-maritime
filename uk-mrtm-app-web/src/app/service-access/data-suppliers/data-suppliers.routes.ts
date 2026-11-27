@@ -56,7 +56,7 @@ export const DATA_SUPPLIERS_ROUTES: Routes = [
   {
     path: 'replace',
     canMatch: [roleCanMatch('VERIFIER')],
-    title: 'Replace a data supplier',
+    title: 'Replace or remove a data supplier',
     loadComponent: () =>
       import('@service-access/data-suppliers/data-supplier-appoint').then((c) => c.DataSupplierAppointComponent),
   },

@@ -19,7 +19,7 @@ import {
   DataGapsMethodologiesStep,
 } from '@requests/common/aer';
 import { AerVerificationSubmitTaskPayload } from '@requests/common/aer/aer.types';
-import { dataGapsMethodologiesConservativeProvider } from '@requests/tasks/aer-verification-submit/subtasks/data-gaps-methodologies/data-gaps-methodologies-conservative/data-gaps-methodologies-conservative.form-provider';
+import { dataGapsMethodologiesConservativeFormProvider } from '@requests/tasks/aer-verification-submit/subtasks/data-gaps-methodologies/data-gaps-methodologies-conservative/data-gaps-methodologies-conservative.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({
@@ -34,7 +34,7 @@ import { WizardStepComponent } from '@shared/components';
   ],
   standalone: true,
   templateUrl: './data-gaps-methodologies-conservative.component.html',
-  providers: [dataGapsMethodologiesConservativeProvider],
+  providers: [dataGapsMethodologiesConservativeFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DataGapsMethodologiesConservativeComponent {

@@ -12,8 +12,8 @@ import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 import { ButtonDirective, WarningTextComponent } from '@netz/govuk-components';
 
 import { TaskItemStatus } from '@requests/common';
+import { buildEmpEmissionSourceValidationFormGroup } from '@requests/common/components/emissions/emission-sources-and-fuel-types-used-form/emission-sources-and-fuel-types-used-form.form-provider';
 import { EMISSION_SOURCES_AND_FUEL_TYPES_USED_FORM_STEP } from '@requests/common/components/emissions/emission-sources-and-fuel-types-used-form/emission-sources-and-fuel-types-used-form.helper';
-import { buildEmpEmissionSourceValidationFormGroup } from '@requests/common/components/emissions/emission-sources-and-fuel-types-used-form/emission-sources-and-fuel-types-used-form.provider';
 import { EMISSIONS_SUB_TASK } from '@requests/common/components/emissions/emissions.helpers';
 import { ShipStepTitleCustomPipe } from '@requests/common/components/emissions/pipes';
 import { ReturnToShipsListTableComponent } from '@requests/common/components/emissions/return-to-ships-list-table';
@@ -21,7 +21,7 @@ import { empCommonQuery } from '@requests/common/emp/+state';
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
 import { emissionsSourcesItemValidator, emissionsSourcesValidator } from '@requests/common/emp/subtasks/emissions';
 import { EmissionsWizardStep } from '@requests/common/emp/subtasks/emissions/emissions.helpers';
-import { emissionShipSubtasksMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { emissionShipSubtasksMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { findNotAssociatedFuelFactors } from '@requests/common/utils/emissions';
 import { EmissionSourcesAndFuelTypesUsedSummaryTemplateComponent, XmlErrorSummaryComponent } from '@shared/components';
 import { FuelOriginTitlePipe } from '@shared/pipes';

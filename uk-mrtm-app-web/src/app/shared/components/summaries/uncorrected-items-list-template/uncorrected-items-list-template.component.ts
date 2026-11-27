@@ -9,7 +9,7 @@ import {
   AER_VERIFIER_FINDINGS_STEP_ITEM_DELETE,
   AER_VERIFIER_FINDINGS_STEP_ITEM_FORM_ADD,
   AER_VERIFIER_FINDINGS_STEP_ITEM_FORM_EDIT,
-} from '@requests/common/aer/aer.consts';
+} from '@requests/common/aer/aer.constants';
 
 @Component({
   selector: 'mrtm-uncorrected-items-list-template',

@@ -7,4 +7,4 @@ export * from './reduction-claim-fuel-purchase';
 export * from './reduction-claim-details';
 export * from './side-effects';
 export * from './reduction-claim.helpers';
-export * from './reduction-claim.map';
+export * from './reduction-claim.subtask-map';

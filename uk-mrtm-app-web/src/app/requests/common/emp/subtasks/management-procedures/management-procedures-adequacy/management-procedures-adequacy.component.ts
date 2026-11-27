@@ -7,12 +7,12 @@ import { DetailsComponent } from '@netz/govuk-components';
 
 import { EmpProcedureFormComponent } from '@requests/common/emp/components/emp-procedure-form';
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
+import { managementProceduresMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   MANAGEMENT_PROCEDURES_SUB_TASK,
   managementProceduresAdequacyFormProvider,
   ManagementProceduresWizardStep,
 } from '@requests/common/emp/subtasks/management-procedures';
-import { managementProceduresMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { WizardStepComponent } from '@shared/components';
 

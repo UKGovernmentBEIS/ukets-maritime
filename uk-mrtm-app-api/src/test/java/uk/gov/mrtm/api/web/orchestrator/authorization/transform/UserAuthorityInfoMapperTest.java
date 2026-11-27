@@ -21,7 +21,6 @@ class UserAuthorityInfoMapperTest {
         AuthorityStatus authorityStatus = AuthorityStatus.ACTIVE;
         String firstName = "firstName";
         String lastName = "lastName";
-        Boolean locked = false;
 
         UserAuthorityDTO userAuthority = UserAuthorityDTO.builder()
             .userId(userId)

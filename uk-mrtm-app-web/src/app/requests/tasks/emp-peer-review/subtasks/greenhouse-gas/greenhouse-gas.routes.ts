@@ -1,6 +1,6 @@
 import { Route } from '@angular/router';
 
-import { greenhouseGasMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { greenhouseGasMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 
 export const GREENHOUSE_GAS_ROUTES: Route[] = [
   {

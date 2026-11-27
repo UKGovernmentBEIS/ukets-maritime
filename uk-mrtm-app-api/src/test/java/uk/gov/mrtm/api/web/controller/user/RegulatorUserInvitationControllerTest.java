@@ -173,18 +173,16 @@ class RegulatorUserInvitationControllerTest {
     }
 
 	private RegulatorInvitedUserDTO createInvitedUser() {
-		RegulatorInvitedUserDTO invitedUser = 
-				RegulatorInvitedUserDTO.builder()
-					.userDetails(RegulatorInvitedUserDetailsDTO.builder()
-									.firstName("fn")
-									.lastName("ln")
-									.email("em@em.gr")
-									.jobTitle("title")
-									.phoneNumber("210000")
-									.build())
-					.permissions(Map.of(MANAGE_USERS_AND_CONTACTS, NONE))
-					.build();
-		return invitedUser;
+        return RegulatorInvitedUserDTO.builder()
+            .userDetails(RegulatorInvitedUserDetailsDTO.builder()
+                            .firstName("fn")
+                            .lastName("ln")
+                            .email("em@em.gr")
+                            .jobTitle("title")
+                            .phoneNumber("210000")
+                            .build())
+            .permissions(Map.of(MANAGE_USERS_AND_CONTACTS, NONE))
+            .build();
 	}
 
 }

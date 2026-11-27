@@ -12,8 +12,8 @@ import {
   APPLICATION_DETAILS_SUBTASK,
   ApplicationDetailsWizardSteps,
 } from '@requests/common/site-visit/subtasks/application-details';
-import { provideEvidenceRequestTypeForm } from '@requests/common/site-visit/subtasks/application-details/application-details-evidence/application-details-evidence.form-provider';
-import { siteVisitSubtasksMap } from '@requests/common/site-visit/subtasks/site-visit.subtasks-map';
+import { evidenceRequestTypeFormProvider } from '@requests/common/site-visit/subtasks/application-details/application-details-evidence/application-details-evidence.form-provider';
+import { siteVisitSubtaskMap } from '@requests/common/site-visit/subtasks/site-visit.subtask-map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import {
   MultipleFileInputComponent,
@@ -31,7 +31,7 @@ import {
     TextareaComponent,
   ],
   templateUrl: './application-details-evidence.component.html',
-  providers: [provideEvidenceRequestTypeForm],
+  providers: [evidenceRequestTypeFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ApplicationDetailsEvidenceComponent {
@@ -41,7 +41,7 @@ export class ApplicationDetailsEvidenceComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly formGroup = inject(TASK_FORM);
-  readonly subtaskMap = siteVisitSubtasksMap.applicationDetails;
+  readonly subtaskMap = siteVisitSubtaskMap.applicationDetails;
   readonly reportingYear = this.store.select(siteVisitCommonQuery.selectYear);
   readonly downloadUrl = this.store.select(requestTaskQuery.selectTasksDownloadUrl);
 

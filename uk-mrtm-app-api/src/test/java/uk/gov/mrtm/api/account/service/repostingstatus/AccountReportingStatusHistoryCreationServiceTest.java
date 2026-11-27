@@ -171,7 +171,7 @@ class AccountReportingStatusHistoryCreationServiceTest {
 
         assertThat(businessException.getErrorCode()).isEqualTo(MrtmErrorCode.ACCOUNT_REPORTING_STATUS_NOT_CHANGED);
 
-        assertThat(accountReportingStatus.getReportingStatusHistoryList()).hasSize(0);
+        assertThat(accountReportingStatus.getReportingStatusHistoryList()).isEmpty();
 
         verify(reportingStatusRepository).findByAccountIdAndYear(accountId, year);
         verifyNoMoreInteractions(accountQueryService, reportingStatusRepository);

@@ -13,7 +13,7 @@ import {
   AER_AMEND_ROUTE_PREFIX,
   AER_ROUTE_PREFIX,
   AER_VERIFICATION_SUBMIT_ROUTE_PREFIX,
-} from '@requests/common/aer/aer.consts';
+} from '@requests/common/aer/aer.constants';
 import { EU_XML_IMPORT_ROUTE_PREFIX } from '@requests/common/eu-xml-import';
 import {
   NON_COMPLIANCE_AMEND_DETAILS_ROUTE_PREFIX,
@@ -34,7 +34,7 @@ import {
 } from '@requests/common/provide-note-redirect';
 import { taskProviders } from '@requests/common/task.providers';
 import { AER_REVIEW_ROUTE_PREFIX } from '@requests/tasks/aer-review';
-import { EMP_SUBMIT_ROUTE_PREFIX } from '@requests/tasks/emp-submit/emp-submit.const';
+import { EMP_SUBMIT_ROUTE_PREFIX } from '@requests/tasks/emp-submit/emp-submit.constants';
 import { canActivatePendingPaymentProcess } from '@requests/tasks/payment/payment.guard';
 import { SITE_VISIT_AMENDS_ROUTE_PREFIX } from '@requests/tasks/site-visit-amends';
 import { SITE_VISIT_PEER_REVIEW_ROUTE_PREFIX } from '@requests/tasks/site-visit-peer-review';

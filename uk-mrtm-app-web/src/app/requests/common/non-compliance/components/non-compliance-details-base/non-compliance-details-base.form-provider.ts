@@ -9,7 +9,7 @@ import { NonComplianceDetailsBase } from '@requests/common/non-compliance/non-co
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { todayOrPastDateValidator } from '@shared/validators';
 
-export const nonComplianceDetailsBaseProvider: Provider = {
+export const nonComplianceDetailsBaseFormProvider: Provider = {
   provide: TASK_FORM,
   deps: [FormBuilder, RequestTaskStore],
   useFactory: (formBuilder: FormBuilder, store: RequestTaskStore) => {

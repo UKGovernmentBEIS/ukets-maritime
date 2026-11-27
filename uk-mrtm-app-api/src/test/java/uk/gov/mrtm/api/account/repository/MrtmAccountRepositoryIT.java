@@ -6,12 +6,18 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.test.annotation.DirtiesContext;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import uk.gov.mrtm.api.account.domain.MrtmAccount;
 import uk.gov.mrtm.api.account.domain.MrtmAccountStatus;
 import uk.gov.mrtm.api.account.domain.MrtmEmissionTradingScheme;
+import uk.gov.mrtm.api.account.domain.dto.MrtmAccountContactInfoDTO;
 import uk.gov.mrtm.api.account.domain.dto.MrtmAccountInfoDTO;
+import uk.gov.mrtm.api.account.domain.dto.MrtmCaSiteContactSearchCriteriaDTO;
+import uk.gov.mrtm.api.account.domain.dto.MrtmVbSiteContactSearchCriteriaDTO;
 import uk.gov.mrtm.api.common.domain.AddressState;
 import uk.gov.netz.api.account.domain.AccountContactType;
 import uk.gov.netz.api.common.AbstractContainerBaseTest;
@@ -197,6 +203,123 @@ class MrtmAccountRepositoryIT extends AbstractContainerBaseTest {
 
         assertThat(accountInfoDTOs).hasSize(1);
         assertThat(new ArrayList<>(accountInfoDTOs).getFirst()).isEqualTo(dto1);
+    }
+
+    @Test
+    void findAccountContactsByVbAndContactType() {
+        final Long vbId = 100L;
+        MrtmAccount account1 = createAccount(1L, "0000001", null, CompetentAuthorityEnum.ENGLAND);
+        account1.setName("Bravo");
+        account1.getContacts().put(AccountContactType.VB_SITE, "verifier-1");
+        MrtmAccount account2 = createAccount(2L, "0000002", null, CompetentAuthorityEnum.ENGLAND);
+        account2.setName("Alpha");
+        account2.getContacts().put(AccountContactType.VB_SITE, "verifier-2");
+        createAccount(3L, "0000003", null, CompetentAuthorityEnum.ENGLAND).setName("Charlie"); // unassigned
+        MrtmAccount otherVbAccount = createAccount(4L, "0000004", null, CompetentAuthorityEnum.ENGLAND);
+        otherVbAccount.setVerificationBodyId(200L);
+        entityManager.flush();
+        entityManager.clear();
+
+        // no filters: all accounts of the VB, unassigned included, paged, sorted by name asc
+        Page<MrtmAccountContactInfoDTO> all = repository.findAccountContactsByVbAndContactType(
+            PageRequest.of(0, 2, Sort.by(Sort.Direction.ASC, "name")), vbId, AccountContactType.VB_SITE, null, null);
+        assertThat(all.getTotalElements()).isEqualTo(3);
+        assertThat(all.getContent()).hasSize(2);
+        assertThat(all.getContent().getFirst())
+            .isEqualTo(new MrtmAccountContactInfoDTO(2L, "Alpha", "0000002", MrtmAccountStatus.NEW, "verifier-2"));
+        assertThat(all.getContent()).extracting(MrtmAccountContactInfoDTO::getAccountName).containsExactly("Alpha", "Bravo");
+
+        // sorted by name desc
+        Page<MrtmAccountContactInfoDTO> desc = repository.findAccountContactsByVbAndContactType(
+            PageRequest.of(0, 10, Sort.by(Sort.Direction.DESC, "name")), vbId, AccountContactType.VB_SITE, null, null);
+        assertThat(desc.getContent()).extracting(MrtmAccountContactInfoDTO::getAccountName)
+            .containsExactly("Charlie", "Bravo", "Alpha");
+
+        // filter by business id (exact)
+        Page<MrtmAccountContactInfoDTO> byBusinessId = repository.findAccountContactsByVbAndContactType(
+            PageRequest.of(0, 10), vbId, AccountContactType.VB_SITE, "2", null);
+        assertThat(byBusinessId.getContent()).extracting(MrtmAccountContactInfoDTO::getAccountId).containsExactly(2L);
+
+        // filter by assigned verifier
+        Page<MrtmAccountContactInfoDTO> byUserId = repository.findAccountContactsByVbAndContactType(
+            PageRequest.of(0, 10), vbId, AccountContactType.VB_SITE, null, "verifier-1");
+        assertThat(byUserId.getContent()).extracting(MrtmAccountContactInfoDTO::getAccountId).containsExactly(1L);
+
+        // business id + verifier combined
+        Page<MrtmAccountContactInfoDTO> combined = repository.findAccountContactsByVbAndContactType(
+            PageRequest.of(0, 10), vbId, AccountContactType.VB_SITE, "1", "verifier-1");
+        assertThat(combined.getContent()).extracting(MrtmAccountContactInfoDTO::getAccountId).containsExactly(1L);
+
+        // no match
+        Page<MrtmAccountContactInfoDTO> none = repository.findAccountContactsByVbAndContactType(
+            PageRequest.of(0, 10), vbId, AccountContactType.VB_SITE, "2", "verifier-1");
+        assertThat(none.getTotalElements()).isZero();
+
+        // SITE_CONTACTS_ALL — same as omitting userId
+        Page<MrtmAccountContactInfoDTO> allSentinel = repository.findAccountContactsByVbAndContactType(
+            PageRequest.of(0, 10), vbId, AccountContactType.VB_SITE, null,
+            MrtmVbSiteContactSearchCriteriaDTO.SITE_CONTACTS_ALL);
+        assertThat(allSentinel.getTotalElements()).isEqualTo(3);
+
+        // SITE_CONTACTS_UNASSIGNED — only accounts with no assignee
+        Page<MrtmAccountContactInfoDTO> unassigned = repository.findAccountContactsByVbAndContactType(
+            PageRequest.of(0, 10), vbId, AccountContactType.VB_SITE, null,
+            MrtmVbSiteContactSearchCriteriaDTO.SITE_CONTACTS_UNASSIGNED);
+        assertThat(unassigned.getTotalElements()).isEqualTo(1);
+        assertThat(unassigned.getContent()).extracting(MrtmAccountContactInfoDTO::getAccountId).containsExactly(3L);
+        assertThat(unassigned.getContent().getFirst().getUserId()).isNull();
+    }
+
+    @Test
+    void findAccountContactsByCaAndContactType() {
+        final CompetentAuthorityEnum ca = CompetentAuthorityEnum.ENGLAND;
+        final Set<MrtmAccountStatus> excluded = Set.of(MrtmAccountStatus.CLOSED);
+
+        MrtmAccount account1 = createAccount(1L, "0000001", null, ca);
+        account1.setName("Bravo");
+        account1.getContacts().put(AccountContactType.CA_SITE, "regulator-1");
+        MrtmAccount account2 = createAccount(2L, "0000002", null, ca);
+        account2.setName("Alpha");
+        account2.getContacts().put(AccountContactType.CA_SITE, "regulator-2");
+        createAccount(3L, "0000003", null, ca).setName("Charlie"); // unassigned
+        MrtmAccount closed = createAccount(4L, "0000004", null, ca);
+        closed.setName("Closed");
+        closed.setStatus(MrtmAccountStatus.CLOSED);
+        createAccount(5L, "0000005", null, CompetentAuthorityEnum.SCOTLAND); // other CA
+        entityManager.flush();
+        entityManager.clear();
+
+        Page<MrtmAccountContactInfoDTO> all = repository.findAccountContactsByCaAndContactType(
+            PageRequest.of(0, 10), ca, AccountContactType.CA_SITE, excluded, null, null);
+        assertThat(all.getTotalElements()).isEqualTo(3);
+        assertThat(all.getContent()).extracting(MrtmAccountContactInfoDTO::getAccountName)
+            .containsExactly("Alpha", "Bravo", "Charlie");
+        assertThat(all.getContent().getFirst())
+            .isEqualTo(new MrtmAccountContactInfoDTO(2L, "Alpha", "0000002", MrtmAccountStatus.NEW, "regulator-2"));
+
+        Page<MrtmAccountContactInfoDTO> byBusinessId = repository.findAccountContactsByCaAndContactType(
+            PageRequest.of(0, 10), ca, AccountContactType.CA_SITE, excluded, "1", null);
+        assertThat(byBusinessId.getContent()).extracting(MrtmAccountContactInfoDTO::getAccountId).containsExactly(1L);
+
+        Page<MrtmAccountContactInfoDTO> byUserId = repository.findAccountContactsByCaAndContactType(
+            PageRequest.of(0, 10), ca, AccountContactType.CA_SITE, excluded, null, "regulator-1");
+        assertThat(byUserId.getContent()).extracting(MrtmAccountContactInfoDTO::getAccountId).containsExactly(1L);
+
+        Page<MrtmAccountContactInfoDTO> none = repository.findAccountContactsByCaAndContactType(
+            PageRequest.of(0, 10), ca, AccountContactType.CA_SITE, excluded, "1", "regulator-2");
+        assertThat(none.getTotalElements()).isZero();
+
+        Page<MrtmAccountContactInfoDTO> allSentinel = repository.findAccountContactsByCaAndContactType(
+            PageRequest.of(0, 10), ca, AccountContactType.CA_SITE, excluded, null,
+            MrtmCaSiteContactSearchCriteriaDTO.SITE_CONTACTS_ALL);
+        assertThat(allSentinel.getTotalElements()).isEqualTo(3);
+
+        Page<MrtmAccountContactInfoDTO> unassigned = repository.findAccountContactsByCaAndContactType(
+            PageRequest.of(0, 10), ca, AccountContactType.CA_SITE, excluded, null,
+            MrtmCaSiteContactSearchCriteriaDTO.SITE_CONTACTS_UNASSIGNED);
+        assertThat(unassigned.getTotalElements()).isEqualTo(1);
+        assertThat(unassigned.getContent()).extracting(MrtmAccountContactInfoDTO::getAccountId).containsExactly(3L);
+        assertThat(unassigned.getContent().getFirst().getUserId()).isNull();
     }
 
     private MrtmAccount createAccount(Long id, String imoNumber, Integer registryId,

@@ -10,21 +10,25 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.aop.aspectj.annotation.AspectJProxyFactory;
 import org.springframework.aop.framework.AopProxy;
 import org.springframework.aop.framework.DefaultAopProxyFactory;
+import org.springframework.data.domain.Sort;
 import org.springframework.format.support.FormattingConversionService;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultHandlers;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import uk.gov.mrtm.api.account.domain.MrtmAccountStatus;
+import uk.gov.mrtm.api.account.domain.dto.MrtmAccountContactInfoDTO;
+import uk.gov.mrtm.api.account.domain.dto.MrtmAccountContactInfoResponse;
+import uk.gov.mrtm.api.account.domain.dto.MrtmVbSiteContactSearchCriteriaDTO;
+import uk.gov.mrtm.api.account.service.MrtmAccountVbSiteContactService;
 import uk.gov.netz.api.account.domain.dto.AccountContactDTO;
-import uk.gov.netz.api.account.domain.dto.AccountContactVbInfoDTO;
-import uk.gov.netz.api.account.domain.dto.AccountContactVbInfoResponse;
 import uk.gov.netz.api.account.service.AccountVbSiteContactService;
 import uk.gov.netz.api.authorization.core.domain.AppUser;
 import uk.gov.netz.api.authorization.rules.services.AppUserAuthorizationService;
 import uk.gov.netz.api.authorization.rules.services.RoleAuthorizationService;
 import uk.gov.netz.api.common.constants.RoleTypeConstants;
-import uk.gov.netz.api.common.domain.TestEmissionTradingScheme;
+import uk.gov.netz.api.common.domain.PagingRequest;
 import uk.gov.netz.api.common.exception.BusinessException;
 import uk.gov.netz.api.common.exception.ErrorCode;
 import uk.gov.mrtm.api.web.config.AppUserArgumentResolver;
@@ -37,7 +41,6 @@ import uk.gov.netz.api.security.AuthorizedRoleAspect;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
@@ -62,6 +65,9 @@ class VbSiteContactControllerTest {
 
     @Mock
     private AccountVbSiteContactService service;
+
+    @Mock
+    private MrtmAccountVbSiteContactService mrtmAccountVbSiteContactService;
 
     @Mock
     private RoleAuthorizationService roleAuthorizationService;
@@ -99,16 +105,22 @@ class VbSiteContactControllerTest {
     @Test
     void getVbSiteContacts() throws Exception {
         final AppUser user = AppUser.builder().roleType(RoleTypeConstants.VERIFIER).build();
+        final PagingRequest paging = PagingRequest.builder().pageNumber(0).pageSize(2).build();
+        final MrtmVbSiteContactSearchCriteriaDTO searchCriteria = MrtmVbSiteContactSearchCriteriaDTO.builder().build();
 
-        AccountContactVbInfoResponse accountVbSiteContactInfoResponse = AccountContactVbInfoResponse.builder()
+        MrtmAccountContactInfoResponse response = MrtmAccountContactInfoResponse.builder()
                 .contacts(List.of(
-                        new AccountContactVbInfoDTO(1L, "accountName1", TestEmissionTradingScheme.DUMMY_EMISSION_TRADING_SCHEME, "userId1"),
-                        new AccountContactVbInfoDTO(2L, "accountName2", TestEmissionTradingScheme.DUMMY_EMISSION_TRADING_SCHEME_2, "userId2")
+                        MrtmAccountContactInfoDTO.builder().accountId(1L).accountName("accountName1")
+                            .imoNumber("1111111").accountStatus(MrtmAccountStatus.LIVE).userId("userId1").build(),
+                        MrtmAccountContactInfoDTO.builder().accountId(2L).accountName("accountName2")
+                            .imoNumber("2222222").accountStatus(MrtmAccountStatus.NEW).build()
                     ))
-                .editable(false).build();
+                .editable(false)
+                .totalItems(2L)
+                .build();
 
         when(appSecurityComponent.getAuthenticatedUser()).thenReturn(user);
-        when(service.getAccountsAndVbSiteContacts(user, 0, 2)).thenReturn(accountVbSiteContactInfoResponse);
+        when(mrtmAccountVbSiteContactService.getAccountsAndVbSiteContacts(user, paging, searchCriteria)).thenReturn(response);
 
         mockMvc.perform(MockMvcRequestBuilders.get(VB_SITE_CONTACT_CONTROLLER_PATH + "?page=0&size=2")
                 .contentType(MediaType.APPLICATION_JSON))
@@ -116,15 +128,45 @@ class VbSiteContactControllerTest {
                 .andDo(MockMvcResultHandlers.print())
                 .andExpect(jsonPath("contacts[0].accountId").value(1L))
                 .andExpect(jsonPath("contacts[0].accountName").value("accountName1"))
-                .andExpect(jsonPath("contacts[0].type").value("DUMMY"))
+                .andExpect(jsonPath("contacts[0].imoNumber").value("1111111"))
+                .andExpect(jsonPath("contacts[0].accountStatus").value("LIVE"))
                 .andExpect(jsonPath("contacts[0].userId").value("userId1"))
                 .andExpect(jsonPath("contacts[1].accountId").value(2L))
                 .andExpect(jsonPath("contacts[1].accountName").value("accountName2"))
-                .andExpect(jsonPath("contacts[1].type").value("DUMMY2"))
-                .andExpect(jsonPath("contacts[1].userId").value("userId2"));
+                .andExpect(jsonPath("contacts[1].imoNumber").value("2222222"))
+                .andExpect(jsonPath("contacts[1].accountStatus").value("NEW"))
+                .andExpect(jsonPath("contacts[1].userId").doesNotExist())
+                .andExpect(jsonPath("totalItems").value(2));
 
         verify(appSecurityComponent, times(1)).getAuthenticatedUser();
-        verify(service, times(1)).getAccountsAndVbSiteContacts(user,0, 2);
+        verify(mrtmAccountVbSiteContactService, times(1)).getAccountsAndVbSiteContacts(user, paging, searchCriteria);
+    }
+
+    @Test
+    void getVbSiteContacts_withSearchCriteria() throws Exception {
+        final AppUser user = AppUser.builder().roleType(RoleTypeConstants.VERIFIER).build();
+        final PagingRequest paging = PagingRequest.builder().pageNumber(1).pageSize(10).build();
+        final MrtmVbSiteContactSearchCriteriaDTO searchCriteria = MrtmVbSiteContactSearchCriteriaDTO.builder()
+            .businessId("MA0001").userId("verifier-1").direction(Sort.Direction.DESC).build();
+
+        MrtmAccountContactInfoResponse response = MrtmAccountContactInfoResponse.builder()
+                .contacts(List.of())
+                .editable(true)
+                .totalItems(0L)
+                .build();
+
+        when(appSecurityComponent.getAuthenticatedUser()).thenReturn(user);
+        when(mrtmAccountVbSiteContactService.getAccountsAndVbSiteContacts(user, paging, searchCriteria)).thenReturn(response);
+
+        mockMvc.perform(MockMvcRequestBuilders.get(VB_SITE_CONTACT_CONTROLLER_PATH
+                    + "?page=1&size=10&businessId=MA0001&userId=verifier-1&direction=DESC")
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("contacts").isEmpty())
+                .andExpect(jsonPath("editable").value(true))
+                .andExpect(jsonPath("totalItems").value(0));
+
+        verify(mrtmAccountVbSiteContactService, times(1)).getAccountsAndVbSiteContacts(user, paging, searchCriteria);
     }
 
     @Test
@@ -141,7 +183,8 @@ class VbSiteContactControllerTest {
                 .andExpect(status().isForbidden());
 
         verify(appSecurityComponent, times(1)).getAuthenticatedUser();
-        verify(service, never()).getAccountsAndVbSiteContacts(any(), anyInt(), anyInt());
+        verify(mrtmAccountVbSiteContactService, never()).getAccountsAndVbSiteContacts(
+            any(AppUser.class), any(PagingRequest.class), any(MrtmVbSiteContactSearchCriteriaDTO.class));
     }
 
     @Test

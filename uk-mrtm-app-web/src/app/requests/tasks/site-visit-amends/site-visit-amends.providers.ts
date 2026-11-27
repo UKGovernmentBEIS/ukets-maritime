@@ -7,14 +7,14 @@ import { ApplicationDetailsEvidencePayloadMutator } from '@requests/common/site-
 import { ApplicationDetailsSummarySideEffect } from '@requests/common/site-visit/subtasks/application-details/application-details-summary';
 import { SiteVisitAmendsApiService, SiteVisitAmendsService } from '@requests/tasks/site-visit-amends/services';
 import {
-  SiteVisitRequestedChangesFlowManager,
-  SiteVisitRequestedChangesQuestionPayloadMutator,
+  RequestedChangesFlowManager,
+  RequestedChangesQuestionPayloadMutator,
 } from '@requests/tasks/site-visit-amends/subtasks/requested-changes';
 
 export const provideTaskPayloadMutators = (): EnvironmentProviders =>
   makeEnvironmentProviders([
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: ApplicationDetailsEvidencePayloadMutator },
-    { provide: PAYLOAD_MUTATORS, multi: true, useClass: SiteVisitRequestedChangesQuestionPayloadMutator },
+    { provide: PAYLOAD_MUTATORS, multi: true, useClass: RequestedChangesQuestionPayloadMutator },
   ]);
 
 export const provideTaskSideEffects = (): EnvironmentProviders =>
@@ -29,5 +29,5 @@ export const provideTaskServices = (): EnvironmentProviders =>
 export const provideWizardFlowManagers = (): EnvironmentProviders =>
   makeEnvironmentProviders([
     { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: ApplicationDetailsFlowManager },
-    { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: SiteVisitRequestedChangesFlowManager },
+    { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: RequestedChangesFlowManager },
   ]);

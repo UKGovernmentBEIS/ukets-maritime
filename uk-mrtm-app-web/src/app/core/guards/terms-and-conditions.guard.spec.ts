@@ -6,9 +6,9 @@ import { lastValueFrom, of } from 'rxjs';
 import { AuthoritiesService, TermsAndConditionsService, UsersService } from '@mrtm/api';
 
 import { AuthStore } from '@netz/common/auth';
+import { ConfigStore } from '@netz/common/config';
 import { ActivatedRouteStub } from '@netz/common/testing';
 
-import { ConfigStore } from '@core/config';
 import {
   mockAuthorityService,
   mockAuthService,

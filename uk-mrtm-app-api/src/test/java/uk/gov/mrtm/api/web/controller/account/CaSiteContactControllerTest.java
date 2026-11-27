@@ -16,12 +16,14 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultHandlers;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import uk.gov.mrtm.api.account.domain.MrtmAccountStatus;
+import uk.gov.mrtm.api.account.domain.dto.MrtmCaSiteContactSearchCriteriaDTO;
+import uk.gov.mrtm.api.account.domain.dto.MrtmAccountContactInfoDTO;
+import uk.gov.mrtm.api.account.domain.dto.MrtmAccountContactInfoResponse;
+import uk.gov.mrtm.api.account.service.MrtmAccountCaSiteContactService;
 import uk.gov.mrtm.api.web.config.AppUserArgumentResolver;
 import uk.gov.mrtm.api.web.controller.exception.ExceptionControllerAdvice;
 import uk.gov.netz.api.account.domain.dto.AccountContactDTO;
-import uk.gov.netz.api.account.domain.dto.AccountContactInfoDTO;
-import uk.gov.netz.api.account.domain.dto.AccountContactInfoResponse;
-import uk.gov.netz.api.account.domain.dto.SiteContactSearchCriteriaDTO;
 import uk.gov.netz.api.account.service.AccountCaSiteContactService;
 import uk.gov.netz.api.authorization.core.domain.AppUser;
 import uk.gov.netz.api.authorization.rules.services.AppUserAuthorizationService;
@@ -64,6 +66,9 @@ class CaSiteContactControllerTest {
     private AccountCaSiteContactService accountCaSiteContactService;
 
     @Mock
+    private MrtmAccountCaSiteContactService mrtmAccountCaSiteContactService;
+
+    @Mock
     private RoleAuthorizationService roleAuthorizationService;
 
     @Mock
@@ -99,16 +104,21 @@ class CaSiteContactControllerTest {
     @Test
     void getCaSiteContacts() throws Exception {
         final AppUser user = AppUser.builder().roleType(RoleTypeConstants.REGULATOR).build();
-        SiteContactSearchCriteriaDTO searchCriteria = SiteContactSearchCriteriaDTO.builder().businessId("businessId").build();
-        AccountContactInfoResponse accountCASiteContactInfoResponse = AccountContactInfoResponse.builder()
+        final PagingRequest paging = PagingRequest.builder().pageNumber(0).pageSize(2).build();
+        final MrtmCaSiteContactSearchCriteriaDTO searchCriteria = MrtmCaSiteContactSearchCriteriaDTO.builder()
+            .businessId("businessId").build();
+        MrtmAccountContactInfoResponse response = MrtmAccountContactInfoResponse.builder()
                 .contacts(List.of(
-                        AccountContactInfoDTO.builder().accountId(1L).accountName("accountName1").userId("userId1").build(),
-                        AccountContactInfoDTO.builder().accountId(2L).accountName("accountName2").userId("userId2").build()))
-                .editable(false).build();
+                        MrtmAccountContactInfoDTO.builder().accountId(1L).accountName("accountName1")
+                            .imoNumber("1111111").accountStatus(MrtmAccountStatus.LIVE).userId("userId1").build(),
+                        MrtmAccountContactInfoDTO.builder().accountId(2L).accountName("accountName2")
+                            .imoNumber("2222222").accountStatus(MrtmAccountStatus.NEW).userId("userId2").build()))
+                .editable(false)
+                .totalItems(2L)
+                .build();
 
         when(appSecurityComponent.getAuthenticatedUser()).thenReturn(user);
-        when(accountCaSiteContactService.getAccountsAndCaSiteContacts(user, PagingRequest.builder().pageNumber(0).pageSize(2).build(),
-            searchCriteria)).thenReturn(accountCASiteContactInfoResponse);
+        when(mrtmAccountCaSiteContactService.getAccountsAndCaSiteContacts(user, paging, searchCriteria)).thenReturn(response);
 
         mockMvc.perform(MockMvcRequestBuilders.get(CA_SITE_CONTACT_CONTROLLER_PATH + "?page=0&size=2&businessId=businessId")
                 .contentType(MediaType.APPLICATION_JSON))
@@ -116,14 +126,41 @@ class CaSiteContactControllerTest {
                 .andDo(MockMvcResultHandlers.print())
                 .andExpect(jsonPath("contacts[0].accountId").value(1L))
                 .andExpect(jsonPath("contacts[0].accountName").value("accountName1"))
+                .andExpect(jsonPath("contacts[0].imoNumber").value("1111111"))
+                .andExpect(jsonPath("contacts[0].accountStatus").value("LIVE"))
                 .andExpect(jsonPath("contacts[0].userId").value("userId1"))
                 .andExpect(jsonPath("contacts[1].accountId").value(2L))
-                .andExpect(jsonPath("contacts[1].accountName").value("accountName2"))
-                .andExpect(jsonPath("contacts[1].userId").value("userId2"));
+                .andExpect(jsonPath("contacts[1].imoNumber").value("2222222"))
+                .andExpect(jsonPath("contacts[1].accountStatus").value("NEW"))
+                .andExpect(jsonPath("totalItems").value(2));
 
         verify(appSecurityComponent, times(1)).getAuthenticatedUser();
-        verify(accountCaSiteContactService, times(1))
-            .getAccountsAndCaSiteContacts(user, PagingRequest.builder().pageNumber(0).pageSize(2).build(), searchCriteria);
+        verify(mrtmAccountCaSiteContactService, times(1)).getAccountsAndCaSiteContacts(user, paging, searchCriteria);
+    }
+
+    @Test
+    void getCaSiteContacts_withAssignedRegulatorFilter() throws Exception {
+        final AppUser user = AppUser.builder().roleType(RoleTypeConstants.REGULATOR).build();
+        final PagingRequest paging = PagingRequest.builder().pageNumber(0).pageSize(10).build();
+        final MrtmCaSiteContactSearchCriteriaDTO searchCriteria = MrtmCaSiteContactSearchCriteriaDTO.builder()
+            .businessId("MA0001").userId("regulator-1").build();
+        MrtmAccountContactInfoResponse response = MrtmAccountContactInfoResponse.builder()
+                .contacts(List.of())
+                .editable(true)
+                .totalItems(0L)
+                .build();
+
+        when(appSecurityComponent.getAuthenticatedUser()).thenReturn(user);
+        when(mrtmAccountCaSiteContactService.getAccountsAndCaSiteContacts(user, paging, searchCriteria)).thenReturn(response);
+
+        mockMvc.perform(MockMvcRequestBuilders.get(CA_SITE_CONTACT_CONTROLLER_PATH
+                    + "?page=0&size=10&businessId=MA0001&userId=regulator-1")
+                .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("contacts").isEmpty())
+                .andExpect(jsonPath("editable").value(true));
+
+        verify(mrtmAccountCaSiteContactService, times(1)).getAccountsAndCaSiteContacts(user, paging, searchCriteria);
     }
 
     @Test
@@ -140,7 +177,8 @@ class CaSiteContactControllerTest {
                 .andExpect(status().isForbidden());
 
         verify(appSecurityComponent, times(1)).getAuthenticatedUser();
-        verify(accountCaSiteContactService, never()).getAccountsAndCaSiteContacts(any(), any(), any());
+        verify(mrtmAccountCaSiteContactService, never()).getAccountsAndCaSiteContacts(
+            any(AppUser.class), any(PagingRequest.class), any(MrtmCaSiteContactSearchCriteriaDTO.class));
     }
 
     @Test

@@ -4,8 +4,8 @@ import { CanActivate, Router, RouterStateSnapshot, UrlTree } from '@angular/rout
 import { combineLatest, first, map, Observable, of, switchMap } from 'rxjs';
 
 import { AuthStore } from '@netz/common/auth';
+import { ConfigStore, selectIsFeatureEnabled } from '@netz/common/config';
 
-import { ConfigStore, selectIsFeatureEnabled } from '@core/config';
 import { AuthService } from '@core/services/auth.service';
 import { LatestTermsStore } from '@core/store/latest-terms/latest-terms.store';
 
@@ -21,7 +21,7 @@ export class TermsAndConditionsGuard implements CanActivate {
     return this.authService.checkUser().pipe(
       switchMap(() =>
         combineLatest([
-          this.configStore.pipe(selectIsFeatureEnabled('terms')),
+          this.configStore.rxSelect(selectIsFeatureEnabled('terms')),
           this.latestTermsStore,
           of(this.authStore.state),
         ]),

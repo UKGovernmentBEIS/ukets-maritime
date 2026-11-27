@@ -3,14 +3,12 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 
 import { RegisteredOwnerShipDetails } from '@mrtm/api';
 
-import { LinkDirective } from '@netz/govuk-components';
-
 import { HTML_DIFF, HtmlDiffDirective } from '@shared/directives';
 import { mergeDiffShipDetails } from '@shared/utils';
 
 @Component({
   selector: 'mrtm-summary-registered-owner-ship-details',
-  imports: [HtmlDiffDirective, LinkDirective, NgTemplateOutlet],
+  imports: [HtmlDiffDirective, NgTemplateOutlet],
   standalone: true,
   templateUrl: './summary-registered-owner-ship-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,9 +29,7 @@ export class SummaryRegisteredOwnerShipDetailsComponent {
     return this.isExpandedStates.get(this.registeredOwnerUniqueIdentifier()) ?? false;
   }
 
-  onToggleAssociatedShips(event: MouseEvent): void {
-    event.preventDefault();
-    event.stopPropagation();
+  onToggleAssociatedShips(): void {
     this.isExpandedStates.set(this.registeredOwnerUniqueIdentifier(), !this.isExpanded());
   }
 }

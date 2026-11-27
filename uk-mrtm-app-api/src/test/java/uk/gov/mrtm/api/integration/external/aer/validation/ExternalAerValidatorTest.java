@@ -129,14 +129,14 @@ class ExternalAerValidatorTest {
 
         assertThat(be.getErrorCode()).isEqualTo(MrtmErrorCode.INVALID_AER);
         assertThat(be.getData()).hasSize(4);
-        assertEquals(be.getData()[0].getFieldName(), "c");
-        assertEquals(be.getData()[0].getMessage(), "AER fuel type not associated with any emission source | ErrorData: [d]");
-        assertEquals(be.getData()[1].getFieldName(), "e");
-        assertEquals(be.getData()[1].getMessage(), "AER contains multiple emission sources with the same name about the same ship | ErrorData: [f]");
-        assertEquals(be.getData()[2].getFieldName(), "g");
-        assertEquals(be.getData()[2].getMessage(), "Ship details year is not the same as AER year | ErrorData: [h]");
-        assertEquals(be.getData()[3].getFieldName(), "a");
-        assertEquals(be.getData()[3].getMessage(), "AER contains multiple fuel records with the same name about the same ship | ErrorData: [b]");
+        assertEquals("c", be.getData()[0].getFieldName());
+        assertEquals("AER fuel type not associated with any emission source | ErrorData: [d]", be.getData()[0].getMessage());
+        assertEquals("e", be.getData()[1].getFieldName());
+        assertEquals("AER contains multiple emission sources with the same name about the same ship | ErrorData: [f]", be.getData()[1].getMessage());
+        assertEquals("g", be.getData()[2].getFieldName());
+        assertEquals("Ship details year is not the same as AER year | ErrorData: [h]", be.getData()[2].getMessage());
+        assertEquals("a", be.getData()[3].getFieldName());
+        assertEquals("AER contains multiple fuel records with the same name about the same ship | ErrorData: [b]", be.getData()[3].getMessage());
 
         verify(aerSmfValidator).validate(smf, emissions);
         verify(aerEmissionsValidator).validate(emissions);

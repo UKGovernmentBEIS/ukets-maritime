@@ -9,4 +9,4 @@ export * from './aer-port-call-summary';
 export * from './aer-ports-summary';
 export * from './aer-ports-route.providers';
 export * from './aer-ports-upload';
-export * from './aer-ports-subtask-list.map';
+export * from './aer-ports.subtask-map';

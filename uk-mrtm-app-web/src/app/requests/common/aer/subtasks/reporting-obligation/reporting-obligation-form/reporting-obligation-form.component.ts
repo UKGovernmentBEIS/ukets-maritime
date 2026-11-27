@@ -11,7 +11,7 @@ import { RadioComponent, RadioOptionComponent, TextareaComponent } from '@netz/g
 
 import { aerCommonQuery } from '@requests/common/aer/+state';
 import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
-import { reportingObligationMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
+import { reportingObligationMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import {
   REPORTING_OBLIGATION_SUB_TASK,
   ReportingObligationWizardStep,

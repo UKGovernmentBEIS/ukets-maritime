@@ -5,7 +5,7 @@ import { AboutProcedureDetailsComponent, EmpProcedureFormComponent } from '@requ
 import { EmpProcedureWizardStepAbstract } from '@requests/common/emp/components/emp-procedure-wizard-step.abstract-control';
 import { EMISSION_SOURCES_SUB_TASK, EmissionSourcesWizardStep } from '@requests/common/emp/subtasks/emission-sources';
 import { emissionSourcesCompletionFormProvider } from '@requests/common/emp/subtasks/emission-sources/emission-sources-completion/emission-sources-completion.form-provider';
-import { emissionSourcesMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { emissionSourcesMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({

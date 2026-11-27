@@ -2,11 +2,28 @@
   "name": "@netz/common",
   "version": "0.0.1",
   "peerDependencies": {
-    "@angular/common": "^21.2.0",
-    "@angular/core": "^21.2.0"
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0"
   },
-  "dependencies": {
-    "tslib": "^2.8.1"
-  },
-  "sideEffects": false
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./auth": "./auth/index.ts",
+    "./cancel-task": "./cancel-task/index.ts",
+    "./change-task-assignee": "./change-task-assignee/index.ts",
+    "./components": "./components/index.ts",
+    "./config": "./config/index.ts",
+    "./directives": "./directives/index.ts",
+    "./error": "./error/index.ts",
+    "./forms": "./forms/index.ts",
+    "./model": "./model/index.ts",
+    "./navigation": "./navigation/index.ts",
+    "./pipes": "./pipes/index.ts",
+    "./request-action": "./request-action/index.ts",
+    "./request-task": "./request-task/index.ts",
+    "./services": "./services/index.ts",
+    "./store": "./store/index.ts",
+    "./testing": "./testing/index.ts",
+    "./utils": "./utils/index.ts"
+  }
 }

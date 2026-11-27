@@ -13,7 +13,7 @@ import {
 } from '@netz/govuk-components';
 
 import { OverallVerificationDecisionStep } from '@requests/common/aer/subtasks/overall-verification-decision/overall-verification-decision.helpers';
-import { overallVerificationDecisionMap } from '@requests/common/aer/subtasks/overall-verification-decision/overall-verification-decision-subtask-list.map';
+import { overallVerificationDecisionMap } from '@requests/common/aer/subtasks/overall-verification-decision/overall-verification-decision.subtask-map';
 import { NotProvidedDirective } from '@shared/directives';
 import { NotVerifiedReasonTypePipe, OverallVerificationDecisionPipe } from '@shared/pipes';
 

@@ -4,7 +4,7 @@ import { RequestTaskStore } from '@netz/common/store';
 
 import { TaskItemStatus } from '@requests/common';
 import { aerCommonQuery } from '@requests/common/aer/+state';
-import { AER_VERIFICATION_SUBMIT_ROUTE_PREFIX } from '@requests/common/aer/aer.consts';
+import { AER_VERIFICATION_SUBMIT_ROUTE_PREFIX } from '@requests/common/aer/aer.constants';
 import { getAerVerificationAssessmentsAndFindingsSections } from '@requests/common/aer/helpers';
 
 export function getCanSubmitAerVerification(): boolean {

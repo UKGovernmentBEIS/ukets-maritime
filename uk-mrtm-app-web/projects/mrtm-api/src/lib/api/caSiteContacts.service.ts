@@ -24,8 +24,8 @@ import { Observable } from 'rxjs';
 import { Configuration } from '../configuration';
 import { CustomHttpParameterCodec } from '../encoder';
 import { AccountContactDTO } from '../model/accountContactDTO';
-import { AccountContactInfoResponse } from '../model/accountContactInfoResponse';
-import { SiteContactSearchCriteriaDTO } from '../model/siteContactSearchCriteriaDTO';
+import { MrtmAccountContactInfoResponse } from '../model/mrtmAccountContactInfoResponse';
+import { MrtmCaSiteContactSearchCriteriaDTO } from '../model/mrtmCaSiteContactSearchCriteriaDTO';
 import { BASE_PATH } from '../variables';
 
 @Service()
@@ -105,31 +105,31 @@ export class CaSiteContactsService {
   public getCaSiteContacts(
     page: number,
     size: number,
-    searchCriteria: SiteContactSearchCriteriaDTO,
+    searchCriteria: MrtmCaSiteContactSearchCriteriaDTO,
     observe?: 'body',
     reportProgress?: boolean,
     options?: { httpHeaderAccept?: 'application/json'; context?: HttpContext; transferCache?: boolean },
-  ): Observable<AccountContactInfoResponse>;
+  ): Observable<MrtmAccountContactInfoResponse>;
   public getCaSiteContacts(
     page: number,
     size: number,
-    searchCriteria: SiteContactSearchCriteriaDTO,
+    searchCriteria: MrtmCaSiteContactSearchCriteriaDTO,
     observe?: 'response',
     reportProgress?: boolean,
     options?: { httpHeaderAccept?: 'application/json'; context?: HttpContext; transferCache?: boolean },
-  ): Observable<HttpResponse<AccountContactInfoResponse>>;
+  ): Observable<HttpResponse<MrtmAccountContactInfoResponse>>;
   public getCaSiteContacts(
     page: number,
     size: number,
-    searchCriteria: SiteContactSearchCriteriaDTO,
+    searchCriteria: MrtmCaSiteContactSearchCriteriaDTO,
     observe?: 'events',
     reportProgress?: boolean,
     options?: { httpHeaderAccept?: 'application/json'; context?: HttpContext; transferCache?: boolean },
-  ): Observable<HttpEvent<AccountContactInfoResponse>>;
+  ): Observable<HttpEvent<MrtmAccountContactInfoResponse>>;
   public getCaSiteContacts(
     page: number,
     size: number,
-    searchCriteria: SiteContactSearchCriteriaDTO,
+    searchCriteria: MrtmCaSiteContactSearchCriteriaDTO,
     observe: any = 'body',
     reportProgress: boolean = false,
     options?: { httpHeaderAccept?: 'application/json'; context?: HttpContext; transferCache?: boolean },
@@ -195,16 +195,20 @@ export class CaSiteContactsService {
     }
 
     const localVarPath = `/v1.0/ca-site-contacts`;
-    return this.httpClient.request<AccountContactInfoResponse>('get', `${this.configuration.basePath}${localVarPath}`, {
-      context: localVarHttpContext,
-      params: localVarQueryParameters,
-      responseType: <any>responseType_,
-      withCredentials: this.configuration.withCredentials,
-      headers: localVarHeaders,
-      observe: observe,
-      transferCache: localVarTransferCache,
-      reportProgress: reportProgress,
-    });
+    return this.httpClient.request<MrtmAccountContactInfoResponse>(
+      'get',
+      `${this.configuration.basePath}${localVarPath}`,
+      {
+        context: localVarHttpContext,
+        params: localVarQueryParameters,
+        responseType: <any>responseType_,
+        withCredentials: this.configuration.withCredentials,
+        headers: localVarHeaders,
+        observe: observe,
+        transferCache: localVarTransferCache,
+        reportProgress: reportProgress,
+      },
+    );
   }
 
   /**

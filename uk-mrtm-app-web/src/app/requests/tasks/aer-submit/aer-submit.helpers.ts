@@ -1,10 +1,10 @@
 import { inject } from '@angular/core';
 
+import { ConfigStore } from '@netz/common/config';
 import { RequestTaskStore } from '@netz/common/store';
 
-import { ConfigStore } from '@core/config';
 import { aerCommonQuery } from '@requests/common/aer/+state';
-import { AER_ROUTE_PREFIX } from '@requests/common/aer/aer.consts';
+import { AER_ROUTE_PREFIX } from '@requests/common/aer/aer.constants';
 import { AER_PORTS_SUB_TASK } from '@requests/common/aer/subtasks/aer-ports';
 import { getGuardedSections } from '@requests/common/aer/subtasks/aer-subtasks.helpers';
 import { AER_VOYAGES_SUB_TASK } from '@requests/common/aer/subtasks/aer-voyages/aer-voyages.helpers';
@@ -18,7 +18,7 @@ export function getCanSubmitAer(): boolean {
   const shouldSubmitToRegulator = store.select(aerSubmitQuery.selectShouldSubmitToRegulator)();
   const reportingYear = +store.select(aerCommonQuery.selectReportingYear)();
   const currentYear = new Date().getFullYear();
-  const aerCurrentYearSubmitEnabled = !!configStore.getState().features?.aerCurrentYearSubmitEnabled;
+  const aerCurrentYearSubmitEnabled = !!configStore.state.features?.aerCurrentYearSubmitEnabled;
   const yearEligibleForRegulatorSubmit = aerCurrentYearSubmitEnabled
     ? reportingYear <= currentYear
     : reportingYear < currentYear;

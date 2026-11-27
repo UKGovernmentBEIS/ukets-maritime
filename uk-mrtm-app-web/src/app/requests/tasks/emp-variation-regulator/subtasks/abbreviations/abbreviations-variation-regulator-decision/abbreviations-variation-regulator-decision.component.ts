@@ -10,7 +10,7 @@ import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 import { empCommonQuery, empVariationRegulatorQuery } from '@requests/common/emp/+state';
 import { EmpVariationRegulatorTaskPayload } from '@requests/common/emp/emp.types';
 import { ABBREVIATIONS_SUB_TASK, AbbreviationsWizardStep } from '@requests/common/emp/subtasks/abbreviations';
-import { abbreviationsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { abbreviationsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { subtaskReviewGroupMap } from '@requests/common/emp/utils';
 import { transformWizardStepDecision } from '@requests/common/emp/utils/transform-wizard-step-decision';
 import {

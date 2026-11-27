@@ -77,7 +77,7 @@ export class AppointComponent implements OnInit {
       ),
       withLatestFrom(this.currentVerificationBody$),
       map(([bodies, currentVerificationBody]) =>
-        currentVerificationBody ? [{ text: 'No verification body', value: -1 }, ...bodies] : bodies,
+        currentVerificationBody ? [{ text: 'Remove verifier', value: -1 }, ...bodies] : bodies,
       ),
       shareReplay({ bufferSize: 1, refCount: true }),
     );

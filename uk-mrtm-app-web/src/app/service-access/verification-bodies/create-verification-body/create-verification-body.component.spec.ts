@@ -50,7 +50,13 @@ describe('CreateVerificationBodyComponent', () => {
   });
 
   it('should display the correct page heading', () => {
-    expect(page.heading1.textContent.trim()).toBe('Verification body details');
+    expect(page.heading1.textContent.trim()).toContain('Enter verification body details');
+  });
+
+  it('should display the admin user email hint', () => {
+    expect(page.query('[id$="email-hint"]').textContent.trim()).toEqual(
+      'All system alerts, notices and official communications will be sent by email.',
+    );
   });
 
   it('should show error summary when form is submitted without required fields', () => {

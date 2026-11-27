@@ -27,7 +27,6 @@ class DoeApplicationSubmitInitializerTest {
         RequestTaskPayload result = handler.initializePayload(request);
 
         assertThat(result.getPayloadType()).isEqualTo(MrtmRequestTaskPayloadType.DOE_APPLICATION_SUBMIT_PAYLOAD);
-        assertThat(result).isInstanceOf(DoeApplicationSubmitRequestTaskPayload.class);
         assertThat(result).isEqualTo(DoeApplicationSubmitRequestTaskPayload.builder()
                 .payloadType(MrtmRequestTaskPayloadType.DOE_APPLICATION_SUBMIT_PAYLOAD).build());
     }
@@ -44,7 +43,6 @@ class DoeApplicationSubmitInitializerTest {
         RequestTaskPayload result = handler.initializePayload(request);
 
         assertThat(result.getPayloadType()).isEqualTo(MrtmRequestTaskPayloadType.DOE_APPLICATION_SUBMIT_PAYLOAD);
-        assertThat(result).isInstanceOf(DoeApplicationSubmitRequestTaskPayload.class);
         assertThat(result).isEqualTo(DoeApplicationSubmitRequestTaskPayload.builder()
                 .payloadType(MrtmRequestTaskPayloadType.DOE_APPLICATION_SUBMIT_PAYLOAD).doe(doe).build());
     }

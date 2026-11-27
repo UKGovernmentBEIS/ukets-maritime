@@ -6,9 +6,9 @@ import { provideRouter, Router } from '@angular/router';
 import { firstValueFrom, of } from 'rxjs';
 
 import { AuthStore } from '@netz/common/auth';
+import { ConfigStore } from '@netz/common/config';
 import { MockType } from '@netz/common/testing';
 
-import { ConfigStore } from '@core/config/config.store';
 import { AuthGuard } from '@core/guards/auth.guard';
 import { AuthService } from '@core/services';
 import { LatestTermsStore } from '@core/store/latest-terms/latest-terms.store';

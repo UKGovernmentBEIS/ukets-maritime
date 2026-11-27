@@ -36,9 +36,10 @@ public class EmpMandateValidator implements EmpContextValidator {
         List<EmissionsMonitoringPlanViolation> empViolations = new ArrayList<>();
 
         final Set<String> allIsmShips = getAllIsmShips(emissions);
+        String delegatedResponsibility = "delegatedResponsibility";
         if (!allIsmShips.isEmpty() && Boolean.FALSE.equals(mandate.getExist())) {
             empViolations.add(new EmissionsMonitoringPlanViolation(
-                "delegatedResponsibility",
+                delegatedResponsibility,
                 EmissionsMonitoringPlanViolation.ViolationMessage.INVALID_ISM_SHIPS_AND_REGISTERED_OWNERS,
                 allIsmShips.toArray()));
         }
@@ -47,7 +48,7 @@ public class EmpMandateValidator implements EmpContextValidator {
 
             if (validateImoNumberUniqueness(mandate, imoNumber)) {
                 empViolations.add(new EmissionsMonitoringPlanViolation(
-                    "delegatedResponsibility",
+                    delegatedResponsibility,
                     EmissionsMonitoringPlanViolation.ViolationMessage.INVALID_REGISTERED_OWNER_IMO_NUMBER_MATCH_ACCOUNT_IMO_NUMBER,
                     imoNumber));
             }
@@ -55,7 +56,7 @@ public class EmpMandateValidator implements EmpContextValidator {
             final Set<String> invalidShipImoNumbers = validateShipImoNumbers(mandate, emissions);
             if (!invalidShipImoNumbers.isEmpty()) {
                 empViolations.add(new EmissionsMonitoringPlanViolation(
-                    "delegatedResponsibility",
+                    delegatedResponsibility,
                     EmissionsMonitoringPlanViolation.ViolationMessage.INVALID_REGISTERED_OWNER_SHIP,
                     invalidShipImoNumbers.toArray()));
             }
@@ -63,7 +64,7 @@ public class EmpMandateValidator implements EmpContextValidator {
             final Set<String> invalidOwnerImoNumbers = validateShipImoNumbersDoNotExistInRegisteredOwner(mandate, emissions);
             if (!invalidOwnerImoNumbers.isEmpty()) {
                 empViolations.add(new EmissionsMonitoringPlanViolation(
-                    "delegatedResponsibility",
+                    delegatedResponsibility,
                     EmissionsMonitoringPlanViolation.ViolationMessage.INVALID_REGISTERED_OWNER_IMO_NUMBER_MATCH_SHIP_IMO_NUMBER,
                     invalidOwnerImoNumbers.toArray()));
             }
@@ -71,21 +72,21 @@ public class EmpMandateValidator implements EmpContextValidator {
             final Set<String> duplicateShipImoNumbers = validateDuplicateShipsAcrossOwners(mandate);
             if (!duplicateShipImoNumbers.isEmpty()) {
                 empViolations.add(new EmissionsMonitoringPlanViolation(
-                    "delegatedResponsibility",
+                    delegatedResponsibility,
                     EmissionsMonitoringPlanViolation.ViolationMessage.DUPLICATE_SHIP_IMO_ACROSS_REGISTERED_OWNERS,
                     duplicateShipImoNumbers.toArray()));
             }
             final Set<String> invalidShipNamesImoNumbers = validateShipNames(mandate, emissions);
             if (!invalidShipNamesImoNumbers.isEmpty()) {
                 empViolations.add(new EmissionsMonitoringPlanViolation(
-                    "delegatedResponsibility",
+                    delegatedResponsibility,
                     EmissionsMonitoringPlanViolation.ViolationMessage.INVALID_REGISTERED_OWNER_SHIP_NAME,
                     invalidShipNamesImoNumbers.toArray()));
             }
             final Set<String> allShipsAssociated = validateAllShipsAssociated(mandate, emissions);
             if (!allShipsAssociated.isEmpty()) {
                 empViolations.add(new EmissionsMonitoringPlanViolation(
-                    "delegatedResponsibility",
+                    delegatedResponsibility,
                     EmissionsMonitoringPlanViolation.ViolationMessage.SHIP_NOT_ASSOCIATED_WITH_REGISTERED_OWNER,
                     allShipsAssociated.toArray()));
             }

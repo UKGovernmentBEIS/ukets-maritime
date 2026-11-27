@@ -5,16 +5,13 @@ import { PeerReviewDecision } from '@mrtm/api';
 
 import { PayloadMutator } from '@netz/common/forms';
 
-import {
-  PEER_REVIEW_DECISION_SUB_TASK,
-  PeerReviewWizardStep,
-} from '@requests/common/subtasks/peer-review-decision/peer-review-decision.helper';
+import { PEER_REVIEW_DECISION_SUB_TASK } from '@requests/common/subtasks/peer-review-decision/peer-review-decision.helper';
 import { TaskItemStatus } from '@requests/common/task-item-status';
 import { NonComplianceCivilPenaltyPeerReviewRequestTaskPayload } from '@requests/tasks/non-compliance-civil-penalty-peer-review/non-compliance-civil-penalty-peer-review.types';
 
 export class NonComplianceCivilPenaltyPeerReviewDecisionPayloadMutator extends PayloadMutator {
-  subtask = PEER_REVIEW_DECISION_SUB_TASK;
-  step: PeerReviewWizardStep.DECISION;
+  override subtask = PEER_REVIEW_DECISION_SUB_TASK;
+  override step = undefined;
 
   override apply(
     currentPayload: NonComplianceCivilPenaltyPeerReviewRequestTaskPayload,

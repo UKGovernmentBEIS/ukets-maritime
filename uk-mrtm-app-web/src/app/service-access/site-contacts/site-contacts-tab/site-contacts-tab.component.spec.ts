@@ -5,9 +5,9 @@ import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { throwError } from 'rxjs';
 
 import {
-  AccountContactInfoResponse,
   CaSiteContactsService,
   MaritimeAccountsService,
+  MrtmAccountContactInfoResponse,
   RegulatorAuthoritiesService,
   RegulatorUsersAuthoritiesInfoDTO,
 } from '@mrtm/api';
@@ -36,12 +36,20 @@ describe('SiteContactsTabComponent', () => {
       return this.queryAll<HTMLTableCellElement>('tbody > tr > th');
     }
 
-    get types() {
-      return this.queryAll<HTMLTableCellElement>('tbody > tr > td').filter((_, index) => index % 2 === 0);
+    get imoNumbers() {
+      return this.queryAll<HTMLTableCellElement>('tbody > tr > td').filter((_, index) => index % 3 === 0);
+    }
+
+    get statuses() {
+      return this.queryAll<HTMLTableCellElement>('tbody > tr > td').filter((_, index) => index % 3 === 1);
     }
 
     get assignees() {
-      return this.queryAll<HTMLTableCellElement>('tbody > tr > td').filter((_, index) => index % 2 === 1);
+      return this.queryAll<HTMLTableCellElement>('tbody > tr > td').filter((_, index) => index % 3 === 2);
+    }
+
+    get noResultsMessage() {
+      return this.query<HTMLTableCellElement>('tbody td.govuk-table__cell--empty--no-bottom-border');
     }
 
     get assigneeSelects() {
@@ -57,7 +65,7 @@ describe('SiteContactsTabComponent', () => {
     }
 
     get saveButton() {
-      return this.query<HTMLButtonElement>('.govuk-button-group button[type="submit"]');
+      return this.query<HTMLButtonElement>('button[netzPendingButton][type="submit"]');
     }
   }
 
@@ -90,10 +98,16 @@ describe('SiteContactsTabComponent', () => {
     ],
     editable: true,
   };
-  const siteContacts: AccountContactInfoResponse = {
+  const siteContacts: MrtmAccountContactInfoResponse = {
     contacts: [
-      { accountName: 'Test facility', accountId: 1, userId: regulators.caUsers[0].userId },
-      { accountName: 'Dev facility', accountId: 2 },
+      {
+        accountName: 'Test facility',
+        accountId: 1,
+        imoNumber: '1111111',
+        accountStatus: 'LIVE',
+        userId: regulators.caUsers[0].userId,
+      },
+      { accountName: 'Dev facility', accountId: 2, imoNumber: '2222222', accountStatus: 'NEW' },
     ],
     editable: true,
     totalItems: 2,
@@ -163,6 +177,8 @@ describe('SiteContactsTabComponent', () => {
     fixture.detectChanges();
 
     expect(page.accounts.map((header) => header.textContent.trim())).toEqual(['Dev facility', 'Test facility']);
+    expect(page.imoNumbers.map((cell) => cell.textContent.trim())).toEqual(['2222222', '1111111']);
+    expect(page.statuses.map((cell) => cell.textContent.trim())).toEqual(['New', 'Live']);
     expect(page.assigneeSelectValues).toEqual([null, 'ax6asd']);
     expect(page.assigneeSelects.map((select) => select.selectedOptions[0].textContent.trim())).toEqual([
       'Unassigned',
@@ -299,6 +315,41 @@ describe('SiteContactsTabComponent', () => {
     expect(siteContactsService.updateCaSiteContacts).toHaveBeenCalledWith([{ accountId: 2, userId: 'bsdfg3' }]);
   });
 
+  it('should refetch the contacts with the selected assignee', async () => {
+    activatedRoute.setFragment('site-contacts');
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    TestBed.inject(SiteContactsStore).setFilters({
+      businessId: null,
+      userId: 'ax6asd',
+    });
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(siteContactsService.getCaSiteContacts).toHaveBeenLastCalledWith(0, 20, { userId: 'ax6asd' });
+  });
+
+  it('should display a message when there are no matching results', async () => {
+    activatedRoute.setFragment('site-contacts');
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    siteContactsService.getCaSiteContacts.mockReturnValueOnce(
+      asyncData({ contacts: [], editable: true, totalItems: 0 }) as any,
+    );
+    TestBed.inject(SiteContactsStore).setFilters({
+      businessId: null,
+      userId: 'bsdfg3',
+    });
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(page.noResultsMessage.textContent.trim()).toEqual('There are no matching results.');
+    expect(page.accounts).toHaveLength(0);
+    expect(page.query('thead').textContent).toContain('Operator name');
+  });
+
   it('should display only active regulators', async () => {
     activatedRoute.setFragment('site-contacts');
 
@@ -309,6 +360,12 @@ describe('SiteContactsTabComponent', () => {
       'Unassigned',
       'Bob Squarepants',
       'Patrick Star',
+    ]);
+    expect(component['assigneeFilterOptions']()).toEqual([
+      { text: 'All', value: null },
+      { text: 'Unassigned', value: 'SITE_CONTACTS_UNASSIGNED' },
+      { text: 'Bob Squarepants', value: 'ax6asd' },
+      { text: 'Patrick Star', value: 'bsdfg3' },
     ]);
   });
 });

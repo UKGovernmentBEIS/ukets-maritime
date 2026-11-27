@@ -23,7 +23,7 @@ import {
   provideAerAggregatedDataShipSummaryPayloadMutator,
 } from '@requests/common/aer/subtasks/aer-aggregated-data';
 import {
-  AerBasicShipDetailPayloadMutator,
+  AerBasicShipDetailsPayloadMutator,
   AerDeleteShipsPayloadMutator,
   AerDerogationsPayloadMutator,
   AerEmissionsFlowManager,
@@ -32,8 +32,8 @@ import {
   AerEmissionsSummarySideEffect,
   AerEmissionsWizardStep,
   AerFetchShipsFromEmpSideEffect,
-  AerFuelsAndEmissionFactorsFormPayloadMutator,
-  AerFuelsAndEmissionFactorsListPayloadMutator,
+  AerFuelsAndEmissionsFactorsFormPayloadMutator,
+  AerFuelsAndEmissionsFactorsListPayloadMutator,
   AerShipSummaryPayloadMutator,
   AerUncertaintyLevelPayloadMutator,
   AerUploadShipsPayloadMutator,
@@ -112,8 +112,8 @@ import { SECTIONS_COMPLETED_SELECTOR, SUBTASKS_AFFECTED_BY_IMPORT } from '@reque
 import { AdditionalDocumentsFlowManager } from '@requests/common/utils/additional-documents';
 import { AerAmendApiService, AerAmendService } from '@requests/tasks/aer-amend/services';
 import {
-  AerRequestedChangesFlowManager,
-  AerRequestedChangesQuestionPayloadMutator,
+  RequestedChangesFlowManager,
+  RequestedChangesQuestionPayloadMutator,
 } from '@requests/tasks/aer-amend/subtasks/requested-changes';
 
 export function provideAerSubmitPayloadMutators(): EnvironmentProviders {
@@ -130,9 +130,9 @@ export function provideAerSubmitPayloadMutators(): EnvironmentProviders {
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: MonitoringPlanChangesFormPayloadMutator },
 
     // Emissions (Ships)
-    { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerBasicShipDetailPayloadMutator },
-    { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerFuelsAndEmissionFactorsListPayloadMutator },
-    { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerFuelsAndEmissionFactorsFormPayloadMutator },
+    { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerBasicShipDetailsPayloadMutator },
+    { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerFuelsAndEmissionsFactorsListPayloadMutator },
+    { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerFuelsAndEmissionsFactorsFormPayloadMutator },
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerEmissionSourcesAndFuelTypesUsedListPayloadMutator },
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerEmissionSourcesAndFuelTypesUsedFormPayloadMutator },
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerDerogationsPayloadMutator },
@@ -210,7 +210,7 @@ export function provideAerSubmitPayloadMutators(): EnvironmentProviders {
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerAdditionalDocumentsUploadPayloadMutator },
 
     // Required changes
-    { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerRequestedChangesQuestionPayloadMutator },
+    { provide: PAYLOAD_MUTATORS, multi: true, useClass: RequestedChangesQuestionPayloadMutator },
   ]);
 }
 
@@ -282,7 +282,7 @@ export function provideAerSubmitStepFlowManagers(): EnvironmentProviders {
     { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: AerAggregatedDataFlowManager },
     { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: ReductionClaimFlowManager },
     { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: AerTotalEmissionsFlowManager },
-    { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: AerRequestedChangesFlowManager },
+    { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: RequestedChangesFlowManager },
   ]);
 }
 

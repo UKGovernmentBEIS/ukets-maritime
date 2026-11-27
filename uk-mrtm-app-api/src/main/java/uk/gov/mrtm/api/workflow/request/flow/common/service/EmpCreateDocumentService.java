@@ -57,7 +57,7 @@ public class EmpCreateDocumentService {
 
 		Map<String, String> documentMetadata = Stream.of(
 		        Map.entry(DocumentTemplateGeneratorParamConstants.CONTEXT_TYPE, contextType.name()),
-		        Map.entry(DocumentTemplateGeneratorParamConstants.REQUEST_ID, request.getId().toString()),
+		        Map.entry(DocumentTemplateGeneratorParamConstants.REQUEST_ID, request.getId()),
 		        requestTaskId != null
 		                ? Map.entry(DocumentTemplateGeneratorParamConstants.REQUEST_TASK_ID, requestTaskId.toString())
 		                : null,

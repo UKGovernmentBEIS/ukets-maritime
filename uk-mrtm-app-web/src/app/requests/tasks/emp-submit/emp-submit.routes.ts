@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 
 import { PayloadMutatorsHandler, SideEffectsHandler } from '@netz/common/forms';
 
-import { IMPORT_THIRD_PARTY_DATA_PROVIDER_ROUTE_PATH } from '@requests/common/third-party-data-provider/third-party-data-provider.const';
+import { IMPORT_THIRD_PARTY_DATA_PROVIDER_ROUTE_PATH } from '@requests/common/third-party-data-provider/third-party-data-provider.constants';
 import { canActivateEmpSubmitSendApplicationAction } from '@requests/tasks/emp-submit/emp-submit.guard';
 import {
   provideEmpSubmitPayloadMutators,

@@ -10,6 +10,7 @@ import uk.gov.mrtm.api.integration.external.emp.domain.ExternalEmissionsMonitori
 import uk.gov.mrtm.api.integration.external.emp.domain.shipemissions.ExternalEmpFuelsAndEmissionsFactors;
 import uk.gov.mrtm.api.integration.external.emp.domain.shipemissions.ExternalEmpShipEmissions;
 import uk.gov.mrtm.api.integration.external.emp.enums.ExternalFuelType;
+import uk.gov.mrtm.api.integration.external.RejectedValueFieldPathResolverTestFixtures.TestArrayRoot;
 import uk.gov.mrtm.api.integration.external.RejectedValueFieldPathResolverTestFixtures.TestEntry;
 import uk.gov.mrtm.api.integration.external.RejectedValueFieldPathResolverTestFixtures.TestRoot;
 import uk.gov.mrtm.api.integration.external.RejectedValueFieldPathResolverTestFixtures.TestStatus;
@@ -176,6 +177,28 @@ class RejectedValueFieldPathResolverTest {
             new BeanPropertyBindingResult(new ExternalEmissionsMonitoringPlan(), "externalEmissionsMonitoringPlan"));
 
         assertThat(resolved).isEqualTo(SHIP_FUEL_TYPES_UNINDEXED_FIELD);
+    }
+
+    @Test
+    void resolve_rejectedEntryInArray_returnsIndexedPath() {
+        TestEntry first = testEntry(TestStatus.ACTIVE, "first");
+        TestEntry second = testEntry(TestStatus.INACTIVE, "second");
+        TestArrayRoot root = new TestArrayRoot();
+        root.setItems(new TestEntry[] {first, second});
+
+        FieldError fieldError = new FieldError(
+            "testArrayRoot",
+            "items[]",
+            second,
+            false,
+            null,
+            null,
+            "message");
+
+        String resolved = RejectedValueFieldPathResolver.resolve(
+            fieldError, new BeanPropertyBindingResult(root, "testArrayRoot"));
+
+        assertThat(resolved).isEqualTo("items[1]");
     }
 
     private static void assertResolvedPath(ExternalEmissionsMonitoringPlan plan,

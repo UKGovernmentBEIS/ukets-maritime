@@ -6,7 +6,7 @@ import {
 } from '@netz/common/store';
 
 import { timelineCommonQuery, timelineUtils } from '@requests/common';
-import { OPERATOR_SUBTASKS, REPORTING_OBLIGATION_SUBTASKS } from '@requests/common/aer/aer-subtask-groups.const';
+import { OPERATOR_SUBTASKS, REPORTING_OBLIGATION_SUBTASKS } from '@requests/common/aer/aer-subtask-groups.constants';
 import { AER_SUBTASK_REVIEW_GROUP_MAP } from '@requests/common/aer/common';
 import { aerTimelineCommonQuery } from '@requests/common/timeline/aer-common';
 import { AerReturnedForAmendsActionPayload } from '@requests/timeline/aer-returned-for-amends/aer-returned-for-amends.type';

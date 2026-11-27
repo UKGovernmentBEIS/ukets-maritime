@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { regulatorCommentsSubtaskMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { regulatorCommentsSubtaskMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 
 export const REQUEST_CHANGES_ROUTES: Routes = [
   {

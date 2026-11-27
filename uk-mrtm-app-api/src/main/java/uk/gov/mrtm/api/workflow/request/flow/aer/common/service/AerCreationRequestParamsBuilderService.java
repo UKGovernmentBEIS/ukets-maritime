@@ -10,12 +10,9 @@ import uk.gov.mrtm.api.workflow.request.flow.aer.common.domain.AerMonitoringPlan
 import uk.gov.mrtm.api.workflow.request.flow.aer.common.domain.AerRequestMetadata;
 import uk.gov.mrtm.api.workflow.request.flow.aer.common.domain.AerRequestPayload;
 import uk.gov.mrtm.api.workflow.request.flow.aer.common.utils.AerCustomProcessVariablesUtil;
-import uk.gov.mrtm.api.workflow.request.flow.common.constants.MrtmBpmnProcessConstants;
 import uk.gov.netz.api.authorization.rules.domain.ResourceType;
-import uk.gov.netz.api.common.utils.DateUtils;
 import uk.gov.netz.api.workflow.request.flow.common.domain.dto.RequestParams;
 
-import java.time.LocalDate;
 import java.time.Year;
 import java.util.Map;
 

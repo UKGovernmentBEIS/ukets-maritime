@@ -11,7 +11,7 @@ import { SelectComponent } from '@netz/govuk-components';
 
 import { BATCH_VARIATION_FORM } from '@batch-variations/batch-variations.types';
 import { BatchVariationService } from '@batch-variations/services/batch-variation.service';
-import { signatureFormProvider } from '@batch-variations/submit/signature/signature-form.provider';
+import { signatureFormProvider } from '@batch-variations/submit/signature/signature-form.form-provider';
 import { SubmitWizardSteps } from '@batch-variations/submit/submit.helpers';
 import { WizardStepComponent } from '@shared/components';
 

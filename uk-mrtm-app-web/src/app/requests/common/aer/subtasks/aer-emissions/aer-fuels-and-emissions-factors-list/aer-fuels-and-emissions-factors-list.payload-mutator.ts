@@ -11,7 +11,7 @@ import { AerEmissionsWizardStep } from '@requests/common/aer/subtasks/aer-emissi
 import { EMISSIONS_SUB_TASK } from '@requests/common/components/emissions/emissions.helpers';
 import { getShipsSectionKey } from '@requests/common/utils/section-key-builder.helper';
 
-export class AerFuelsAndEmissionFactorsListPayloadMutator extends PayloadMutator {
+export class AerFuelsAndEmissionsFactorsListPayloadMutator extends PayloadMutator {
   readonly subtask = EMISSIONS_SUB_TASK;
   step = AerEmissionsWizardStep.FUELS_AND_EMISSIONS_LIST;
 

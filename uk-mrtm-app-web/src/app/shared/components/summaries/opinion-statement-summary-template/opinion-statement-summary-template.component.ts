@@ -20,7 +20,7 @@ import {
 } from '@netz/govuk-components';
 
 import { OpinionStatementStep } from '@requests/common/aer/subtasks/opinion-statement/opinion-statement.helpers';
-import { opinionStatementMap } from '@requests/common/aer/subtasks/opinion-statement/opinion-statement-subtask-list.map';
+import { opinionStatementMap } from '@requests/common/aer/subtasks/opinion-statement/opinion-statement.subtask-map';
 import {
   AerEmissionsOverviewSummaryTemplateComponent,
   MonitoringPlanVersionSummaryTemplateComponent,

@@ -6,7 +6,7 @@ import { PageHeadingComponent, ReturnToTaskOrActionPageComponent } from '@netz/c
 import { RequestTaskStore } from '@netz/common/store';
 
 import { empVariationRegulatorPeerReviewQuery } from '@requests/common/emp/+state';
-import { variationDetailsSubtaskMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { variationDetailsSubtaskMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { VariationDetailsSummaryTemplateComponent } from '@shared/components';
 
 interface ViewModel {

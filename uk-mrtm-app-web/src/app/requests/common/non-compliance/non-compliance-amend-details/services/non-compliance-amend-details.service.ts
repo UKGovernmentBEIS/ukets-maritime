@@ -11,7 +11,7 @@ import {
   NonComplianceDetailsBase,
   NonComplianceUnionPayload,
 } from '@requests/common/non-compliance/non-compliance.types';
-import { NonComplianceAmendDetailsApiService } from '@requests/common/non-compliance/non-compliance-amend-details/services/non-compliance-amend-details.api.service';
+import { NonComplianceAmendDetailsApiService } from '@requests/common/non-compliance/non-compliance-amend-details/services/non-compliance-amend-details-api.service';
 
 @Injectable()
 export class NonComplianceAmendDetailsService extends TaskService<NonComplianceUnionPayload> {

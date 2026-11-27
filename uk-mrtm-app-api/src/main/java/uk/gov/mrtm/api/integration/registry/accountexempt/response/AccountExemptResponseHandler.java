@@ -47,18 +47,18 @@ public class AccountExemptResponseHandler {
     private final ReportableEmissionsRepository reportableEmissionsRepository;
     private final MaritimeEmissionsUpdatedEventListenerResolver emissionsUpdatedEventListenerResolver;
 
-    private final static List<IntegrationEventError> INFO_ERRORS = List.of(
+    private static final List<IntegrationEventError> INFO_ERRORS = List.of(
         IntegrationEventError.ERROR_0401,
         IntegrationEventError.ERROR_0402
     );
-    private final static List<IntegrationEventError> ACTION_ERRORS = List.of(
+    private static final List<IntegrationEventError> ACTION_ERRORS = List.of(
         IntegrationEventError.ERROR_0403,
         IntegrationEventError.ERROR_0404,
         IntegrationEventError.ERROR_0405,
         IntegrationEventError.ERROR_0406,
         IntegrationEventError.ERROR_0407
     );
-    private final static List<IntegrationEventError> FORD_WAY_ACTION_ERRORS = List.of(
+    private static final List<IntegrationEventError> FORD_WAY_ACTION_ERRORS = List.of(
         IntegrationEventError.ERROR_0401
     );
 

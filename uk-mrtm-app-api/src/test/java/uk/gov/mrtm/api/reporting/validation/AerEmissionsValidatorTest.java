@@ -81,6 +81,13 @@ class AerEmissionsValidatorTest {
     }
 
     @Test
+    void validate_emptyShips_valid() {
+        AerValidationResult result = validator.validate(AerEmissions.builder().ships(Set.of()).build());
+        assertTrue(result.isValid());
+        assertThat(result.getAerViolations()).isEmpty();
+    }
+
+    @Test
     void validate_fuel_valid() {
         FuelOriginEFuelTypeName fuelOriginEFuelTypeName = getFuelOriginEFuelTypeName(EFuelType.E_LNG);
         AerEmissions aerEmissions = createAerEmissions(IMO_NUMBER_2, OTHER_FUEL_NAME_2, EMISSION_SOURCES_NAME_2, E_FUEL_TYPE_1,
@@ -244,13 +251,13 @@ class AerEmissionsValidatorTest {
         assertThat(actualData).isEqualTo(expectedData);
     }
 
-    private AerContainer createAerContainer(AerEmissions NEW) {
+    private AerContainer createAerContainer(AerEmissions emissions) {
         return AerContainer
             .builder()
             .aer(
                 Aer
                     .builder()
-                    .emissions(NEW)
+                    .emissions(emissions)
                     .build()
             )
             .build();

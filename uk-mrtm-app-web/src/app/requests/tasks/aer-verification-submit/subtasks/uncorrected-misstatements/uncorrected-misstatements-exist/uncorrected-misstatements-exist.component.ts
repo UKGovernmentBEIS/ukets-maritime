@@ -14,7 +14,7 @@ import {
   UncorrectedMisstatementsStep,
 } from '@requests/common/aer';
 import { AerVerificationSubmitTaskPayload } from '@requests/common/aer/aer.types';
-import { uncorrectedMisstatementsExistProvider } from '@requests/tasks/aer-verification-submit/subtasks/uncorrected-misstatements/uncorrected-misstatements-exist/uncorrected-misstatements-exist.form-provider';
+import { uncorrectedMisstatementsExistFormProvider } from '@requests/tasks/aer-verification-submit/subtasks/uncorrected-misstatements/uncorrected-misstatements-exist/uncorrected-misstatements-exist.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({
@@ -22,7 +22,7 @@ import { WizardStepComponent } from '@shared/components';
   imports: [RadioComponent, RadioOptionComponent, ReactiveFormsModule, WizardStepComponent],
   standalone: true,
   templateUrl: './uncorrected-misstatements-exist.component.html',
-  providers: [uncorrectedMisstatementsExistProvider],
+  providers: [uncorrectedMisstatementsExistFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UncorrectedMisstatementsExistComponent {

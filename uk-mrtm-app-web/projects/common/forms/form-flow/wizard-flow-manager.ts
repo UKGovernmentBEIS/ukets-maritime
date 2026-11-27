@@ -1,11 +1,9 @@
 import { inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { concatMap, map, Observable } from 'rxjs';
+import { concatMap, from, map, Observable } from 'rxjs';
 
 import { RequestTaskStore } from '@netz/common/store';
-
-import { fromPromise } from 'rxjs/internal/observable/innerFrom';
 
 /**
  * A manager class for handling differentiated wizard form flows inside a subtask
@@ -42,7 +40,7 @@ export abstract class WizardFlowManager {
   nextStep(currentStep: string, route: ActivatedRoute): Observable<string> {
     return this.nextStepPath(currentStep, route).pipe(
       concatMap((path) => {
-        return fromPromise(this.router.navigate([path], { relativeTo: route })).pipe(map(() => path));
+        return from(this.router.navigate([path], { relativeTo: route })).pipe(map(() => path));
       }),
     );
   }

@@ -6,7 +6,7 @@ import { VerifierComment } from '@mrtm/api';
 import { ButtonDirective, GovukTableColumn, LinkDirective, TableComponent } from '@netz/govuk-components';
 
 import { RecommendedImprovementsStep } from '@requests/common/aer/subtasks/recommended-improvements/recommended-improvements.helpers';
-import { recommendedImprovementsMap } from '@requests/common/aer/subtasks/recommended-improvements/recommended-improvements-subtask-list.map';
+import { recommendedImprovementsMap } from '@requests/common/aer/subtasks/recommended-improvements/recommended-improvements.subtask-map';
 
 @Component({
   selector: 'mrtm-recommended-improvements-list-template',

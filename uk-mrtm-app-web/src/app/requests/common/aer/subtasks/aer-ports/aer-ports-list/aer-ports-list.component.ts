@@ -18,7 +18,7 @@ import { ButtonDirective, LinkDirective } from '@netz/govuk-components';
 import { aerCommonQuery } from '@requests/common/aer/+state';
 import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
 import { AER_PORTS_SUB_TASK, AerPortsWizardStep } from '@requests/common/aer/subtasks/aer-ports/aer-ports.helpers';
-import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports/aer-ports-subtask-list.map';
+import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports/aer-ports.subtask-map';
 import { FilterByShipAndDateRange, FilterByShipAndDateRangeComponent } from '@requests/common/components';
 import { TaskItemStatus } from '@requests/common/task-item-status';
 import { PaginationStatePersistableComponent } from '@shared/abstraction';

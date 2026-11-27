@@ -15,7 +15,7 @@ import {
   AER_REDUCTION_CLAIM_SUB_TASK,
   ReductionClaimWizardStep,
 } from '@requests/common/aer/subtasks/reduction-claim/reduction-claim.helpers';
-import { reductionClaimMap } from '@requests/common/aer/subtasks/reduction-claim/reduction-claim.map';
+import { reductionClaimMap } from '@requests/common/aer/subtasks/reduction-claim/reduction-claim.subtask-map';
 import { reductionClaimFuelPurchaseFormProvider } from '@requests/common/aer/subtasks/reduction-claim/reduction-claim-fuel-purchase/reduction-claim-fuel-purchase.form-provider';
 import { ReductionClaimFuelPurchaseFormModel } from '@requests/common/aer/subtasks/reduction-claim/reduction-claim-fuel-purchase/reduction-claim-fuel-purchase.types';
 import { TASK_FORM } from '@requests/common/task-form.token';
@@ -67,9 +67,7 @@ export class ReductionClaimFuelPurchaseComponent {
   });
   private readonly isChange = !isNil(this.route.snapshot.paramMap.get('fuelPurchaseId'));
 
-  protected readonly heading = computed(() => {
-    return this.isChange ? this.wizardMap.purchaseEdit : this.wizardMap.purchaseAdd;
-  });
+  protected readonly heading = this.isChange ? this.wizardMap.purchaseEdit : this.wizardMap.purchaseAdd;
 
   public readonly fuelTypeSelectItems = computed(() =>
     this.store

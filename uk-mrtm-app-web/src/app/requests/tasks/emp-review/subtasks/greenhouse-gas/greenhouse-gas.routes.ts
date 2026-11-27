@@ -1,11 +1,11 @@
 import { Route } from '@angular/router';
 
+import { greenhouseGasMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   canActivateGreenhouseGasDecision,
   canActivateGreenhouseGasStep,
 } from '@requests/common/emp/subtasks/greenhouse-gas';
 import { GreenhouseGasWizardStep } from '@requests/common/emp/subtasks/greenhouse-gas/greenhouse-gas.helper';
-import { greenhouseGasMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { backlinkResolver } from '@requests/common/task-navigation';
 import { canActivateGreenhouseGasSummary } from '@requests/tasks/emp-review/subtasks/greenhouse-gas';
 

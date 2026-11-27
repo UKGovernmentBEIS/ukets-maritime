@@ -19,8 +19,8 @@ import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 import { CheckboxComponent, CheckboxesComponent, GovukSelectOption, SelectComponent } from '@netz/govuk-components';
 
 import { notifyOperatorActionPayloadMap } from '@requests/common/components/notify-operator/notify-operator-action-payload.map';
+import { notifyOperatorFormProvider } from '@requests/common/components/notify-operator/notify-operator-form/notify-operator-form.form-provider';
 import { getNotifyOperatorConfigByRequestType } from '@requests/common/components/notify-operator/notify-operator-form/notify-operator-form.helpers';
-import { notifyOperatorFormProvider } from '@requests/common/components/notify-operator/notify-operator-form/notify-operator-form.provider';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { WizardStepComponent } from '@shared/components';
 import { UserInfoResolverPipe } from '@shared/pipes';

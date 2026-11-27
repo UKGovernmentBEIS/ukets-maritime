@@ -9,13 +9,13 @@ import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 import { WarningTextComponent } from '@netz/govuk-components';
 
 import { empCommonQuery, EmpReviewTaskPayload } from '@requests/common';
+import { mandateMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   hasNeedsReviewRegisteredOwners,
   MANDATE_SUB_TASK,
   MandateWizardStep,
   validateAllIsmShipsHaveRegisteredOwner,
 } from '@requests/common/emp/subtasks/mandate';
-import { mandateMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { subtaskReviewGroupMap } from '@requests/common/emp/utils';
 import { transformWizardStepDecision } from '@requests/common/emp/utils/transform-wizard-step-decision';
 import {

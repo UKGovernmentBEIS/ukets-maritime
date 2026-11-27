@@ -1,2 +1,2 @@
 export * from './vir-review.service';
-export * from './vir-review.api-service';
+export * from './vir-review-api.service';

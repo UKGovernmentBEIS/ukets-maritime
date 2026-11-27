@@ -40,7 +40,6 @@ class EmpNotificationRejectedOfficialNoticeDocumentTemplateWorkflowParamsProvide
             .build();
 
         Map<String, Object> params = provider.constructParams(payload);
-        assertThat(params.size()).isEqualTo(1);
-        assertThat(params).containsEntry("officialNotice", officialNotice);
+        assertThat(params).containsExactlyEntriesOf(Map.of("officialNotice", officialNotice));
     }
 }

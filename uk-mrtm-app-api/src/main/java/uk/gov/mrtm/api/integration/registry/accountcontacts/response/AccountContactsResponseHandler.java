@@ -39,10 +39,10 @@ public class AccountContactsResponseHandler {
     private final RegistryIntegrationEmailProperties emailProperties;
     private final NotifyRegistryEmailService notifyRegistryEmailService;
 
-    private final static List<IntegrationEventError> ACTION_ERRORS = List.of(
+    private static final List<IntegrationEventError> ACTION_ERRORS = List.of(
         IntegrationEventError.ERROR_0703
     );
-    private final static List<IntegrationEventError> INFO_ERRORS = List.of(
+    private static final List<IntegrationEventError> INFO_ERRORS = List.of(
         IntegrationEventError.ERROR_0701,
         IntegrationEventError.ERROR_0702);
 

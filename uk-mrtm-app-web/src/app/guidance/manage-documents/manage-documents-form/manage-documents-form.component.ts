@@ -8,7 +8,7 @@ import { GovukSelectOption, LinkDirective, SelectComponent, TextInputComponent }
 import { guidanceQuery, GuidanceStore } from '@guidance/+state';
 import { MANAGE_GUIDANCE_FORM } from '@guidance/guidance.constants';
 import { ManageGuidanceDocumentDTO } from '@guidance/guidance.types';
-import { manageDocumentsFormProvider } from '@guidance/manage-documents/manage-documents-form/manage-documents-form.provider';
+import { manageDocumentsFormProvider } from '@guidance/manage-documents/manage-documents-form/manage-documents-form.form-provider';
 import { ManageDocumentsFormGroupModel } from '@guidance/manage-documents/manage-documents-form/manage-documents-form.types';
 import { FileInputComponent, WizardStepComponent } from '@shared/components';
 import { isNil } from '@shared/utils';

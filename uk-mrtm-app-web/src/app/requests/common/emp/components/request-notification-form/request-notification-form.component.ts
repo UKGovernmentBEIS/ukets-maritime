@@ -14,7 +14,7 @@ import {
   REQUEST_NOTIFICATION_PREVIEW_DOCUMENTS_ACTION,
   REQUEST_NOTIFICATION_SERVICE,
   requestNotificationFormProvider,
-} from '@requests/common/emp/components/request-notification-form/request-notification-form.provider';
+} from '@requests/common/emp/components/request-notification-form/request-notification-form.form-provider';
 import {
   RequestNotificationFormModel,
   RequestNotificationModel,

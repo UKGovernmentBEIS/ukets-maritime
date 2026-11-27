@@ -23,7 +23,6 @@
       "@batch-variations/*": ["./src/app/batch-variations/*"],
       "@cookies/*": ["./src/app/cookies/*"],
       "@core/*": ["./src/app/core/*"],
-      "@error/*": ["./src/app/error/*"],
       "@feedback/*": ["./src/app/feedback/*"],
       "@forgot-password/*": ["./src/app/forgot-password/*"],
       "@guidance/*": ["./src/app/guidance/*"],
@@ -33,7 +32,6 @@
       "@legislation/*": ["./src/app/legislation/*"],
       "@mi-reports/*": ["./src/app/mi-reports/*"],
       "@notes/*": ["./src/app/notes/*"],
-      "@privacy-notice/*": ["./src/app/privacy-notice/*"],
       "@registration/*": ["./src/app/registration/*"],
       "@requests/*": ["./src/app/requests/*"],
       "@service-access/*": ["./src/app/service-access/*"],
@@ -41,7 +39,6 @@
       "@templates/*": ["./src/app/templates/*"],
       "@terms-and-conditions/*": ["./src/app/terms-and-conditions/*"],
       "@timeout/*": ["./src/app/timeout/*"],
-      "@timeline/*": ["./src/app/timeline/*"],
       "@two-fa/*": ["./src/app/two-fa/*"],
       "@version/*": ["./src/app/version/*"],
       "@environments/*": ["./src/environments/*"]

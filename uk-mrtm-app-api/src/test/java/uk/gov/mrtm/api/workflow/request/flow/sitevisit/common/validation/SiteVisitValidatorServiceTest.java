@@ -56,6 +56,13 @@ class SiteVisitValidatorServiceTest {
     private WorkflowAttachmentsValidator workflowAttachmentsValidator;
 
     @Test
+    void validateReviewDecision_noop() {
+        validatorService.validateReviewDecision(SiteVisitReviewDecision.builder()
+            .type(SiteVisitReviewDecisionType.ACCEPTED)
+            .build());
+    }
+
+    @Test
     void validateSiteVisit_valid() {
         UUID randomUUID = UUID.randomUUID();
         SiteVisit siteVisit = SiteVisit.builder()

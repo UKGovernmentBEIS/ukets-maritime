@@ -11,7 +11,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import uk.gov.mrtm.api.reporting.domain.common.AerFuelConsumptionSave;
 import uk.gov.mrtm.api.reporting.domain.common.AerPortEmissionsMeasurementSave;
-import uk.gov.netz.api.common.validation.uniqueelements.UniqueElements;
 
 import java.util.HashSet;
 import java.util.LinkedHashSet;

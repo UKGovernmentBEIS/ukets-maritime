@@ -10,7 +10,7 @@ import { TextareaComponent } from '@netz/govuk-components';
 import { TASK_FORM } from '@requests/common';
 import { REVIEW_REPORT_SUMMARY_SUBTASK } from '@requests/common/vir';
 import { VirReviewReportSummaryWizardStep } from '@requests/tasks/vir-review/subtasks/report-summary/report-summary.helpers';
-import { reportSummaryFormProvider } from '@requests/tasks/vir-review/subtasks/report-summary/report-summary-form/report-summary-form.provider';
+import { reportSummaryFormProvider } from '@requests/tasks/vir-review/subtasks/report-summary/report-summary-form/report-summary-form.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({

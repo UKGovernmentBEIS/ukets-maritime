@@ -53,7 +53,6 @@ class EmpVariationWaitForPeerReviewRegulatorLedRequestTaskInitializerTest {
 				.build();
 		
 		RequestTaskPayload result = cut.initializePayload(request);
-		assertThat(result).isInstanceOf(EmpVariationApplicationSubmitRegulatorLedRequestTaskPayload.class);
 		assertThat(result).isEqualTo(EmpVariationApplicationSubmitRegulatorLedRequestTaskPayload.builder()
 				.payloadType(MrtmRequestTaskPayloadType.EMP_VARIATION_WAIT_FOR_PEER_REVIEW_REGULATOR_LED_PAYLOAD)
 				.emissionsMonitoringPlan(EmissionsMonitoringPlan.builder()

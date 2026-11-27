@@ -11,7 +11,7 @@ import {
 } from '@requests/common/emp/subtasks/mandate/mandate-responsibility-declaration/mandate-responsibility-declaration.types';
 import { TASK_FORM } from '@requests/common/task-form.token';
 
-export const provideMandateResponsibilityDeclarationFormProvider: Provider = {
+export const mandateResponsibilityDeclarationFormProvider: Provider = {
   provide: TASK_FORM,
   deps: [FormBuilder, RequestTaskStore],
   useFactory: (

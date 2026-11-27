@@ -35,7 +35,7 @@ import uk.gov.netz.api.workflow.request.flow.common.domain.review.ChangesRequire
 import uk.gov.netz.api.workflow.request.flow.common.domain.review.ReviewDecisionDetails;
 import uk.gov.netz.api.workflow.request.flow.common.domain.review.ReviewDecisionRequiredChange;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -120,7 +120,7 @@ public class EmpVariationAmendServiceTest {
         Long accountId = 1L;
         Set<EmpReviewGroup> updatedSubtasks =
             Set.of(EmpReviewGroup.ADDITIONAL_DOCUMENTS, EmpReviewGroup.MARITIME_OPERATOR_DETAILS, EmpReviewGroup.DATA_GAPS);
-        Map<EmpReviewGroup, EmpVariationReviewDecision> reviewGroupDecisions = new HashMap<>();
+        Map<EmpReviewGroup, EmpVariationReviewDecision> reviewGroupDecisions = new EnumMap<>(EmpReviewGroup.class);
         reviewGroupDecisions.put(
             EmpReviewGroup.ADDITIONAL_DOCUMENTS,
             EmpVariationReviewDecision.builder()

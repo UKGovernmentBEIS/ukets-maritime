@@ -21,8 +21,8 @@
     }
   </ul>
   @if (ships.length > 2) {
-    <a govukLink class="govuk-link--no-visited-state" href="#" (click)="onToggleAssociatedShips($event)">
+    <button type="button" class="link-button govuk-link--no-visited-state" (click)="onToggleAssociatedShips()">
       {{ this.isExpanded() ? 'View less' : 'View more' }}
-    </a>
+    </button>
   }
 }

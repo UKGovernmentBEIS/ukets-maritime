@@ -10,7 +10,7 @@ import { RadioComponent, RadioOptionComponent } from '@netz/govuk-components';
 import { empCommonQuery } from '@requests/common/emp/+state';
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
 import { additionalDocumentsUploadFormProvider } from '@requests/common/emp/subtasks/additional-documents/additional-documents-upload/additional-documents-upload.form-provider';
-import { additionalDocumentsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { additionalDocumentsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import {
   ADDITIONAL_DOCUMENTS_SUB_TASK,

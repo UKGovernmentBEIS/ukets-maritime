@@ -19,15 +19,15 @@ import { requestActionQuery, RequestActionStore } from '@netz/common/store';
 import { getYearFromRequestId } from '@netz/common/utils';
 
 import { timelineCommonQuery } from '@requests/common';
-import { aerAdditionalDocumentsMap } from '@requests/common/aer/subtasks/aer-additional-documents';
-import { aerAggregatedDataSubtasksListMap } from '@requests/common/aer/subtasks/aer-aggregated-data';
-import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports';
 import {
   aerEmissionsMap,
   aerTotalEmissionsMap,
   monitoringPlanChangesMap,
   reportingObligationMap,
-} from '@requests/common/aer/subtasks/aer-subtasks-list.map';
+} from '@requests/common/aer/subtasks/aer.subtask-map';
+import { aerAdditionalDocumentsMap } from '@requests/common/aer/subtasks/aer-additional-documents';
+import { aerAggregatedDataSubtasksListMap } from '@requests/common/aer/subtasks/aer-aggregated-data';
+import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports';
 import { aerVoyagesMap } from '@requests/common/aer/subtasks/aer-voyages';
 import { reductionClaimMap } from '@requests/common/aer/subtasks/reduction-claim';
 import { operatorDetailsMap } from '@requests/common/components/operator-details';

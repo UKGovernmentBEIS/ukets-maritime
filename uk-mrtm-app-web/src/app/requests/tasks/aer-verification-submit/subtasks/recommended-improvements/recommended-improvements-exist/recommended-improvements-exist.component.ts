@@ -14,7 +14,7 @@ import {
   RecommendedImprovementsStep,
 } from '@requests/common/aer';
 import { AerVerificationSubmitTaskPayload } from '@requests/common/aer/aer.types';
-import { recommendedImprovementsExistProvider } from '@requests/tasks/aer-verification-submit/subtasks/recommended-improvements/recommended-improvements-exist/recommended-improvements-exist.form-provider';
+import { recommendedImprovementsExistFormProvider } from '@requests/tasks/aer-verification-submit/subtasks/recommended-improvements/recommended-improvements-exist/recommended-improvements-exist.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({
@@ -22,7 +22,7 @@ import { WizardStepComponent } from '@shared/components';
   imports: [RadioComponent, RadioOptionComponent, ReactiveFormsModule, WizardStepComponent, WarningTextComponent],
   standalone: true,
   templateUrl: './recommended-improvements-exist.component.html',
-  providers: [recommendedImprovementsExistProvider],
+  providers: [recommendedImprovementsExistFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RecommendedImprovementsExistComponent {

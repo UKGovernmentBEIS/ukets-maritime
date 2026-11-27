@@ -75,7 +75,7 @@ class EmpPreviewHandlerTest {
 
         assertThat(actual).isEqualTo(expectedRequestTaskPayload);
 
-        assertThat(requestTaskPayload.getPreviewFiles().get(RequestGeneratedFileType.EMP)).isEqualTo(
+        assertThat(requestTaskPayload.getPreviewFiles()).containsEntry(RequestGeneratedFileType.EMP,
             RequestTaskPreviewFileInfoDTO.builder()
                 .asyncJobId(asyncJobId)
                 .status(RequestTaskPreviewFileStatus.IN_PROGRESS).build());

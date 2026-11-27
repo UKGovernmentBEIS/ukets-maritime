@@ -12,7 +12,7 @@ import {
 import { RequestedChangesUserInput } from '@requests/common/emp/subtasks/requested-changes/requested-changes-question/requested-changes-question.types';
 import { TaskItemStatus } from '@requests/common/task-item-status';
 
-export class SiteVisitRequestedChangesQuestionPayloadMutator extends PayloadMutator {
+export class RequestedChangesQuestionPayloadMutator extends PayloadMutator {
   subtask = REQUESTED_CHANGES_SUB_TASK;
   step = RequestedChangesWizardStep.REQUESTED_CHANGES_AGREEMENT;
 

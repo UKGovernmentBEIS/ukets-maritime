@@ -13,7 +13,7 @@ import {
 } from '@netz/govuk-components';
 
 import { RecommendedImprovementsStep } from '@requests/common/aer/subtasks/recommended-improvements/recommended-improvements.helpers';
-import { recommendedImprovementsMap } from '@requests/common/aer/subtasks/recommended-improvements/recommended-improvements-subtask-list.map';
+import { recommendedImprovementsMap } from '@requests/common/aer/subtasks/recommended-improvements/recommended-improvements.subtask-map';
 import { RecommendedImprovementsListTemplateComponent } from '@shared/components/summaries/recommended-improvements-list-template';
 import { NotProvidedDirective } from '@shared/directives';
 import { BooleanToTextPipe } from '@shared/pipes';

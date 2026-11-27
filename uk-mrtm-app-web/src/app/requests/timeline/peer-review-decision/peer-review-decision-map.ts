@@ -6,7 +6,7 @@ export const getPeerReviewDecisionTimelineTextMap = (actionType: string): PeerRe
     actionType === 'NON_COMPLIANCE_INITIAL_PENALTY_NOTICE_PEER_REVIEWER_REJECTED'
   ) {
     return {
-      caption: 'Review initial penalty notice reponse',
+      caption: 'Review initial penalty notice response',
       decision: 'Peer review decision',
       notes: 'Supporting notes',
     };
@@ -17,7 +17,7 @@ export const getPeerReviewDecisionTimelineTextMap = (actionType: string): PeerRe
     actionType === 'NON_COMPLIANCE_NOTICE_OF_INTENT_PEER_REVIEWER_REJECTED'
   ) {
     return {
-      caption: 'Review notice of intent reponse',
+      caption: 'Review notice of intent response',
       decision: 'Peer review decision',
       notes: 'Supporting notes',
     };
@@ -28,7 +28,7 @@ export const getPeerReviewDecisionTimelineTextMap = (actionType: string): PeerRe
     actionType === 'NON_COMPLIANCE_CIVIL_PENALTY_PEER_REVIEWER_REJECTED'
   ) {
     return {
-      caption: 'Review civil penalty notice reponse',
+      caption: 'Review civil penalty notice response',
       decision: 'Peer review decision',
       notes: 'Supporting notes',
     };

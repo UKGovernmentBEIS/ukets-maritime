@@ -48,4 +48,16 @@ public final class RejectedValueFieldPathResolverTestFixtures {
             this.marker = marker;
         }
     }
+
+    public static class TestArrayRoot {
+        private TestEntry[] items;
+
+        public TestEntry[] getItems() {
+            return items;
+        }
+
+        public void setItems(TestEntry[] items) {
+            this.items = items;
+        }
+    }
 }

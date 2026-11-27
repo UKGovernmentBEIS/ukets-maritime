@@ -32,8 +32,8 @@
     <button govukSecondaryButton type="submit">Apply</button>
   </govuk-details>
   @if (hasAppliedFilters()) {
-    <a govukLink class="govuk-link--no-visited-state" href="javascript:void(0)" (click)="onClearFiltersClick()">
+    <button type="button" class="link-button govuk-link--no-visited-state" (click)="onClearFiltersClick()">
       Clear all filters
-    </a>
+    </button>
   }
 </form>

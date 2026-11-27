@@ -26,7 +26,7 @@ class VirSendOfficialNoticeEmailHandlerFlowableTest {
     private DelegateExecution execution;
 
     @Test
-    void execute() throws Exception {
+    void execute() {
         final String requestId = "1";
 
         when(execution.getVariable(BpmnProcessConstants.REQUEST_ID)).thenReturn(requestId);

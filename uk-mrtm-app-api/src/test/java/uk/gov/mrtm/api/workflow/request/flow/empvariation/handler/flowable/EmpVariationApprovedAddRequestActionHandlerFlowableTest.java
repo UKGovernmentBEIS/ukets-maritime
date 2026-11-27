@@ -27,7 +27,7 @@ class EmpVariationApprovedAddRequestActionHandlerFlowableTest {
     private DelegateExecution execution;
 
     @Test
-    void execute() throws Exception {
+    void execute() {
         String requestId = "1";
         when(execution.getVariable(BpmnProcessConstants.REQUEST_ID)).thenReturn(requestId);
 

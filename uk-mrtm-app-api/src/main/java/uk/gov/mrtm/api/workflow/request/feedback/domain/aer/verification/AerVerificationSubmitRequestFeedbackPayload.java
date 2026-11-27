@@ -10,8 +10,6 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
-import uk.gov.mrtm.api.workflow.request.feedback.domain.aer.submit.AerFeedbackCompletionMethod;
-import uk.gov.mrtm.api.workflow.request.feedback.domain.aer.submit.AerFeedbackReviewGroups;
 import uk.gov.mrtm.api.workflow.request.feedback.domain.common.FeedbackEaseRating;
 import uk.gov.netz.api.common.validation.SpELExpression;
 import uk.gov.netz.api.request.feedback.domain.RequestFeedbackPayload;
@@ -29,7 +27,7 @@ import java.util.Set;
 @SpELExpression(expression = "{!#feedbackReviewGroups.contains('NO_FEEDBACK') || #feedbackReviewGroups.size() == 1}", message = "request.feedback.no.feedback.uniqueness")
 public class AerVerificationSubmitRequestFeedbackPayload extends RequestFeedbackPayload {
 
-	private static int VERSION = 1;
+	private static final int VERSION = 1;
 
 	@NotNull
 	private FeedbackEaseRating opinionStatementEaseRating;

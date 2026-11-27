@@ -26,7 +26,6 @@ import uk.gov.netz.api.workflow.utils.NotificationTemplateConstants;
 
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor

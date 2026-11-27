@@ -65,6 +65,10 @@ describe('AppointComponent', () => {
     get errors() {
       return this.queryAll<HTMLAnchorElement>('.govuk-error-summary li a');
     }
+
+    get bodyParagraphs() {
+      return this.queryAll<HTMLParagraphElement>('p.govuk-body').map((p) => p.textContent.replace(/\s+/g, ' ').trim());
+    }
   }
 
   const createComponent = async () => {
@@ -100,6 +104,15 @@ describe('AppointComponent', () => {
 
     it('should create', () => {
       expect(component).toBeTruthy();
+    });
+
+    it('should display the appoint content', () => {
+      expect(page.heading1.textContent.trim()).toEqual('Appoint a verifier');
+      expect(page.bodyParagraphs).toEqual([
+        'Appointing a verifier will grant personnel at the verifier organisation read-only access to your account.',
+        'This will help the verifier prepare to review and verify your annual emissions report.',
+        'You can replace or remove a verifier at any time.',
+      ]);
     });
 
     it('should populate the form with active verification bodies', () => {
@@ -174,6 +187,16 @@ describe('AppointComponent', () => {
 
     it('should assign verification body if provided', () => {
       expect(page.verificationBodyValue).toEqual(1);
+    });
+
+    it('should display the replace or remove content', () => {
+      expect(page.heading1.textContent.trim()).toEqual('Replace or remove a verifier');
+      expect(page.bodyParagraphs).toEqual([
+        'You can replace or remove the verification body assigned to your account at any time.',
+        'Select the verification body you want to appoint from the list, then select Submit .',
+        'Appointing a verifier will grant personnel at the verifier organisation read-only access to your account. This will help the verifier prepare to review and verify your annual emissions report.',
+        'Select Remove verifier from the verification body list, then select Submit .',
+      ]);
     });
 
     it('should not allow replacing with the same verification body', () => {

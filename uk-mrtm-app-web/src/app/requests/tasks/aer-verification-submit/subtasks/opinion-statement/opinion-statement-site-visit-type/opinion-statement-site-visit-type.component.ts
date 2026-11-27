@@ -9,7 +9,7 @@ import { RadioComponent, RadioOptionComponent } from '@netz/govuk-components';
 
 import { TASK_FORM } from '@requests/common';
 import { OPINION_STATEMENT_SUB_TASK, opinionStatementMap, OpinionStatementStep } from '@requests/common/aer';
-import { AER_SITE_VISIT_TYPES } from '@requests/common/aer/aer.consts';
+import { AER_SITE_VISIT_TYPES } from '@requests/common/aer/aer.constants';
 import { AerVerificationSubmitTaskPayload } from '@requests/common/aer/aer.types';
 import { opinionStatementSiteVisitTypeFormProvider } from '@requests/tasks/aer-verification-submit/subtasks/opinion-statement/opinion-statement-site-visit-type/opinion-statement-site-visit-type.form-provider';
 import { WizardStepComponent } from '@shared/components';

@@ -19,17 +19,17 @@ import {
 } from '@netz/govuk-components';
 
 import { aerCommonQuery } from '@requests/common/aer/+state';
-import { AER_SUBTASK_NEW_ENTRY_FLOW } from '@requests/common/aer/aer.consts';
+import { AER_SUBTASK_NEW_ENTRY_FLOW } from '@requests/common/aer/aer.constants';
 import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
 import {
   AER_AGGREGATED_DATA_SUB_TASK,
   AerAggregatedDataWizardStep,
 } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data.helpers';
+import { aerAggregatedDataSubtasksListMap } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data.subtask-map';
 import {
   addFuelConsumptionGroup,
   aerAggregatedDataFuelConsumptionFormProvider,
 } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data-fuel-consumption/aer-aggregated-data-fuel-consumption.form-provider';
-import { aerAggregatedDataSubtasksListMap } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data-subtasks-list.map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { WizardStepComponent } from '@shared/components';
 import { AddAnotherDirective } from '@shared/directives';

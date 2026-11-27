@@ -49,12 +49,12 @@ class ThirdPartyDataManagementServiceResolverTest {
 
         @Override
         public void markInProgress(Set<Long> stagingIds) {
-
+            // test
         }
 
         @Override
         public void markNotInProgress(Set<Long> stagingIds) {
-
+            // test
         }
 
         @Override

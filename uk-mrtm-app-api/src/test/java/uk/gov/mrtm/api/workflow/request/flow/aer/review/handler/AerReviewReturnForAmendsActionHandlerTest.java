@@ -28,7 +28,7 @@ import uk.gov.netz.api.workflow.request.core.service.RequestTaskService;
 import uk.gov.netz.api.workflow.request.flow.common.domain.RequestTaskActionEmptyPayload;
 import uk.gov.netz.api.workflow.request.flow.common.domain.ReviewOutcome;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -71,7 +71,7 @@ class AerReviewReturnForAmendsActionHandlerTest {
         AerRequestPayload requestPayload = mock(AerRequestPayload.class);
         Request request = Request.builder().id("REQ-ID").payload(requestPayload).build();
 
-        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new EnumMap<>(AerReviewGroup.class);
         Aer aer = Aer.builder().build();
         AerApplicationReviewRequestTaskPayload requestTaskPayload =
             AerApplicationReviewRequestTaskPayload.builder()

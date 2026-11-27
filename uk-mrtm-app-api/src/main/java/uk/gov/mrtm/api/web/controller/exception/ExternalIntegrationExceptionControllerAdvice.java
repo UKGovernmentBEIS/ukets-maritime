@@ -78,7 +78,7 @@ public class ExternalIntegrationExceptionControllerAdvice {
         }
 
         return ErrorUtil.getExternalErrorResponse(
-                FormValidationViolationMapper.fallbackFromHttpMessageNotReadable(exception),
+                FormValidationViolationMapper.fallbackFromHttpMessageNotReadable(),
                 ErrorCode.INVALID_REQUEST_FORMAT);
     }
 }

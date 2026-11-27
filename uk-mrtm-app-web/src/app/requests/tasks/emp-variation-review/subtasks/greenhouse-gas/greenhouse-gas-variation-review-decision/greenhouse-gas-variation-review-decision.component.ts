@@ -9,8 +9,8 @@ import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 
 import { empCommonQuery, empVariationReviewQuery } from '@requests/common/emp/+state';
 import { EmpVariationReviewTaskPayload } from '@requests/common/emp/emp.types';
+import { greenhouseGasMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { GREENHOUSE_GAS_SUB_TASK, GreenhouseGasWizardStep } from '@requests/common/emp/subtasks/greenhouse-gas';
-import { greenhouseGasMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { subtaskReviewGroupMap } from '@requests/common/emp/utils';
 import { transformWizardStepDecision } from '@requests/common/emp/utils/transform-wizard-step-decision';
 import {

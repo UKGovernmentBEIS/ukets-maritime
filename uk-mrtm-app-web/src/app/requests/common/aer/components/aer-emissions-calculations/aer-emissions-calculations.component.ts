@@ -24,7 +24,7 @@ import {
   AER_SUBTASK,
   AER_SUBTASK_LIST_MAP,
   AER_SUBTASK_NEW_ENTRY_FLOW,
-} from '@requests/common/aer/aer.consts';
+} from '@requests/common/aer/aer.constants';
 import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
 import { AER_EMISSIONS_CALCULATIONS_SELECTOR } from '@requests/common/aer/components/aer-emissions-calculations/aer-emissions-calculations.types';
 import { AER_PORTS_SUB_TASK, AerPortsWizardStep } from '@requests/common/aer/subtasks/aer-ports/aer-ports.helpers';

@@ -5,6 +5,7 @@ import {
   ChangeDetectorRef,
   Component,
   contentChildren,
+  DOCUMENT,
   effect,
   ElementRef,
   inject,
@@ -33,6 +34,7 @@ export class TabsComponent implements OnInit, AfterContentInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly cdRef = inject(ChangeDetectorRef);
+  private readonly document = inject(DOCUMENT);
 
   readonly title = input<string>();
   readonly queryParamsHandling = input<QueryParamsHandling>('preserve');
@@ -140,6 +142,6 @@ export class TabsComponent implements OnInit, AfterContentInit, OnDestroy {
 
   private anchorFocus(targetTab: TabBaseDirective) {
     const targetAnchor = this.anchorList()?.find((_, i) => i === this.tabList().indexOf(targetTab))?.nativeElement;
-    if (targetAnchor && targetAnchor !== document.activeElement) targetAnchor.focus();
+    if (targetAnchor && targetAnchor !== this.document.activeElement) targetAnchor.focus();
   }
 }

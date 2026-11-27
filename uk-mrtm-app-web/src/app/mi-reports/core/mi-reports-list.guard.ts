@@ -1,18 +1,17 @@
 import { inject, Service } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { CanActivate, Resolve } from '@angular/router';
 
 import { map, Observable, tap } from 'rxjs';
 
 import { MiReportsService, MiReportSystemSearchResult } from '@mrtm/api';
 
-import { ConfigService } from '@core/config';
+import { ConfigStore, selectConfigProperty } from '@netz/common/config';
 
 @Service()
 export class MiReportsListGuard implements CanActivate, Resolve<MiReportSystemSearchResult[]> {
   private readonly miReportsService = inject(MiReportsService);
-  private readonly configService = inject(ConfigService);
-  private readonly useLegacyMiReportsPage = toSignal(this.configService.getConfigProperty('useLegacyMiReportsPage'));
+  private readonly configStore = inject(ConfigStore);
+  private readonly useLegacyMiReportsPage = this.configStore.select(selectConfigProperty('useLegacyMiReportsPage'));
   miReports: MiReportSystemSearchResult[];
 
   canActivate(): Observable<boolean> {

@@ -19,6 +19,7 @@ import { empCommonQuery } from '@requests/common/emp/+state';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { followUpReviewQuery } from '@requests/tasks/notification-follow-up-review/+state';
 import { FollowUpReviewTaskPayload } from '@requests/tasks/notification-follow-up-review/follow-up-review.types';
+import { followUpReviewDecisionMap } from '@requests/tasks/notification-follow-up-review/subtasks/follow-up-review.subtask-map';
 import {
   REVIEW_DECISION_SUB_TASK,
   ReviewDecisionWizardStep,
@@ -27,7 +28,6 @@ import {
   createAnotherRequiredChange,
   reviewDecisionQuestionFormProvider,
 } from '@requests/tasks/notification-follow-up-review/subtasks/review-decision/review-decision-question/review-decision-question.form-provider';
-import { followUpReviewDecisionMap } from '@requests/tasks/notification-follow-up-review/subtasks/subtask-list.map';
 import {
   FollowUpResponseRegulatorSummaryTemplateComponent,
   MultipleFileInputComponent,

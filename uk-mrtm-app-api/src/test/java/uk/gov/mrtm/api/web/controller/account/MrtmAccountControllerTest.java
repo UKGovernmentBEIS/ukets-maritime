@@ -36,7 +36,6 @@ import uk.gov.mrtm.api.account.search.domain.dto.MrtmAccountSearchResultInfoDTO;
 import uk.gov.netz.api.account.domain.dto.AccountSearchResults;
 import uk.gov.netz.api.account.search.criteria.AccountSearchFilterCriteria;
 import uk.gov.mrtm.api.web.orchestrator.account.service.MrtmAccountSearchQueryOrchestrator;
-import uk.gov.netz.api.account.service.AccountQueryService;
 import uk.gov.netz.api.authorization.core.domain.AppAuthority;
 import uk.gov.netz.api.authorization.core.domain.AppUser;
 import uk.gov.netz.api.authorization.rules.services.AppUserAuthorizationService;
@@ -271,7 +270,7 @@ class MrtmAccountControllerTest {
                 ArgumentCaptor.forClass(MrtmAccountSearchCriteria.class);
         verify(mrtmAccountSearchCriteriaMapper).toFilterCriteria(searchCriteriaCaptor.capture());
         assertThat(searchCriteriaCaptor.getValue().getTerm()).isEqualTo("key");
-        assertThat(searchCriteriaCaptor.getValue().getPage()).isEqualTo(0);
+        assertThat(searchCriteriaCaptor.getValue().getPage()).isZero();
         assertThat(searchCriteriaCaptor.getValue().getSize()).isEqualTo(10);
         verify(mrtmAccountSearchQueryOrchestrator).search(user, filterCriteria);
     }
@@ -397,7 +396,7 @@ class MrtmAccountControllerTest {
         ArgumentCaptor<MrtmAccountSearchCriteria> searchCriteriaCaptor =
                 ArgumentCaptor.forClass(MrtmAccountSearchCriteria.class);
         verify(mrtmAccountSearchCriteriaMapper).toFilterCriteria(searchCriteriaCaptor.capture());
-        assertThat(searchCriteriaCaptor.getValue().getSortBy()).isEqualTo("");
+        assertThat(searchCriteriaCaptor.getValue().getSortBy()).isEmpty();
         verify(mrtmAccountSearchQueryOrchestrator).search(user, filterCriteria);
     }
 

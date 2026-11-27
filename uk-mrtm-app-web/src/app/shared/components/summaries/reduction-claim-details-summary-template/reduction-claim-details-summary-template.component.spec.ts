@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 
 import { BasePage } from '@netz/common/testing';
 
@@ -90,6 +90,30 @@ describe('ReductionClaimDetailsSummaryTemplateComponent', () => {
 
     expect(page.tableRows).toHaveLength(2);
     expect(page.summaryListContents).toEqual(['Total CO2 emissions (t)', '12']);
+  });
+
+  it('should move to the last page when the current page no longer has fuel purchases', async () => {
+    const router = TestBed.inject(Router);
+    await router.navigate([], { queryParams: { page: 2 } });
+    fixture.componentRef.setInput('data', createFuelPurchases(11));
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(component.currentPage()).toBe(2);
+    expect(page.tableRows).toHaveLength(1);
+
+    const navigateSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+
+    fixture.componentRef.setInput('data', createFuelPurchases(10));
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(navigateSpy).toHaveBeenCalledWith([], {
+      relativeTo: TestBed.inject(ActivatedRoute),
+      queryParams: { page: 1 },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   });
 
   it('should display all fuel purchases when pagination is disabled', async () => {

@@ -7,7 +7,7 @@ import { rfiQuery } from '@requests/common/emp/request-for-information/+state';
 import {
   RFI_TASK_NAME,
   RfiWizardSteps,
-} from '@requests/common/emp/request-for-information/request-for-information.consts';
+} from '@requests/common/emp/request-for-information/request-for-information.constants';
 import {
   isRfiFormCompleted,
   isRfiSubmitCompleted,
@@ -25,7 +25,7 @@ export const canActivateRfiSubmit = (route: ActivatedRouteSnapshot): UrlTree | b
   return true;
 };
 
-export const canDeactivateRdeSubmit: CanDeactivateFn<unknown> = () => {
+export const canDeactivateRfiSubmit: CanDeactivateFn<unknown> = () => {
   inject(RequestForInformationStore).reset();
   return true;
 };

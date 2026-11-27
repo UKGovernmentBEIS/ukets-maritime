@@ -17,7 +17,7 @@ import { empCommonQuery } from '@requests/common/emp/+state';
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
 import { EmissionsWizardStep } from '@requests/common/emp/subtasks/emissions/emissions.helpers';
 import { fuelsAndEmissionsFactorsValidator } from '@requests/common/emp/subtasks/emissions/emissions.wizard';
-import { emissionShipSubtasksMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { emissionShipSubtasksMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { FuelsAndEmissionFactorsSummaryTemplateComponent } from '@shared/components';
 
 @Component({

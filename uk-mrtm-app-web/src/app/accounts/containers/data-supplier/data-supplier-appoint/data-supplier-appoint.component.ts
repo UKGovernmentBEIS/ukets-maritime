@@ -13,7 +13,7 @@ import { PendingRequestService } from '@netz/common/services';
 import { GovukSelectOption, SelectComponent } from '@netz/govuk-components';
 
 import { APPOINT_DATA_SUPPLIER_FORM } from '@accounts/containers/data-supplier';
-import { provideDataSupplierAppointForm } from '@accounts/containers/data-supplier/data-supplier-appoint/data-supplier-appoint.provider';
+import { dataSupplierAppointFormProvider } from '@accounts/containers/data-supplier/data-supplier-appoint/data-supplier-appoint.form-provider';
 import { WizardStepComponent } from '@shared/components';
 import { isNil } from '@shared/utils';
 
@@ -22,7 +22,7 @@ import { isNil } from '@shared/utils';
   imports: [WizardStepComponent, SelectComponent, ReactiveFormsModule],
   standalone: true,
   templateUrl: './data-supplier-appoint.component.html',
-  providers: [provideDataSupplierAppointForm],
+  providers: [dataSupplierAppointFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DataSupplierAppointComponent {
@@ -52,7 +52,9 @@ export class DataSupplierAppointComponent {
           .sort((a, b) => a.text.localeCompare(b.text, 'en-GB', { sensitivity: 'base' })),
       ),
       map((dataSuppliers) =>
-        !isNil(this.dataSupplierId()) ? [{ text: 'No data supplier', value: -1 }].concat(dataSuppliers) : dataSuppliers,
+        !isNil(this.dataSupplierId())
+          ? [{ text: 'Remove data supplier', value: -1 }].concat(dataSuppliers)
+          : dataSuppliers,
       ),
     ),
     { initialValue: [] },

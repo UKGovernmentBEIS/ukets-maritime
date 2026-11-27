@@ -148,7 +148,7 @@ public class FormValidationViolationMapper {
      * Fallback used when enriched request-body mapping fails.
      * Keeps the response equivalent to the default invalid-format handling.
      */
-    static Violation[] fallbackFromHttpMessageNotReadable(HttpMessageNotReadableException exception) {
+    static Violation[] fallbackFromHttpMessageNotReadable() {
         return new Violation[] {
             new Violation(REQUEST_BODY_FIELD, GENERIC_JSON_MAPPING_MESSAGE)
         };

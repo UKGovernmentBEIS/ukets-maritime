@@ -5,7 +5,7 @@ import {
   canActivateControlActivitiesStep,
 } from '@requests/common/emp/subtasks/control-activities';
 import { ControlActivitiesWizardStep } from '@requests/common/emp/subtasks/control-activities/control-activities.helpers';
-import { controlActivitiesMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { controlActivitiesMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { backlinkResolver } from '@requests/common/task-navigation';
 import { canActivateControlActivitiesSummary } from '@requests/tasks/emp-variation-review/subtasks/control-activities';
 

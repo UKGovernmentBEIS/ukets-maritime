@@ -1,18 +1,15 @@
-import { Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, inject } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
-import { map } from 'rxjs';
-
+import { ConfigStore, selectConfigProperty } from '@netz/common/config';
 import { GovukSelectOption, LinkDirective, SelectComponent, WarningTextComponent } from '@netz/govuk-components';
 
 import { IMPORT_DATA_WIZARD_STEP } from '@api-data-management/api-data-management.constants';
 import { IMPORT_DATA_FORM_PROVIDER } from '@api-data-management/import-data';
 import { ImportDataStore } from '@api-data-management/import-data/+state/import-data.store';
-import { provideImportDataSelectTaskForm } from '@api-data-management/import-data/import-data-select-task-form/import-data-select-task-form.provider';
+import { importDataSelectTaskFormProvider } from '@api-data-management/import-data/import-data-select-task-form/import-data-select-task-form.form-provider';
 import { ApiDataManagementTaskTypeToTextPipe } from '@api-data-management/pipes';
-import { ConfigService } from '@core/config';
 import { WizardStepComponent } from '@shared/components';
 import { isNil } from '@shared/utils';
 
@@ -20,22 +17,20 @@ import { isNil } from '@shared/utils';
   selector: 'mrtm-import-data-select-task-form',
   imports: [WizardStepComponent, WarningTextComponent, SelectComponent, RouterLink, LinkDirective, ReactiveFormsModule],
   templateUrl: './import-data-select-task-form.component.html',
-  providers: [provideImportDataSelectTaskForm],
+  providers: [importDataSelectTaskFormProvider],
 })
 export class ImportDataSelectTaskFormComponent {
   private readonly store = inject(ImportDataStore);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  private readonly configService = inject(ConfigService);
+  private readonly configStore = inject(ConfigStore);
   protected readonly formGroup = inject(IMPORT_DATA_FORM_PROVIDER);
   private readonly taskTypeToTextPipe = new ApiDataManagementTaskTypeToTextPipe();
 
-  protected readonly availableTasks = toSignal(
-    this.configService
-      .getConfigProperty('minYearOfFirstMrtmActivity')
-      .pipe(map((minYear) => this.buildTaskOptions(minYear))),
-    { initialValue: [] },
+  private readonly minYearOfFirstMrtmActivity = this.configStore.select(
+    selectConfigProperty('minYearOfFirstMrtmActivity'),
   );
+  protected readonly availableTasks = computed(() => this.buildTaskOptions(this.minYearOfFirstMrtmActivity()));
 
   protected onSubmit(): void {
     const [requestType, number] = this.formGroup.value.requestType.split('|');

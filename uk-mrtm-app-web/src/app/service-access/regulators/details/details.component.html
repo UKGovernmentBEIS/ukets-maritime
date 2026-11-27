@@ -1,9 +1,11 @@
 @if ((confirmedAddedRegulator$ | async) === null) {
+  @let userId = userId$ | async;
+  @let isLoggedUser = isLoggedUser$ | async;
   @if (isSummaryDisplayed$ | async) {
     <govuk-error-summary [form]="form" />
   }
-  <netz-page-heading [caption]="(userId$ | async) ? 'Edit regulator user' : 'Add a new regulator user'">
-    {{ (userId$ | async) ? 'Edit user details' : 'Enter user details' }}
+  <netz-page-heading [caption]="userId ? 'Edit regulator user' : 'Add a new user'">
+    {{ userId ? 'Edit user details' : 'Enter regulator user details' }}
   </netz-page-heading>
   <form (ngSubmit)="submitForm()" [formGroup]="form">
     <div formGroupName="user">
@@ -67,7 +69,7 @@
           </span>
           <h2 class="govuk-heading-m">Upload a file</h2>
           <mrtm-file-input
-            [downloadUrl]="(isLoggedUser$ | async) ? getCurrentUserDownloadUrl : getDownloadUrl"
+            [downloadUrl]="isLoggedUser ? getCurrentUserDownloadUrl : getDownloadUrl"
             [showFilesizeHint]="false"
             formControlName="signature"
             label="Signature" />
@@ -160,20 +162,20 @@
         </div>
       </div>
     </div>
-    @if (isLoggedUser$ | async) {
+    @if (isLoggedUser) {
       <mrtm-two-fa-link [link]="['2fa', 'change']" title="Change two factor authentication" />
     } @else {
-      @if ((allowEditPermissions$ | async) && (userId$ | async)) {
+      @if ((allowEditPermissions$ | async) && userId) {
         <mrtm-two-fa-link
           [link]="['2fa', 'reset-2fa']"
           role="REGULATOR"
           title="Reset two-factor authentication"
-          [userId]="userId$ | async"
+          [userId]="userId"
           [userName]="userFullName" />
       }
     }
     <button govukButton netzPendingButton type="submit">
-      {{ userId$ | async | submitIfEmpty }}
+      {{ userId | submitIfEmpty }}
     </button>
   </form>
 } @else {

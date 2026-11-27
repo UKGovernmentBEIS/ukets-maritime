@@ -28,7 +28,7 @@ import uk.gov.netz.api.common.exception.ErrorCode;
 import uk.gov.netz.api.workflow.request.flow.common.domain.review.ChangesRequiredDecisionDetails;
 import uk.gov.netz.api.workflow.request.flow.common.domain.review.ReviewDecisionDetails;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Stream;
@@ -50,7 +50,7 @@ class RequestAerReviewValidatorServiceTest {
                 .details(ReviewDecisionDetails.builder().notes("notes").build())
                 .build();
 
-        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new EnumMap<>(AerReviewGroup.class);
         reviewGroupDecisions.put(AerReviewGroup.REPORTING_OBLIGATION_DETAILS, aerDataReviewDecision);
 
         AerApplicationReviewRequestTaskPayload reviewRequestTaskPayload =
@@ -71,7 +71,7 @@ class RequestAerReviewValidatorServiceTest {
                 .details(ReviewDecisionDetails.builder().notes("notes").build())
                 .build();
 
-        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new EnumMap<>(AerReviewGroup.class);
         reviewGroupDecisions.put(AerReviewGroup.REPORTING_OBLIGATION_DETAILS, aerDataReviewDecision);
         reviewGroupDecisions.put(AerReviewGroup.LIST_OF_SHIPS, aerDataReviewDecision);
 
@@ -100,7 +100,7 @@ class RequestAerReviewValidatorServiceTest {
                 .details(ReviewDecisionDetails.builder().notes("notes").build())
                 .build();
 
-        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new EnumMap<>(AerReviewGroup.class);
         reviewGroupDecisions.put(AerReviewGroup.LIST_OF_SHIPS, aerDataReviewDecision);
         reviewGroupDecisions.put(AerReviewGroup.OPERATOR_DETAILS, aerDataReviewDecision);
         reviewGroupDecisions.put(AerReviewGroup.MONITORING_PLAN_CHANGES, aerDataReviewDecision);
@@ -154,7 +154,7 @@ class RequestAerReviewValidatorServiceTest {
                 .details(ReviewDecisionDetails.builder().notes("notes").build())
                 .build();
 
-        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new EnumMap<>(AerReviewGroup.class);
         reviewGroupDecisions.put(AerReviewGroup.LIST_OF_SHIPS, aerDataReviewDecision);
         reviewGroupDecisions.put(AerReviewGroup.OPERATOR_DETAILS, aerDataReviewDecision);
         reviewGroupDecisions.put(AerReviewGroup.MONITORING_PLAN_CHANGES, aerDataReviewDecision);
@@ -175,7 +175,7 @@ class RequestAerReviewValidatorServiceTest {
         reviewGroupDecisions.put(AerReviewGroup.CLOSE_DATA_GAPS_METHODOLOGIES, verificationReportDataReviewDecision);
         reviewGroupDecisions.put(AerReviewGroup.MATERIALITY_LEVEL, verificationReportDataReviewDecision);
 
-        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisionsWithSmf = new HashMap<>(reviewGroupDecisions);
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisionsWithSmf = new EnumMap<>(reviewGroupDecisions);
         reviewGroupDecisionsWithSmf.put(AerReviewGroup.EMISSIONS_REDUCTION_CLAIM_VERIFICATION, verificationReportDataReviewDecision);
 
         return Stream.of(
@@ -234,7 +234,7 @@ class RequestAerReviewValidatorServiceTest {
             .details(ReviewDecisionDetails.builder().notes("notes").build())
             .build();
 
-        Map<AerReviewGroup, AerReviewDecision> mandatoryReviewGroups = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> mandatoryReviewGroups = new EnumMap<>(AerReviewGroup.class);
         mandatoryReviewGroups.put(AerReviewGroup.OPERATOR_DETAILS, aerDataReviewDecision);
         mandatoryReviewGroups.put(AerReviewGroup.MONITORING_PLAN_CHANGES, aerDataReviewDecision);
         mandatoryReviewGroups.put(AerReviewGroup.LIST_OF_SHIPS, aerDataReviewDecision);
@@ -244,13 +244,13 @@ class RequestAerReviewValidatorServiceTest {
         mandatoryReviewGroups.put(AerReviewGroup.ADDITIONAL_DOCUMENTS, aerDataReviewDecision);
 
 
-        Map<AerReviewGroup, AerReviewDecision> mandatoryReviewGroupsWithPorts = new HashMap<>(mandatoryReviewGroups);
+        Map<AerReviewGroup, AerReviewDecision> mandatoryReviewGroupsWithPorts = new EnumMap<>(mandatoryReviewGroups);
         mandatoryReviewGroupsWithPorts.put(AerReviewGroup.PORTS, aerDataReviewDecision);
 
-        Map<AerReviewGroup, AerReviewDecision> mandatoryReviewGroupsWithVoyages = new HashMap<>(mandatoryReviewGroups);
+        Map<AerReviewGroup, AerReviewDecision> mandatoryReviewGroupsWithVoyages = new EnumMap<>(mandatoryReviewGroups);
         mandatoryReviewGroupsWithVoyages.put(AerReviewGroup.VOYAGES, aerDataReviewDecision);
 
-        Map<AerReviewGroup, AerReviewDecision> allReviewGroups = new HashMap<>(mandatoryReviewGroups);
+        Map<AerReviewGroup, AerReviewDecision> allReviewGroups = new EnumMap<>(mandatoryReviewGroups);
         allReviewGroups.put(AerReviewGroup.PORTS, aerDataReviewDecision);
         allReviewGroups.put(AerReviewGroup.VOYAGES, aerDataReviewDecision);
 
@@ -288,7 +288,7 @@ class RequestAerReviewValidatorServiceTest {
                 .build();
 
 
-        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new EnumMap<>(AerReviewGroup.class);
         reviewGroupDecisions.put(AerReviewGroup.LIST_OF_SHIPS, aerDataReviewAcceptedDecision);
         reviewGroupDecisions.put(AerReviewGroup.OPERATOR_DETAILS, aerDataReviewAcceptedDecision);
         reviewGroupDecisions.put(AerReviewGroup.MONITORING_PLAN_CHANGES, aerDataReviewAcceptedDecision);
@@ -324,7 +324,7 @@ class RequestAerReviewValidatorServiceTest {
                 .details(ReviewDecisionDetails.builder().notes("notes").build())
                 .build();
 
-        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new EnumMap<>(AerReviewGroup.class);
         reviewGroupDecisions.put(AerReviewGroup.LIST_OF_SHIPS, aerDataReviewAcceptedDecision);
         reviewGroupDecisions.put(AerReviewGroup.OPERATOR_DETAILS, aerDataReviewAcceptedDecision);
         reviewGroupDecisions.put(AerReviewGroup.MONITORING_PLAN_CHANGES, aerDataReviewAcceptedDecision);
@@ -348,6 +348,64 @@ class RequestAerReviewValidatorServiceTest {
     }
 
     @Test
+    void validateReviewGroups_whenAerNull_usesEmptyPortsAndVoyagesGroups() {
+        AerDataReviewDecision accepted = AerDataReviewDecision.builder()
+            .reviewDataType(AerReviewDataType.AER_DATA)
+            .type(AerDataReviewDecisionType.ACCEPTED)
+            .details(ReviewDecisionDetails.builder().notes("notes").build())
+            .build();
+
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new EnumMap<>(AerReviewGroup.class);
+        reviewGroupDecisions.put(AerReviewGroup.LIST_OF_SHIPS, accepted);
+        reviewGroupDecisions.put(AerReviewGroup.OPERATOR_DETAILS, accepted);
+        reviewGroupDecisions.put(AerReviewGroup.MONITORING_PLAN_CHANGES, accepted);
+        reviewGroupDecisions.put(AerReviewGroup.AGGREGATED_EMISSIONS_DATA, accepted);
+        reviewGroupDecisions.put(AerReviewGroup.EMISSIONS_REDUCTION_CLAIM, accepted);
+        reviewGroupDecisions.put(AerReviewGroup.TOTAL_EMISSIONS, accepted);
+        reviewGroupDecisions.put(AerReviewGroup.ADDITIONAL_DOCUMENTS, accepted);
+
+        AerApplicationReviewRequestTaskPayload payload = AerApplicationReviewRequestTaskPayload.builder()
+            .reportingRequired(true)
+            .aer(null)
+            .reviewGroupDecisions(reviewGroupDecisions)
+            .build();
+
+        reviewValidatorService.validateAllReviewGroupsExistAndAccepted(payload, false);
+    }
+
+    @Test
+    void validateReviewGroups_whenPortsAndVoyagesEmpty_doesNotRequirePortsOrVoyagesGroups() {
+        AerDataReviewDecision accepted = AerDataReviewDecision.builder()
+            .reviewDataType(AerReviewDataType.AER_DATA)
+            .type(AerDataReviewDecisionType.ACCEPTED)
+            .details(ReviewDecisionDetails.builder().notes("notes").build())
+            .build();
+
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new EnumMap<>(AerReviewGroup.class);
+        reviewGroupDecisions.put(AerReviewGroup.LIST_OF_SHIPS, accepted);
+        reviewGroupDecisions.put(AerReviewGroup.OPERATOR_DETAILS, accepted);
+        reviewGroupDecisions.put(AerReviewGroup.MONITORING_PLAN_CHANGES, accepted);
+        reviewGroupDecisions.put(AerReviewGroup.AGGREGATED_EMISSIONS_DATA, accepted);
+        reviewGroupDecisions.put(AerReviewGroup.EMISSIONS_REDUCTION_CLAIM, accepted);
+        reviewGroupDecisions.put(AerReviewGroup.TOTAL_EMISSIONS, accepted);
+        reviewGroupDecisions.put(AerReviewGroup.ADDITIONAL_DOCUMENTS, accepted);
+
+        Aer aer = Aer.builder()
+            .portEmissions(AerPortEmissions.builder().ports(Set.of()).build())
+            .voyageEmissions(AerVoyageEmissions.builder().voyages(Set.of()).build())
+            .smf(AerSmf.builder().exist(false).build())
+            .build();
+
+        AerApplicationReviewRequestTaskPayload payload = AerApplicationReviewRequestTaskPayload.builder()
+            .reportingRequired(true)
+            .aer(aer)
+            .reviewGroupDecisions(reviewGroupDecisions)
+            .build();
+
+        reviewValidatorService.validateAllReviewGroupsExistAndAccepted(payload, false);
+    }
+
+    @Test
     void validateAtLeastOneReviewGroupAmendsNeeded_invalid() {
         Aer aer = Aer.builder().build();
 
@@ -357,7 +415,7 @@ class RequestAerReviewValidatorServiceTest {
             .details(ReviewDecisionDetails.builder().notes("notes").build())
             .build();
 
-        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new EnumMap<>(AerReviewGroup.class);
         reviewGroupDecisions.put(AerReviewGroup.ADDITIONAL_DOCUMENTS, aerDataReviewAcceptedDecision);
         reviewGroupDecisions.put(AerReviewGroup.OPERATOR_DETAILS, aerDataReviewAcceptedDecision);
 
@@ -390,7 +448,7 @@ class RequestAerReviewValidatorServiceTest {
             .details(ChangesRequiredDecisionDetails.builder().build())
             .build();
 
-        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new EnumMap<>(AerReviewGroup.class);
         reviewGroupDecisions.put(AerReviewGroup.ADDITIONAL_DOCUMENTS, aerDataReviewAcceptedDecision);
         reviewGroupDecisions.put(AerReviewGroup.OPERATOR_DETAILS, aerDataReviewAmendsNeededDecision);
 

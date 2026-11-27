@@ -1,6 +1,6 @@
 export * from './cancel-wizard-link.constants';
 export * from './emissions.constants';
-export * from './file-type.constant';
+export * from './file-type.constants';
 export * from './emp-variation.constants';
 export * from './task-action-type-to-title.map';
 export * from './emp-subtask-to-title.map';

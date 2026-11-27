@@ -1,6 +1,6 @@
 import { Route } from '@angular/router';
 
-import { mandateMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { mandateMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 
 export const MANDATE_ROUTES: Route[] = [
   {

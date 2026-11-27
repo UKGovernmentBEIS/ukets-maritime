@@ -147,6 +147,7 @@ class MiReportUserDefinedControllerTest {
 
             @Override
             public void releaseInstance(ConstraintValidator<?, ?> instance) {
+                // test
             }
         });
         validator.afterPropertiesSet();

@@ -109,9 +109,9 @@ class EmpReissueDocumentGenerationConversionResultHandlerTest {
 
 		cut.handle(event);
 
-		verify(completedService).completed(eq("123"), eq(RequestGeneratedFileType.EMP),
-				eq(DocumentGenerationEventOutcome.COMPLETE.name()), eq(FileInfoDTO.builder().name("emp.pdf").uuid("job-1").build()));
+		verify(completedService).completed("123", RequestGeneratedFileType.EMP, DocumentGenerationEventOutcome.COMPLETE.name(),
+			FileInfoDTO.builder().name("emp.pdf").uuid("job-1").build());
 		
-		verify(failedService).failed(eq("123"), eq(RequestGeneratedFileType.EMP));
+		verify(failedService).failed("123", RequestGeneratedFileType.EMP);
 	}
 }

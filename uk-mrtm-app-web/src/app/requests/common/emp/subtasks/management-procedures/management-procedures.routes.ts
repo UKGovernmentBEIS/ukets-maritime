@@ -1,11 +1,11 @@
 import { Routes } from '@angular/router';
 
+import { managementProceduresMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   canActivateManagementProceduresStep,
   canActivateManagementProceduresSummary,
   ManagementProceduresWizardStep,
 } from '@requests/common/emp/subtasks/management-procedures';
-import { managementProceduresMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { backlinkResolver } from '@requests/common/task-navigation';
 
 export const MANAGEMENT_PROCEDURES_ROUTES: Routes = [

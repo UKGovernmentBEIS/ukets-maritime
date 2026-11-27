@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { controlActivitiesMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { controlActivitiesMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 
 export const CONTROL_ACTIVITY_ROUTES: Routes = [
   {

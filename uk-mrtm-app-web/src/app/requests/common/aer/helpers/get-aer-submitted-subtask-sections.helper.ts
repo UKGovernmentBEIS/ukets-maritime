@@ -3,6 +3,11 @@ import { Aer } from '@mrtm/api';
 import { TaskSection } from '@netz/common/model';
 
 import { selectStatusForSubtask } from '@requests/common/aer/helpers/common.helpers';
+import {
+  aerEmissionsMap,
+  aerTotalEmissionsMap,
+  monitoringPlanChangesMap,
+} from '@requests/common/aer/subtasks/aer.subtask-map';
 import { aerAdditionalDocumentsMap } from '@requests/common/aer/subtasks/aer-additional-documents';
 import {
   AER_AGGREGATED_DATA_SUB_TASK,
@@ -10,11 +15,6 @@ import {
   aerAggregatedDataSubtasksListMap,
 } from '@requests/common/aer/subtasks/aer-aggregated-data';
 import { AER_PORTS_SUB_TASK, aerPortsMap } from '@requests/common/aer/subtasks/aer-ports';
-import {
-  aerEmissionsMap,
-  aerTotalEmissionsMap,
-  monitoringPlanChangesMap,
-} from '@requests/common/aer/subtasks/aer-subtasks-list.map';
 import {
   AER_TOTAL_EMISSIONS_SUB_TASK,
   AER_TOTAL_EMISSIONS_SUB_TASK_PATH,

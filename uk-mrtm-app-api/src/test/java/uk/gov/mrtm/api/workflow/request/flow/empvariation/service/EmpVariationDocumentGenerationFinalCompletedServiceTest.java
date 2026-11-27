@@ -13,6 +13,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import uk.gov.mrtm.api.workflow.request.core.domain.constants.MrtmRequestType;
+
 import uk.gov.mrtm.api.workflow.request.flow.common.constants.MrtmBpmnProcessConstants;
 import uk.gov.mrtm.api.workflow.request.flow.common.domain.RequestGeneratedFileType;
 import uk.gov.mrtm.api.workflow.request.flow.empvariation.domain.EmpVariationApplicationReviewRequestTaskPayload;
@@ -156,5 +158,88 @@ class EmpVariationDocumentGenerationFinalCompletedServiceTest {
                         MrtmBpmnProcessConstants.EMP_VARIATION_SUBMIT_OUTCOME, EmpVariationSubmitOutcome.SUBMITTED,
                         BpmnProcessConstants.REVIEW_OUTCOME, ReviewOutcome.NOTIFY_OPERATOR,
                         BpmnProcessConstants.SKIP_PAYMENT, true));
+    }
+
+    @Test
+    void completed_official_notice_operator_led_complete_task() {
+    	RequestGeneratedFileType fileType = RequestGeneratedFileType.OFFICIAL_NOTICE;
+    	FileInfoDTO fileInfoDTO = FileInfoDTO.builder()
+    			.name("notice")
+    			.build();
+
+    	EmpVariationRequestPayload requestPayload = EmpVariationRequestPayload.builder()
+    			.empDocument(FileInfoDTO.builder().name("emp").build())
+    			.build();
+
+    	Request request = Request.builder()
+    			.id("requestId")
+    			.payload(requestPayload)
+    			.metadata(EmpVariationRequestMetadata.builder().initiatorRoleType(RoleTypeConstants.OPERATOR).build())
+    			.build();
+
+    	EmpVariationApplicationReviewRequestTaskPayload requestTaskPayload = EmpVariationApplicationReviewRequestTaskPayload.builder()
+    			.determination(EmpVariationDetermination.builder()
+    					.type(EmpVariationDeterminationType.APPROVED)
+    					.build())
+    			.build();
+
+    	RequestTask requestTask = RequestTask.builder()
+    			.payload(requestTaskPayload)
+    			.request(request)
+    			.processTaskId("prT")
+    			.build();
+
+    	cut.completed(requestTask, fileType, fileInfoDTO);
+
+    	assertThat(requestPayload.getOfficialNotice()).isEqualTo(fileInfoDTO);
+    	assertThat(requestTaskPayload.getFinalDocumentsGenerationSuccessful()).isTrue();
+
+    	verify(workflowService, times(1)).completeTask(requestTask.getProcessTaskId(),
+                Map.of(BpmnProcessConstants.REQUEST_ID, requestTask.getRequest().getId(),
+                        BpmnProcessConstants.REVIEW_DETERMINATION, EmpVariationDeterminationType.APPROVED,
+                        BpmnProcessConstants.REVIEW_OUTCOME, ReviewOutcome.NOTIFY_OPERATOR));
+    }
+
+    @Test
+    void completed_whenEmpDocumentNotRequired_completesWithOfficialNoticeOnly() {
+    	FileInfoDTO fileInfoDTO = FileInfoDTO.builder().name("notice").build();
+
+    	EmpVariationRequestPayload requestPayload = EmpVariationRequestPayload.builder()
+    			.determination(EmpVariationDetermination.builder()
+    					.type(EmpVariationDeterminationType.REJECTED)
+    					.build())
+    			.build();
+
+    	Request request = Request.builder()
+    			.id("requestId")
+    			.payload(requestPayload)
+    			.metadata(EmpVariationRequestMetadata.builder().initiatorRoleType(RoleTypeConstants.OPERATOR).build())
+    			.build();
+
+    	EmpVariationApplicationReviewRequestTaskPayload requestTaskPayload = EmpVariationApplicationReviewRequestTaskPayload.builder()
+    			.determination(EmpVariationDetermination.builder()
+    					.type(EmpVariationDeterminationType.REJECTED)
+    					.build())
+    			.build();
+
+    	RequestTask requestTask = RequestTask.builder()
+    			.payload(requestTaskPayload)
+    			.request(request)
+    			.processTaskId("prT")
+    			.build();
+
+    	cut.completed(requestTask, RequestGeneratedFileType.OFFICIAL_NOTICE, fileInfoDTO);
+
+    	assertThat(requestPayload.getOfficialNotice()).isEqualTo(fileInfoDTO);
+    	assertThat(requestTaskPayload.getFinalDocumentsGenerationSuccessful()).isTrue();
+    	verify(workflowService, times(1)).completeTask(requestTask.getProcessTaskId(),
+                Map.of(BpmnProcessConstants.REQUEST_ID, requestTask.getRequest().getId(),
+                        BpmnProcessConstants.REVIEW_DETERMINATION, EmpVariationDeterminationType.REJECTED,
+                        BpmnProcessConstants.REVIEW_OUTCOME, ReviewOutcome.NOTIFY_OPERATOR));
+    }
+
+    @Test
+    void getRequestType() {
+    	assertThat(cut.getRequestType()).isEqualTo(MrtmRequestType.EMP_VARIATION);
     }
 }

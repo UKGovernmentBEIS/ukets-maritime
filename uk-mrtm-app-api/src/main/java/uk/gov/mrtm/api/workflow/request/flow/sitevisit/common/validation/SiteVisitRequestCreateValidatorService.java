@@ -94,11 +94,9 @@ public class SiteVisitRequestCreateValidatorService {
         final boolean validAccountStatus = applicableAccountStatuses.isEmpty()
                 || applicableAccountStatuses.contains(accountStatus);
 
-        final RequestCreateAccountStatusValidationResult validationResult = !validAccountStatus
+        return  !validAccountStatus
                 ? new RequestCreateAccountStatusValidationResult(false, accountStatus)
                 : new RequestCreateAccountStatusValidationResult(true);
-
-        return validationResult;
     }
 
     private RequestCreateRequestTypeValidationResult validateConflictingRequestTypes(final Long accountId) {

@@ -8,7 +8,6 @@ import { DaysRemainingPipe, ItemLinkPipe, ItemNamePipe, UserFullNamePipe } from 
 import { getYearFromRequestId } from '@netz/common/utils';
 import { GovukTableColumn, LinkDirective, TableComponent, TagComponent } from '@netz/govuk-components';
 
-import { ItemTypePipe } from '@shared/dashboard/pipes/item-type.pipe';
 import { ScrollablePaneDirective } from '@shared/directives';
 
 @Component({
@@ -21,7 +20,6 @@ import { ScrollablePaneDirective } from '@shared/directives';
     ItemLinkPipe,
     ItemNamePipe,
     UserFullNamePipe,
-    ItemTypePipe,
     DaysRemainingPipe,
     ScrollablePaneDirective,
     DebounceDirective,

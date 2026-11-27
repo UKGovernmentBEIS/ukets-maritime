@@ -130,7 +130,7 @@ export const ACCOUNTS_ROUTES: Routes = [
           },
           {
             path: 'replace',
-            title: 'Replace a verifier',
+            title: 'Replace or remove a verifier',
             data: { breadcrumb: true },
             canActivate: [ReplaceVerifierGuard],
             canDeactivate: [PendingRequestGuard],

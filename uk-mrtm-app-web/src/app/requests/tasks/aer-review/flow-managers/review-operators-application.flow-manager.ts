@@ -1,14 +1,13 @@
 import { Provider } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { concatMap, map, Observable, of } from 'rxjs';
+import { concatMap, from, map, Observable, of } from 'rxjs';
 
 import { WIZARD_FLOW_MANAGERS, WizardFlowManager } from '@netz/common/forms';
 import { RequestTaskStore } from '@netz/common/store';
 
 import { AerReviewWizardSteps } from '@requests/tasks/aer-review';
 import { AerReviewTaskPayload } from '@requests/tasks/aer-review/aer-review.types';
-import { fromPromise } from 'rxjs/internal/observable/innerFrom';
 
 export const provideReviewOperatorsApplicationFlowManager = (
   subtask: keyof AerReviewTaskPayload['aer'] | string,
@@ -34,7 +33,7 @@ export const provideReviewOperatorsApplicationFlowManager = (
       nextStep: (currentStep: string, route: ActivatedRoute): Observable<string> => {
         return nextStepPath(currentStep).pipe(
           concatMap((path) => {
-            return fromPromise(router.navigate([path], { relativeTo: route })).pipe(map(() => path));
+            return from(router.navigate([path], { relativeTo: route })).pipe(map(() => path));
           }),
         );
       },

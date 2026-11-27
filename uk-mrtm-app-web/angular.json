@@ -120,7 +120,7 @@
     "govuk-components": {
       "projectType": "library",
       "root": "projects/govuk-components",
-      "sourceRoot": "projects/govuk-components/src",
+      "sourceRoot": "projects/govuk-components",
       "prefix": "govuk",
       "schematics": {
         "@schematics/angular:component": {
@@ -131,16 +131,17 @@
       },
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "project": "projects/govuk-components/ng-package.json"
+            "tsConfig": "projects/govuk-components/tsconfig.lib.json",
+            "outputPath": "dist/govuk-components"
           },
           "configurations": {
             "production": {
-              "tsConfig": "projects/govuk-components/tsconfig.lib.prod.json"
+              "declarationMap": false
             },
             "development": {
-              "tsConfig": "projects/govuk-components/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           },
           "defaultConfiguration": "production"
@@ -163,20 +164,21 @@
     "mrtm-api": {
       "projectType": "library",
       "root": "projects/mrtm-api",
-      "sourceRoot": "projects/mrtm-api/src",
+      "sourceRoot": "projects/mrtm-api",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "project": "projects/mrtm-api/ng-package.json"
+            "tsConfig": "projects/mrtm-api/tsconfig.lib.json",
+            "outputPath": "dist/mrtm-api"
           },
           "configurations": {
             "production": {
-              "tsConfig": "projects/mrtm-api/tsconfig.lib.prod.json"
+              "declarationMap": false
             },
             "development": {
-              "tsConfig": "projects/mrtm-api/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           },
           "defaultConfiguration": "production"
@@ -197,16 +199,20 @@
       "prefix": "netz",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
           "options": {
-            "project": "projects/common/ng-package.json"
+            "tsConfig": "projects/common/tsconfig.lib.json",
+            "outputPath": "dist/common",
+            "stylePreprocessorOptions": {
+              "includePaths": ["node_modules/govuk-frontend/dist"]
+            }
           },
           "configurations": {
             "production": {
-              "tsConfig": "projects/common/tsconfig.lib.prod.json"
+              "declarationMap": false
             },
             "development": {
-              "tsConfig": "projects/common/tsconfig.lib.json"
+              "compilationMode": "full"
             }
           },
           "defaultConfiguration": "production"

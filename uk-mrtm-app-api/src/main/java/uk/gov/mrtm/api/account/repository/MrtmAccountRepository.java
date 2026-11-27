@@ -1,14 +1,18 @@
 package uk.gov.mrtm.api.account.repository;
 
 import jakarta.persistence.LockModeType;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import uk.gov.mrtm.api.account.domain.MrtmAccount;
 import uk.gov.mrtm.api.account.domain.MrtmAccountStatus;
+import uk.gov.mrtm.api.account.domain.dto.MrtmAccountContactInfoDTO;
 import uk.gov.mrtm.api.account.domain.dto.MrtmAccountIdAndNameDTO;
 import uk.gov.mrtm.api.account.domain.dto.MrtmAccountInfoDTO;
+import uk.gov.netz.api.account.domain.enumeration.AccountStatus;
 import uk.gov.netz.api.account.repository.AccountBaseRepository;
 import uk.gov.netz.api.competentauthority.CompetentAuthorityEnum;
 
@@ -85,4 +89,58 @@ public interface MrtmAccountRepository extends AccountBaseRepository<MrtmAccount
         + "inner join account_mrtm acc_mrtm on acc_mrtm.id = acc.id "
         + "where acc.id in :#{#accountIds}", nativeQuery = true)
     List<MrtmAccountInfoDTO> findAllByAccountIdIn(Set<Long> accountIds);
+
+    @Transactional(readOnly = true)
+    @Query(value = "select new uk.gov.mrtm.api.account.domain.dto.MrtmAccountContactInfoDTO("
+            + "acc.id, acc.name, acc.imoNumber, acc.status, VALUE(contacts)) "
+            + "from account_mrtm acc "
+            + "left join acc.contacts contacts on KEY(contacts) = :contactType "
+            + "where acc.verificationBodyId = :vbId "
+            + "and (:businessId is null or acc.businessId = :businessId) "
+            + "and (:userId is null "
+            + "or :userId = 'SITE_CONTACTS_ALL' "
+            + "or (:userId = 'SITE_CONTACTS_UNASSIGNED' and VALUE(contacts) is null) "
+            + "or (:userId <> 'SITE_CONTACTS_ALL' and :userId <> 'SITE_CONTACTS_UNASSIGNED' "
+            + "and VALUE(contacts) = :userId))",
+        countQuery = "select count(acc) "
+            + "from account_mrtm acc "
+            + "left join acc.contacts contacts on KEY(contacts) = :contactType "
+            + "where acc.verificationBodyId = :vbId "
+            + "and (:businessId is null or acc.businessId = :businessId) "
+            + "and (:userId is null "
+            + "or :userId = 'SITE_CONTACTS_ALL' "
+            + "or (:userId = 'SITE_CONTACTS_UNASSIGNED' and VALUE(contacts) is null) "
+            + "or (:userId <> 'SITE_CONTACTS_ALL' and :userId <> 'SITE_CONTACTS_UNASSIGNED' "
+            + "and VALUE(contacts) = :userId))")
+    Page<MrtmAccountContactInfoDTO> findAccountContactsByVbAndContactType(
+            Pageable pageable, Long vbId, String contactType, String businessId, String userId);
+
+    @Transactional(readOnly = true)
+    @Query(value = "select new uk.gov.mrtm.api.account.domain.dto.MrtmAccountContactInfoDTO("
+            + "acc.id, acc.name, acc.imoNumber, acc.status, VALUE(contacts)) "
+            + "from account_mrtm acc "
+            + "left join acc.contacts contacts on KEY(contacts) = :contactType "
+            + "where acc.competentAuthority = :ca "
+            + "and (:businessId is null or acc.businessId = :businessId) "
+            + "and (:userId is null "
+            + "or :userId = 'SITE_CONTACTS_ALL' "
+            + "or (:userId = 'SITE_CONTACTS_UNASSIGNED' and VALUE(contacts) is null) "
+            + "or (:userId <> 'SITE_CONTACTS_ALL' and :userId <> 'SITE_CONTACTS_UNASSIGNED' "
+            + "and VALUE(contacts) = :userId)) "
+            + "and acc.status not in (:statuses) "
+            + "order by acc.name",
+        countQuery = "select count(acc) "
+            + "from account_mrtm acc "
+            + "left join acc.contacts contacts on KEY(contacts) = :contactType "
+            + "where acc.competentAuthority = :ca "
+            + "and (:businessId is null or acc.businessId = :businessId) "
+            + "and (:userId is null "
+            + "or :userId = 'SITE_CONTACTS_ALL' "
+            + "or (:userId = 'SITE_CONTACTS_UNASSIGNED' and VALUE(contacts) is null) "
+            + "or (:userId <> 'SITE_CONTACTS_ALL' and :userId <> 'SITE_CONTACTS_UNASSIGNED' "
+            + "and VALUE(contacts) = :userId)) "
+            + "and acc.status not in (:statuses)")
+    Page<MrtmAccountContactInfoDTO> findAccountContactsByCaAndContactType(
+            Pageable pageable, CompetentAuthorityEnum ca, String contactType,
+            Set<? extends AccountStatus> statuses, String businessId, String userId);
 }

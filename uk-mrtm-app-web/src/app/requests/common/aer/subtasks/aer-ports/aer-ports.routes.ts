@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { AER_SUBTASK_NEW_ENTRY_FLOW } from '@requests/common/aer/aer.consts';
+import { AER_SUBTASK_NEW_ENTRY_FLOW } from '@requests/common/aer/aer.constants';
 import {
   canActivateListOfPorts,
   canActivatePortCallSummary,
@@ -9,8 +9,8 @@ import {
   canActivatePortsSummary,
 } from '@requests/common/aer/subtasks/aer-ports/aer-ports.guard';
 import { AER_PORT_PARAM, AerPortsWizardStep } from '@requests/common/aer/subtasks/aer-ports/aer-ports.helpers';
+import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports/aer-ports.subtask-map';
 import { aerPortsBacklinkResolver } from '@requests/common/aer/subtasks/aer-ports/aer-ports-backlink.resolver';
-import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports/aer-ports-subtask-list.map';
 
 export const AER_PORTS_ROUTES: Routes = [
   {

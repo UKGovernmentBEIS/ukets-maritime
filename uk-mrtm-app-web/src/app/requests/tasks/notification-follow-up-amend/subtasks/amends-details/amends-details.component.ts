@@ -12,7 +12,7 @@ import { followUpAmendQuery } from '@requests/tasks/notification-follow-up-amend
 import { FollowUpAmendTaskPayload } from '@requests/tasks/notification-follow-up-amend/follow-up-amend.types';
 import { amendsDetailsFormProvider } from '@requests/tasks/notification-follow-up-amend/subtasks/amends-details/amends-details.form-provider';
 import { AMENDS_DETAILS_SUB_TASK } from '@requests/tasks/notification-follow-up-amend/subtasks/amends-details/amends-details.helper';
-import { followUpAmendMap } from '@requests/tasks/notification-follow-up-amend/subtasks/subtask-list.map';
+import { followUpAmendMap } from '@requests/tasks/notification-follow-up-amend/subtasks/follow-up-amend.subtask-map';
 import { FollowUpAmendsDetailsSummaryTemplateComponent, WizardStepComponent } from '@shared/components';
 
 @Component({

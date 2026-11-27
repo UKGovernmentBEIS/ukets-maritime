@@ -37,7 +37,7 @@ public class AccountUpdatedResponseHandler {
     private final RegistryIntegrationEmailProperties emailProperties;
     private final NotifyRegistryEmailService notifyRegistryEmailService;
 
-    private final static List<IntegrationEventError> ACTION_ERRORS = List.of(
+    private static final List<IntegrationEventError> ACTION_ERRORS = List.of(
         IntegrationEventError.ERROR_0306,
         IntegrationEventError.ERROR_0311,
         IntegrationEventError.ERROR_0313,
@@ -45,7 +45,7 @@ public class AccountUpdatedResponseHandler {
         IntegrationEventError.ERROR_0315,
         IntegrationEventError.ERROR_0317
     );
-    private final static List<IntegrationEventError> INFO_ERRORS = List.of(
+    private static final List<IntegrationEventError> INFO_ERRORS = List.of(
         IntegrationEventError.ERROR_0301,
         IntegrationEventError.ERROR_0303,
         IntegrationEventError.ERROR_0304,

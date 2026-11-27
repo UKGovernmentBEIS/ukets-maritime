@@ -25,7 +25,7 @@ import {
   EmpCarbonCaptureTechnologiesFormModel,
 } from '@requests/common/emp/subtasks/emissions/carbon-capture/carbon-capture.types';
 import { EmissionsWizardStep } from '@requests/common/emp/subtasks/emissions/emissions.helpers';
-import { emissionShipSubtasksMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { emissionShipSubtasksMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { MultipleFileInputComponent, WizardStepComponent } from '@shared/components';
 

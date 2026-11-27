@@ -11,7 +11,7 @@ import {
   EmissionsReductionClaimsVerificationStep,
 } from '@requests/common/aer/subtasks/emissions-reduction-claim-verification';
 
-export class EmissionsReductionClaimVerificationFormPayload extends PayloadMutator {
+export class EmissionsReductionClaimsVerificationFormPayloadMutator extends PayloadMutator {
   readonly subtask = EMISSIONS_REDUCTION_CLAIMS_VERIFICATION_SUB_TASK;
   readonly step = EmissionsReductionClaimsVerificationStep.FORM;
 

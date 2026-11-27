@@ -43,9 +43,10 @@ public class EmpEmissionsValidator implements EmpContextValidator {
         }
 
         Set<String> duplicateNames = getDuplicateEmissionSourceNames(ships);
+        String emissionsSources = "emissionsSources";
         if (!duplicateNames.isEmpty()) {
             empViolations.add(new EmissionsMonitoringPlanViolation(
-                "emissionsSources",
+                emissionsSources,
                 EmissionsMonitoringPlanViolation.ViolationMessage.DUPLICATE_EMISSIONS_SOURCE_NAME,
                 duplicateNames.toArray()));
         }
@@ -53,7 +54,7 @@ public class EmpEmissionsValidator implements EmpContextValidator {
         Set<String> allFuelTypesAssociated = getUnAssociatedFuelTypes(ships);
         if (!allFuelTypesAssociated.isEmpty()) {
             empViolations.add(new EmissionsMonitoringPlanViolation(
-                "emissionsSources",
+                emissionsSources,
                 EmissionsMonitoringPlanViolation.ViolationMessage.FUEL_NOT_ASSOCIATED_WITH_EMISSION_SOURCES,
                 allFuelTypesAssociated.toArray()));
         }
@@ -61,7 +62,7 @@ public class EmpEmissionsValidator implements EmpContextValidator {
         final Set<String> invalidFuelOriginTypeNames = getDuplicateEmissionSourcesFuelTypes(ships);
         if (!invalidFuelOriginTypeNames.isEmpty()) {
             empViolations.add(new EmissionsMonitoringPlanViolation(
-                "emissionsSources",
+                emissionsSources,
                 EmissionsMonitoringPlanViolation.ViolationMessage.INVALID_EMISSIONS_SOURCES_POTENTIAL_FUEL_TYPE,
                 invalidFuelOriginTypeNames.toArray()));
         }

@@ -1,11 +1,23 @@
 <mrtm-wizard-step
   (formSubmit)="handleSubmit()"
   [formGroup]="formGroup"
-  [caption]="formHint$ | async"
-  heading="Add a new user"
+  caption="Add a new user"
+  [heading]="isVerifierAdmin ? 'Enter verifier admin user details' : 'Enter verifier user details'"
   [isTwoThirds]="true">
+  @if (isVerifierAdmin) {
+    <p class="govuk-body">This user can:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>manage verifier users</li>
+      <li>manage site contacts</li>
+      <li>verify operator annual emissions reports</li>
+    </ul>
+  } @else {
+    <p class="govuk-body govuk-!-margin-bottom-0">This user can verify operator annual emissions reports.</p>
+    <p class="govuk-body">They cannot manage other verifier users or site contacts.</p>
+  }
+
   <mrtm-user-account-form
-    emailHint="All system alerts, notices and official communications will always be sent by email.<br />Contact your regulator if you require a specific notice to be sent by post"
+    emailHint="All system alerts, notices and official communications will be sent by email"
     formMode="EDIT"
     phoneType="national" />
 </mrtm-wizard-step>

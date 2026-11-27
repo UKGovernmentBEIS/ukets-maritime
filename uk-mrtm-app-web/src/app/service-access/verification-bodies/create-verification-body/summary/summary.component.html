@@ -1,10 +1,11 @@
-<netz-page-heading caption="Add a verification body">Check your answers</netz-page-heading>
+@let summaryInfo = summaryInfo$ | async;
+<netz-page-heading caption="Add a new verification body">Check your answers</netz-page-heading>
 <div>
   <h2 class="govuk-heading-m">Verification body</h2>
-  <mrtm-verification-body-summary [summaryInfo]="summaryInfo$ | async" routerLink="../" />
+  <mrtm-verification-body-summary [summaryInfo]="summaryInfo" routerLink="../" />
   <h2 class="govuk-heading-m">Admin user</h2>
   <mrtm-verification-body-admin-user-summary
-    [summaryInfo]="(summaryInfo$ | async)?.adminVerifierUserInvitation"
+    [summaryInfo]="summaryInfo?.adminVerifierUserInvitation"
     routerLink="../" />
   <button (click)="handleSubmit()" govukButton netzPendingButton type="button">Confirm and submit</button>
 </div>

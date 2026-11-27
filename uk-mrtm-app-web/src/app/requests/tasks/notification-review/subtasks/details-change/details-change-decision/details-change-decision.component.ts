@@ -20,7 +20,7 @@ import {
   DetailsChangeWizardStep,
 } from '@requests/tasks/notification-review/subtasks/details-change';
 import { detailsChangeDecisionFormProvider } from '@requests/tasks/notification-review/subtasks/details-change/details-change-decision/details-change-decision.form-provider';
-import { detailsChangeMap } from '@requests/tasks/notification-review/subtasks/subtask-list.map';
+import { detailsChangeMap } from '@requests/tasks/notification-review/subtasks/review.subtask-map';
 import {
   BooleanRadioGroupComponent,
   NotificationDetailsOfChangeSummaryTemplateComponent,

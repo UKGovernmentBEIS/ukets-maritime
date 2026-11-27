@@ -81,7 +81,7 @@ class EmissionsMonitoringPlanRepositoryIT extends AbstractContainerBaseTest {
         createEmpEntity(EMP_ID_1, FILE_DOCUMENT_ID_1);
         flushAndClear();
         assertTrue(repository.findEmpAccountById(EMP_ID_1).isPresent());
-        assertThat(repository.findEmpAccountById(EMP_ID_1).get()).isEqualTo(ACCOUNT_ID);
+        assertThat(repository.findEmpAccountById(EMP_ID_1)).contains(ACCOUNT_ID);
         assertFalse(repository.findEmpAccountById(EMP_ID_2).isPresent());
     }
 

@@ -6,7 +6,7 @@ import {
   OPERATOR_SUBTASKS,
   REPORTING_OBLIGATION_SUBTASKS,
   VERIFIER_SUBTASKS,
-} from '@requests/common/aer/aer-subtask-groups.const';
+} from '@requests/common/aer/aer-subtask-groups.constants';
 import { provideReviewOperatorsApplicationFlowManager } from '@requests/tasks/aer-review/flow-managers';
 import {
   reviewOperatorsApplicationFormSubtaskPayloadMutator,

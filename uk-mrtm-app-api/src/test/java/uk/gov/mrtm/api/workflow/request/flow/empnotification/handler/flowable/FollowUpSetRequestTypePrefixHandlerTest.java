@@ -22,7 +22,7 @@ class FollowUpSetRequestTypePrefixHandlerTest {
     private DelegateExecution execution;
 
     @Test
-    void execute() throws Exception {
+    void execute() {
         // Invoke
         cut.execute(execution);
 

@@ -4,7 +4,7 @@ import { AuthStore, selectUserRoleType } from '@netz/common/auth';
 import { PageHeadingComponent, ReturnToTaskOrActionPageComponent } from '@netz/common/components';
 import { RequestActionStore } from '@netz/common/store';
 
-import { variationDetailsSubtaskMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { variationDetailsSubtaskMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { empVariationSubmittedQuery } from '@requests/timeline/emp-variation-submitted/+state';
 import { ReviewDecisionSummaryTemplateComponent, VariationDetailsSummaryTemplateComponent } from '@shared/components';
 

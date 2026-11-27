@@ -19,11 +19,14 @@ import {
   SummaryListRowValueDirective,
 } from '@netz/govuk-components';
 
+import { CompetentAuthorityPipe } from '@shared/pipes';
+
 @Component({
   selector: 'mrtm-custom-reports-history',
   imports: [
     AccordionComponent,
     AccordionItemComponent,
+    CompetentAuthorityPipe,
     DetailsComponent,
     GovukDatePipe,
     PageHeadingComponent,

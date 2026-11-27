@@ -14,7 +14,7 @@ import {
   NonComplianceDetailsStep,
   NonComplianceSubmitTaskPayload,
 } from '@requests/common/non-compliance';
-import { nonComplianceDetailsInitialPenaltyProvider } from '@requests/tasks/non-compliance-submit/subtasks/non-compliance-details/non-compliance-details-initial-penalty/non-compliance-details-initial-penalty.form-provider';
+import { nonComplianceDetailsInitialPenaltyFormProvider } from '@requests/tasks/non-compliance-submit/subtasks/non-compliance-details/non-compliance-details-initial-penalty/non-compliance-details-initial-penalty.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({
@@ -22,7 +22,7 @@ import { WizardStepComponent } from '@shared/components';
   imports: [RadioComponent, RadioOptionComponent, ReactiveFormsModule, WizardStepComponent],
   standalone: true,
   templateUrl: './non-compliance-details-initial-penalty.component.html',
-  providers: [nonComplianceDetailsInitialPenaltyProvider],
+  providers: [nonComplianceDetailsInitialPenaltyFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NonComplianceDetailsInitialPenaltyComponent {

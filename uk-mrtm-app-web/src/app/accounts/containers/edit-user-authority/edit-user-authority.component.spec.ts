@@ -38,4 +38,10 @@ describe('EditUserAuthorityComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should display the email hint', () => {
+    expect(fixture.nativeElement.querySelector('#email-hint').textContent.trim()).toEqual(
+      'All system alerts, notices, and official communications will be sent by email.Contact your regulator if you require a specific notice to be sent by post',
+    );
+  });
 });

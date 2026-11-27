@@ -27,7 +27,7 @@ import java.util.Set;
 @SpELExpression(expression = "{!#feedbackReviewGroups.contains('NO_FEEDBACK') || #feedbackReviewGroups.size() == 1}", message = "request.feedback.no.feedback.uniqueness")
 public class EmpIssuanceSubmitRequestFeedbackPayload extends RequestFeedbackPayload {
 
-	private static int VERSION = 1;
+	private static final int VERSION = 1;
 
 	@NotNull
 	private FeedbackEaseRating reportCompletionEaseRating;

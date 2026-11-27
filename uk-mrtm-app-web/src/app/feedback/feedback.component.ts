@@ -1,11 +1,11 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { ReactiveFormsModule, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { BehaviorSubject, takeUntil } from 'rxjs';
 
-import { UserFeedbackDto, UsersService } from '@mrtm/api';
+import { ServiceReviewFeedbackPayload, UsersService } from '@mrtm/api';
 
 import { PageHeadingComponent } from '@netz/common/components';
 import { PendingButtonDirective } from '@netz/common/directives';
@@ -19,7 +19,9 @@ import {
   TextareaComponent,
 } from '@netz/govuk-components';
 
-type Rate = UserFeedbackDto['creatingAccountRate'];
+import { ServiceFeedbackLinkService } from '@shared/services';
+
+type Rate = ServiceReviewFeedbackPayload['creatingAccountRate'];
 type RateWithoutNotApplicable = Exclude<Rate, 'NOT_APPLICABLE_NOT_USED_YET'>;
 
 @Component({
@@ -46,6 +48,10 @@ export class FeedbackComponent implements OnInit {
   private readonly destroy$ = inject(DestroySubject);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+
+  constructor() {
+    inject(ServiceFeedbackLinkService).hideUntilDestroyed(inject(DestroyRef));
+  }
 
   isErrorSummaryDisplayed$ = new BehaviorSubject<boolean>(false);
 
@@ -165,7 +171,10 @@ export class FeedbackComponent implements OnInit {
   onSubmit() {
     if (this.feedbackForm.valid) {
       this.usersService
-        .provideUserFeedback(this.feedbackForm.value)
+        .provideUserFeedback({
+          payloadType: 'SERVICE_REVIEW_PAYLOAD',
+          ...this.feedbackForm.value,
+        } as ServiceReviewFeedbackPayload)
         .subscribe(() => this.router.navigate(['sent'], { relativeTo: this.route }));
     } else {
       this.isErrorSummaryDisplayed$.next(true);

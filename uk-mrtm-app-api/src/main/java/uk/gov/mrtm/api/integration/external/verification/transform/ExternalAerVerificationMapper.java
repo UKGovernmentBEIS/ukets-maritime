@@ -72,7 +72,7 @@ public interface ExternalAerVerificationMapper {
     default void setAerUncorrectedMisstatementsReference(@MappingTarget AerUncorrectedMisstatements target,
                                                          ExternalAerUncorrectedMisstatements source) {
 
-        if (source.getExist()) {
+        if (Boolean.TRUE.equals(source.getExist())) {
             int i = 1;
             for (UncorrectedItem uncorrectedItem : target.getUncorrectedMisstatements()) {
                 uncorrectedItem.setReference(AerVerificationReferencePrefix.UNCORRECTED_MISSTATEMENTS.getPrefix() + i++);
@@ -84,14 +84,14 @@ public interface ExternalAerVerificationMapper {
     default void setAerUncorrectedNonConformities(@MappingTarget AerUncorrectedNonConformities target,
                                                   ExternalAerUncorrectedNonConformities source) {
 
-        if (source.getExist()) {
+        if (Boolean.TRUE.equals(source.getExist())) {
             int i = 1;
             for (UncorrectedItem uncorrectedItem : target.getUncorrectedNonConformities()) {
                 uncorrectedItem.setReference(AerVerificationReferencePrefix.UNCORRECTED_NON_CONFORMITIES.getPrefix() + i++);
             }
         }
 
-        if (source.getExistPriorYearIssues()) {
+        if (Boolean.TRUE.equals(source.getExistPriorYearIssues())) {
             int j = 1;
             for (VerifierComment verifierComment : target.getPriorYearIssues()) {
                 verifierComment.setReference(AerVerificationReferencePrefix.PRIOR_YEAR_ISSUES.getPrefix() + j++);
@@ -103,7 +103,7 @@ public interface ExternalAerVerificationMapper {
     default void setAerUncorrectedNonCompliances(@MappingTarget AerUncorrectedNonCompliances target,
                                                  ExternalAerUncorrectedNonCompliances source) {
 
-        if (source.getExist()) {
+        if (Boolean.TRUE.equals(source.getExist())) {
             int i = 1;
             for (UncorrectedItem uncorrectedItem : target.getUncorrectedNonCompliances()) {
                 uncorrectedItem.setReference(AerVerificationReferencePrefix.UNCORRECTED_NON_COMPLIANCES.getPrefix() + i++);

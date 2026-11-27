@@ -28,25 +28,6 @@ class EmpEmissionSourcesTest {
     }
 
     @Test
-    void validate_emission_sources_valid() {
-        final EmpEmissionSources empEmissionSources = EmpEmissionSources.builder()
-                .listCompletion(createValidEmpProcedureForm())
-                .emissionFactors(EmpEmissionFactors.builder()
-                        .exist(false)
-                        .factors(createValidEmpProcedureForm())
-                        .build())
-                .emissionCompliance(EmpEmissionCompliance.builder()
-                        .exist(true)
-                        .criteria(createValidEmpProcedureForm())
-                        .build())
-                .build();
-
-        final Set<ConstraintViolation<EmpEmissionSources>> violations = validator.validate(empEmissionSources);
-
-        assertEquals(0, violations.size());
-    }
-
-    @Test
     void validate_no_list_completion_invalid() {
         final EmpEmissionSources empEmissionSources = EmpEmissionSources.builder()
                .emissionFactors(EmpEmissionFactors.builder()

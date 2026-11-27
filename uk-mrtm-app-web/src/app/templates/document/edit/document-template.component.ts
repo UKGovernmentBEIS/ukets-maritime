@@ -16,7 +16,7 @@ import { FileInputComponent } from '@shared/components';
 import { DocumentTemplateDetailsTemplateComponent } from '@templates/document/document-template-details-template.component';
 import {
   DOCUMENT_TEMPLATE_FORM,
-  DocumentTemplateFormProvider,
+  documentTemplateFormProvider,
 } from '@templates/document/edit/document-template.form-provider';
 
 @Component({
@@ -33,7 +33,7 @@ import {
   ],
   standalone: true,
   templateUrl: './document-template.component.html',
-  providers: [DocumentTemplateFormProvider, DestroySubject],
+  providers: [documentTemplateFormProvider, DestroySubject],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DocumentTemplateComponent implements OnInit {

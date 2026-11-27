@@ -1,8 +1,8 @@
 import { Component, computed, inject, OnInit } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 
 import { AuthStore, selectIsLoggedIn, selectUserState } from '@netz/common/auth';
+import { ConfigStore, selectIsFeatureEnabled } from '@netz/common/config';
 import { BackLinkComponent, BreadcrumbsComponent } from '@netz/common/navigation';
 import { DestroySubject } from '@netz/common/services';
 import {
@@ -17,7 +17,6 @@ import {
 
 import { CookiesService } from '@cookies/cookies.service';
 import { CookiesContainerComponent } from '@cookies/cookies-container.component';
-import { ConfigStore, selectIsFeatureEnabled } from '@core/config';
 import { AuthService } from '@core/services';
 import { AnalyticsService } from '@core/services/analytics.service';
 import { hasNoAuthority, loginDisabled, shouldShowAccepted } from '@core/util';
@@ -61,9 +60,7 @@ export class AppComponent implements OnInit {
   private readonly analyticsService = inject(AnalyticsService);
 
   readonly serviceGatewayUrl: string = location.origin;
-  readonly isGatewayServiceEnabled = toSignal(this.configStore.pipe(selectIsFeatureEnabled('serviceGatewayEnabled')), {
-    initialValue: false,
-  });
+  readonly isGatewayServiceEnabled = this.configStore.select(selectIsFeatureEnabled('serviceGatewayEnabled'));
   readonly isLoggedIn = this.authStore.select(selectIsLoggedIn);
   readonly showCookiesBanner = !this.cookiesService.accepted$.getValue();
   readonly footerMetaLinks: GovukLinkItem[] = [

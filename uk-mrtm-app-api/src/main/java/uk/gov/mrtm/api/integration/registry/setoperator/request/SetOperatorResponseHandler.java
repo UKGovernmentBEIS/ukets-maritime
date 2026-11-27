@@ -199,12 +199,11 @@ public class SetOperatorResponseHandler {
         List<AccountReportingStatus> reportingYears = accountReportingStatusRepository
             .findByAccountIdOrderByYearDesc(accountId);
 
-        reportingYears.forEach(status -> {
+        reportingYears.forEach(status ->
             accountExemptEventListenerResolver.onAccountExemptEvent(AccountExemptEvent.builder()
                 .accountId(accountId)
                 .year(status.getYear())
                 .isExempt(!status.getStatus().equals(MrtmAccountReportingStatus.REQUIRED_TO_REPORT))
-                .build());
-        });
+                .build()));
     }
 }

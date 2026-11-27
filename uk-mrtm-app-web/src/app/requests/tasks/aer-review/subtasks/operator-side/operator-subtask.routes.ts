@@ -1,5 +1,10 @@
 import { Routes } from '@angular/router';
 
+import {
+  aerEmissionsMap,
+  aerTotalEmissionsMap,
+  monitoringPlanChangesMap,
+} from '@requests/common/aer/subtasks/aer.subtask-map';
 import { aerAdditionalDocumentsMap } from '@requests/common/aer/subtasks/aer-additional-documents';
 import {
   AER_AGGREGATED_DATA_PARAM,
@@ -8,11 +13,6 @@ import {
   aerAggregatedDataSubtasksListMap,
 } from '@requests/common/aer/subtasks/aer-aggregated-data';
 import { AER_PORT_PARAM, AER_PORTS_SUB_TASK, aerPortsMap } from '@requests/common/aer/subtasks/aer-ports';
-import {
-  aerEmissionsMap,
-  aerTotalEmissionsMap,
-  monitoringPlanChangesMap,
-} from '@requests/common/aer/subtasks/aer-subtasks-list.map';
 import {
   AER_TOTAL_EMISSIONS_SUB_TASK,
   AER_TOTAL_EMISSIONS_SUB_TASK_PATH,

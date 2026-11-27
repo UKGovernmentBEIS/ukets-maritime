@@ -12,7 +12,7 @@ import { EMISSIONS_SUB_TASK } from '@requests/common/components/emissions/emissi
 import { empCommonQuery, empVariationReviewQuery } from '@requests/common/emp/+state';
 import { EmpVariationReviewTaskPayload } from '@requests/common/emp/emp.types';
 import { EmissionsWizardStep } from '@requests/common/emp/subtasks/emissions/emissions.helpers';
-import { emissionsSubTasksMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { emissionsSubTasksMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { subtaskReviewGroupMap } from '@requests/common/emp/utils';
 import { transformWizardStepDecision } from '@requests/common/emp/utils/transform-wizard-step-decision';
 import {

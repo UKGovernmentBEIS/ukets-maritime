@@ -10,7 +10,7 @@ import { DateInputComponent } from '@netz/govuk-components';
 import { TASK_FORM } from '@requests/common';
 import { PaymentService } from '@requests/tasks/payment/services';
 import { MarkAsReceivedWizardSteps } from '@requests/tasks/payment/subtasks/mark-as-received';
-import { markAsReceivedFormProvider } from '@requests/tasks/payment/subtasks/mark-as-received/mark-as-received-form/mark-as-received-form.provider';
+import { markAsReceivedFormProvider } from '@requests/tasks/payment/subtasks/mark-as-received/mark-as-received-form/mark-as-received-form.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({

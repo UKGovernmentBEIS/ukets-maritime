@@ -11,7 +11,7 @@ import { ButtonDirective } from '@netz/govuk-components';
 
 import { empCommonQuery, empVariationQuery, empVariationRegulatorQuery } from '@requests/common/emp/+state';
 import { EmpVariationTaskPayload } from '@requests/common/emp/emp.types';
-import { variationDetailsSubtaskMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { variationDetailsSubtaskMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   VARIATION_DETAILS_SUB_TASK,
   VariationDetailsWizardStep,

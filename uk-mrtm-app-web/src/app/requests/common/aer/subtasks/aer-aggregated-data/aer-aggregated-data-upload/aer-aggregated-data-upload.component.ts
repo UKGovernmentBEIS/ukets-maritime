@@ -26,7 +26,7 @@ import {
   AER_AGGREGATED_DATA_SUB_TASK,
   AerAggregatedDataWizardStep,
 } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data.helpers';
-import { aerAggregatedDataSubtasksListMap } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data-subtasks-list.map';
+import { aerAggregatedDataSubtasksListMap } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data.subtask-map';
 import { aerAggregatedDataUploadTableXmlColumns } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data-upload/aer-aggregated-data-upload.constants';
 import { aerAggregatedDataUploadFormProvider } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data-upload/aer-aggregated-data-upload.form-provider';
 import { AerAggregatedDataXmlService } from '@requests/common/aer/subtasks/aer-aggregated-data/services';

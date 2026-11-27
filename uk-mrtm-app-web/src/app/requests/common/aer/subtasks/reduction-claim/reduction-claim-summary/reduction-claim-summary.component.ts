@@ -24,7 +24,7 @@ import {
   isWizardCompleted,
   ReductionClaimWizardStep,
 } from '@requests/common/aer/subtasks/reduction-claim/reduction-claim.helpers';
-import { reductionClaimMap } from '@requests/common/aer/subtasks/reduction-claim/reduction-claim.map';
+import { reductionClaimMap } from '@requests/common/aer/subtasks/reduction-claim/reduction-claim.subtask-map';
 import { TaskItemStatus } from '@requests/common/task-item-status';
 import {
   ReductionClaimDetailsSummaryTemplateComponent,

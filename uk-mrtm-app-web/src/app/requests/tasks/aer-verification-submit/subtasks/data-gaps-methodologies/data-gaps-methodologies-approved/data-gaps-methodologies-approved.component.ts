@@ -14,7 +14,7 @@ import {
   DataGapsMethodologiesStep,
 } from '@requests/common/aer';
 import { AerVerificationSubmitTaskPayload } from '@requests/common/aer/aer.types';
-import { dataGapsMethodologiesApprovedProvider } from '@requests/tasks/aer-verification-submit/subtasks/data-gaps-methodologies/data-gaps-methodologies-approved/data-gaps-methodologies-approved.form-provider';
+import { dataGapsMethodologiesApprovedFormProvider } from '@requests/tasks/aer-verification-submit/subtasks/data-gaps-methodologies/data-gaps-methodologies-approved/data-gaps-methodologies-approved.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({
@@ -22,7 +22,7 @@ import { WizardStepComponent } from '@shared/components';
   imports: [RadioComponent, RadioOptionComponent, ReactiveFormsModule, WizardStepComponent],
   standalone: true,
   templateUrl: './data-gaps-methodologies-approved.component.html',
-  providers: [dataGapsMethodologiesApprovedProvider],
+  providers: [dataGapsMethodologiesApprovedFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DataGapsMethodologiesApprovedComponent {

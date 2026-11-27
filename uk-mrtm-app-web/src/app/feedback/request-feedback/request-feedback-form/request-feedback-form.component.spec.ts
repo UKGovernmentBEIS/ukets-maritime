@@ -23,6 +23,7 @@ describe('RequestFeedbackFormComponent', () => {
   };
   const businessErrorService: MockType<BusinessErrorService> = {
     showError: vi.fn().mockReturnValue(of(true)),
+    error$: of(null),
   };
 
   class Page extends BasePage<RequestFeedbackFormComponent> {

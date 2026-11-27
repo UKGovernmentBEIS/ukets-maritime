@@ -11,7 +11,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.mockito.junit.jupiter.MockitoExtension;
 import uk.gov.mrtm.api.workflow.request.feedback.domain.common.FeedbackEaseRating;
-import uk.gov.mrtm.api.workflow.request.feedback.domain.empvariation.EmpVariationSubmitRequestFeedbackPayload;
 
 import java.util.Set;
 

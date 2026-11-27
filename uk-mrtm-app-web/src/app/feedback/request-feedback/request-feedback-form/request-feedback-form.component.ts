@@ -45,13 +45,14 @@ import {
   RequestFeedbackFormPayload,
   RequestFeedbackType,
 } from '@feedback/request-feedback/request-feedback.config';
-import { ServiceFeedbackLinkService } from '@shared/services';
+import { RequestFeedbackBusinessError, ServiceFeedbackLinkService } from '@shared/services';
 
 const MAX_TEXT_LENGTH = 10000;
 
-const feedbackExpiredError = () => new BusinessError('This feedback form has expired').withLink(dashboardLink);
+const feedbackExpiredError = () =>
+  new RequestFeedbackBusinessError('This feedback form has expired').withLink(dashboardLink);
 const feedbackAlreadySubmittedError = (config: RequestFeedbackConfig) =>
-  new BusinessError(config.alreadySubmittedMessage).withLink(dashboardLink);
+  new RequestFeedbackBusinessError(config.alreadySubmittedMessage).withLink(dashboardLink);
 
 @Component({
   selector: 'mrtm-request-feedback-form',

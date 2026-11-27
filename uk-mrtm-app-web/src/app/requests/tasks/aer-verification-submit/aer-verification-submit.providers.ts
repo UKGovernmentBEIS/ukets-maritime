@@ -49,9 +49,9 @@ import {
 } from '@requests/tasks/aer-verification-submit/subtasks/data-gaps-methodologies';
 import {
   EmissionsReductionClaimsVerificationFlowManager,
+  EmissionsReductionClaimsVerificationFormPayloadMutator,
   EmissionsReductionClaimsVerificationInProgressSideEffect,
   EmissionsReductionClaimsVerificationSummarySideEffect,
-  EmissionsReductionClaimVerificationFormPayload,
 } from '@requests/tasks/aer-verification-submit/subtasks/emissions-reduction-claims-verification';
 import {
   EtsComplianceRulesFlowManager,
@@ -146,7 +146,7 @@ export function provideAerVerificationSubmitPayloadMutators(): EnvironmentProvid
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: ComplianceMonitoringReportingCompletenessPayloadMutator },
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: ComplianceMonitoringReportingCctPayloadMutator },
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: ComplianceMonitoringReportingIntegrityPayloadMutator },
-    { provide: PAYLOAD_MUTATORS, multi: true, useClass: EmissionsReductionClaimVerificationFormPayload },
+    { provide: PAYLOAD_MUTATORS, multi: true, useClass: EmissionsReductionClaimsVerificationFormPayloadMutator },
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: OverallVerificationDecisionAssessmentPayloadMutator },
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: OverallVerificationDecisionCommentsFormAddPayloadMutator },
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: OverallVerificationDecisionCommentsFormEditPayloadMutator },

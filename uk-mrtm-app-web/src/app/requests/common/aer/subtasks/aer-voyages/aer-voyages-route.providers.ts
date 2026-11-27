@@ -6,7 +6,7 @@ import {
   AER_RELATED_SHIP_SELECTOR,
   AER_SUBTASK,
   AER_SUBTASK_LIST_MAP,
-} from '@requests/common/aer/aer.consts';
+} from '@requests/common/aer/aer.constants';
 import {
   AER_DIRECT_EMISSIONS_SELECTOR,
   AER_EMISSIONS_CALCULATIONS_SELECTOR,
@@ -20,7 +20,7 @@ import {
   AER_VOYAGES_SUB_TASK,
   AerVoyagesWizardStep,
 } from '@requests/common/aer/subtasks/aer-voyages/aer-voyages.helpers';
-import { aerVoyagesMap } from '@requests/common/aer/subtasks/aer-voyages/aer-voyages-subtask-list.map';
+import { aerVoyagesMap } from '@requests/common/aer/subtasks/aer-voyages/aer-voyages.subtask-map';
 
 export const aerVoyagesRouteProviders: Array<Provider> = [
   { provide: AER_SUBTASK, useValue: AER_VOYAGES_SUB_TASK },

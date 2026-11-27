@@ -6,7 +6,7 @@ import { PageHeadingComponent, ReturnToTaskOrActionPageComponent } from '@netz/c
 import { RequestTaskStore } from '@netz/common/store';
 
 import { empCommonQuery, empVariationRegulatorPeerReviewQuery } from '@requests/common/emp/+state';
-import { managementProceduresMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { managementProceduresMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { ManagementProceduresSummaryTemplateComponent } from '@shared/components';
 import { VariationRegulatorDecisionPartialSummaryTemplateComponent } from '@shared/components/summaries/variation-regulator-decision-partial-summary-template';
 import { AttachedFile, SubTaskListMap } from '@shared/types';

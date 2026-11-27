@@ -9,7 +9,7 @@ import { AccountReportingStatusHistoryService } from '@mrtm/api';
 import { GovukDatePipe } from '@netz/common/pipes';
 import { GovukTableColumn, LinkDirective, PaginationComponent, TableComponent } from '@netz/govuk-components';
 
-import { ACCOUNT_REPORTING_STATUS_COLUMNS } from '@accounts/components/operator-account-reporting-details/operator-account-reporting-details.consts';
+import { ACCOUNT_REPORTING_STATUS_COLUMNS } from '@accounts/components/operator-account-reporting-details/operator-account-reporting-details.constants';
 import { AccountReportingStatusPipe } from '@accounts/pipes';
 import {
   OperatorAccountsStore,

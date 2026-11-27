@@ -13,7 +13,7 @@ import {
   VerificationBodyDetails,
 } from '@mrtm/api';
 
-import { AER_SITE_VISIT_TYPES } from '@requests/common/aer/aer.consts';
+import { AER_SITE_VISIT_TYPES } from '@requests/common/aer/aer.constants';
 import { AerJourneyTypeEnum, AllFuelOriginTypeName } from '@shared/types';
 
 export type AerCommonTaskPayload = Pick<

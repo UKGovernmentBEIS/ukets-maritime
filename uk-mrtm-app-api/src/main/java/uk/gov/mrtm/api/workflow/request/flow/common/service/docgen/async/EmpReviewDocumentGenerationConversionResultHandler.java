@@ -37,7 +37,7 @@ public class EmpReviewDocumentGenerationConversionResultHandler implements Conve
 		final Map<String, String> documentMetadata = event.getMetadata();
 		
 		final DocumentGenerationContextType contextType = DocumentGenerationContextType
-				.valueOf((String) documentMetadata.get(DocumentTemplateGeneratorParamConstants.CONTEXT_TYPE));
+				.valueOf(documentMetadata.get(DocumentTemplateGeneratorParamConstants.CONTEXT_TYPE));
 		
 		if(!DocumentGenerationContextType.EMP_REVIEW.equals(contextType)) {
 			return;
@@ -46,10 +46,10 @@ public class EmpReviewDocumentGenerationConversionResultHandler implements Conve
 		final Long requestTaskId = Long
 				.valueOf(documentMetadata.get(DocumentTemplateGeneratorParamConstants.REQUEST_TASK_ID));
 		final RequestGeneratedFileType fileType = RequestGeneratedFileType
-				.valueOf((String) documentMetadata.get(DocumentTemplateGeneratorParamConstants.FILE_TYPE));
-		final String fileName = (String) documentMetadata.get(DocumentTemplateGeneratorParamConstants.FILE_NAME);
+				.valueOf(documentMetadata.get(DocumentTemplateGeneratorParamConstants.FILE_TYPE));
+		final String fileName = documentMetadata.get(DocumentTemplateGeneratorParamConstants.FILE_NAME);
 		final DocumentTemplateStage stage = DocumentTemplateStage
-				.valueOf((String) documentMetadata.get(DocumentTemplateGeneratorParamConstants.DOCUMENT_TEMPLATE_STAGE));
+				.valueOf(documentMetadata.get(DocumentTemplateGeneratorParamConstants.DOCUMENT_TEMPLATE_STAGE));
 		
 		try {
 			if(DocumentGenerationEventOutcome.FAILED.name().equals(event.getStatus())) {

@@ -6,7 +6,7 @@ import { TextareaComponent } from '@netz/govuk-components';
 
 import { BATCH_VARIATION_FORM } from '@batch-variations/batch-variations.types';
 import { BatchVariationService } from '@batch-variations/services/batch-variation.service';
-import { empLogFormProvider } from '@batch-variations/submit/emp-log/emp-log-form.provider';
+import { empLogFormProvider } from '@batch-variations/submit/emp-log/emp-log-form.form-provider';
 import { SubmitWizardSteps } from '@batch-variations/submit/submit.helpers';
 import { WizardStepComponent } from '@shared/components';
 

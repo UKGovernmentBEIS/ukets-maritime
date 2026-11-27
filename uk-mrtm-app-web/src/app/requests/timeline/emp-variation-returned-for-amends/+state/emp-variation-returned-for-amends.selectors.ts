@@ -6,7 +6,7 @@ import {
 } from '@netz/common/store';
 
 import { timelineCommonQuery, timelineUtils } from '@requests/common';
-import { EMP_SUBTASKS } from '@requests/common/emp/emp-subtasks.constant';
+import { EMP_SUBTASKS } from '@requests/common/emp/emp-subtasks.constants';
 import { ReviewAmendDecisionDTO } from '@requests/common/emp/return-for-amends';
 import { VARIATION_DETAILS_SUB_TASK } from '@requests/common/emp/subtasks/variation-details/variation-details.helper';
 import { subtaskReviewGroupMap } from '@requests/common/emp/utils';

@@ -64,7 +64,7 @@ describe('DetailsComponent', () => {
   });
 
   it('should render add contact title and submit button if route contains no data', () => {
-    expect(fixture.nativeElement.querySelector('h1').textContent.trim()).toEqual('Add an external contact');
+    expect(fixture.nativeElement.querySelector('h1').textContent.trim()).toContain('Enter external contact details');
     expect(submitButton().textContent.trim()).toEqual('Submit');
   });
 

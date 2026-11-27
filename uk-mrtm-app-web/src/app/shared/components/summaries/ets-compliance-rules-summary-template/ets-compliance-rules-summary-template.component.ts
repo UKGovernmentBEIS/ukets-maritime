@@ -13,7 +13,7 @@ import {
 } from '@netz/govuk-components';
 
 import { EtsComplianceRulesStep } from '@requests/common/aer/subtasks/ets-compliance-rules/ets-compliance-rules.helpers';
-import { etsComplianceRulesMap } from '@requests/common/aer/subtasks/ets-compliance-rules/ets-compliance-rules-subtask-list.map';
+import { etsComplianceRulesMap } from '@requests/common/aer/subtasks/ets-compliance-rules/ets-compliance-rules.subtask-map';
 import { NotProvidedDirective } from '@shared/directives';
 import { BooleanToTextPipe, YesNoToTextPipe } from '@shared/pipes';
 

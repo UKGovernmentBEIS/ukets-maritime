@@ -19,7 +19,7 @@ import {
   NonComplianceDetailsStep,
   NonComplianceSubmitTaskPayload,
 } from '@requests/common/non-compliance';
-import { nonComplianceDetailsCivilPenaltyProvider } from '@requests/tasks/non-compliance-submit/subtasks/non-compliance-details/non-compliance-details-civil-penalty/non-compliance-details-civil-penalty.form-provider';
+import { nonComplianceDetailsCivilPenaltyFormProvider } from '@requests/tasks/non-compliance-submit/subtasks/non-compliance-details/non-compliance-details-civil-penalty/non-compliance-details-civil-penalty.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({
@@ -34,7 +34,7 @@ import { WizardStepComponent } from '@shared/components';
   ],
   standalone: true,
   templateUrl: './non-compliance-details-civil-penalty.component.html',
-  providers: [nonComplianceDetailsCivilPenaltyProvider],
+  providers: [nonComplianceDetailsCivilPenaltyFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NonComplianceDetailsCivilPenaltyComponent {

@@ -9,7 +9,7 @@ import { ButtonDirective } from '@netz/govuk-components';
 
 import { aerCommonQuery } from '@requests/common/aer/+state';
 import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
-import { reportingObligationMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
+import { reportingObligationMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import { REPORTING_OBLIGATION_SUB_TASK } from '@requests/common/aer/subtasks/reporting-obligation';
 import { ReportingObligationWizardStep } from '@requests/common/aer/subtasks/reporting-obligation/reporting-obligation.helpers';
 import { ReportingObligationSummaryTemplateComponent } from '@shared/components';

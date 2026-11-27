@@ -2,8 +2,8 @@ import { EnvironmentProviders, makeEnvironmentProviders } from '@angular/core';
 
 import { PAYLOAD_MUTATORS, TaskApiService, TaskService, WIZARD_FLOW_MANAGERS } from '@netz/common/forms';
 
-import { WaitForFollowUpApiService } from '@requests/tasks/notification-wait-for-follow-up/services/wait-for-follow-up.api.service';
 import { WaitForFollowUpService } from '@requests/tasks/notification-wait-for-follow-up/services/wait-for-follow-up.service';
+import { WaitForFollowUpApiService } from '@requests/tasks/notification-wait-for-follow-up/services/wait-for-follow-up-api.service';
 import { EditDueDateFlowManager } from '@requests/tasks/notification-wait-for-follow-up/subtasks/edit-due-date/edit-due-date.flow-manager';
 import { EditDueDatePayloadMutator } from '@requests/tasks/notification-wait-for-follow-up/subtasks/edit-due-date/edit-due-date.payload-mutator';
 

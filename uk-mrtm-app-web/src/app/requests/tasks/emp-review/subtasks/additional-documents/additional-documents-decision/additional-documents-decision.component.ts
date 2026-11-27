@@ -8,7 +8,7 @@ import { TaskService } from '@netz/common/forms';
 import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 
 import { empCommonQuery, EmpReviewTaskPayload } from '@requests/common';
-import { additionalDocumentsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { additionalDocumentsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { subtaskReviewGroupMap } from '@requests/common/emp/utils';
 import { transformWizardStepDecision } from '@requests/common/emp/utils/transform-wizard-step-decision';
 import {

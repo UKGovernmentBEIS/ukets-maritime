@@ -19,7 +19,7 @@ import {
   DataGapsMethodologiesStep,
 } from '@requests/common/aer';
 import { AerVerificationSubmitTaskPayload } from '@requests/common/aer/aer.types';
-import { dataGapsMethodologiesMisstatementProvider } from '@requests/tasks/aer-verification-submit/subtasks/data-gaps-methodologies/data-gaps-methodologies-misstatement/data-gaps-methodologies-misstatement.form-provider';
+import { dataGapsMethodologiesMisstatementFormProvider } from '@requests/tasks/aer-verification-submit/subtasks/data-gaps-methodologies/data-gaps-methodologies-misstatement/data-gaps-methodologies-misstatement.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({
@@ -34,7 +34,7 @@ import { WizardStepComponent } from '@shared/components';
   ],
   standalone: true,
   templateUrl: './data-gaps-methodologies-misstatement.component.html',
-  providers: [dataGapsMethodologiesMisstatementProvider],
+  providers: [dataGapsMethodologiesMisstatementFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DataGapsMethodologiesMisstatementComponent {

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { dataGapsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { dataGapsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 
 export const DATA_GAPS_ROUTES: Routes = [
   {

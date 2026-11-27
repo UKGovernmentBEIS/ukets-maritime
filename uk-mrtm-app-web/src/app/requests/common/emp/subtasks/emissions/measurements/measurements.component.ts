@@ -30,7 +30,7 @@ import {
   MeasurementDescriptionFormGroup,
   MeasurementsFormModel,
 } from '@requests/common/emp/subtasks/emissions/measurements/measurements.types';
-import { emissionShipSubtasksMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { emissionShipSubtasksMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { WizardStepComponent } from '@shared/components';
 import { AddAnotherDirective } from '@shared/directives';

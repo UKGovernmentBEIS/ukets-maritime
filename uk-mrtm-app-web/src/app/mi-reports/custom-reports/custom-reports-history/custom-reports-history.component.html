@@ -13,7 +13,12 @@
           }
           <div govukSummaryListRow>
             <dt govukSummaryListRowKey>Changed by</dt>
-            <dd govukSummaryListRowValue class="pre-wrap">{{ history.submittedBy }}</dd>
+            <dd govukSummaryListRowValue>
+              {{ history.submittedBy }}
+              @if (history.competentAuthority) {
+                ({{ history.competentAuthority | competentAuthority }})
+              }
+            </dd>
           </div>
           <div govukSummaryListRow>
             <dt govukSummaryListRowKey>Report name</dt>

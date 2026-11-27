@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { AER_SUBTASK_NEW_ENTRY_FLOW } from '@requests/common/aer/aer.consts';
+import { AER_SUBTASK_NEW_ENTRY_FLOW } from '@requests/common/aer/aer.constants';
 import {
   canActivateAerVoyagesSummary,
   canActivateListOfVoyages,
@@ -9,8 +9,8 @@ import {
   canActivateVoyageEmissionSummary,
 } from '@requests/common/aer/subtasks/aer-voyages/aer-voyages.guard';
 import { AER_VOYAGE_PARAM, AerVoyagesWizardStep } from '@requests/common/aer/subtasks/aer-voyages/aer-voyages.helpers';
+import { aerVoyagesMap } from '@requests/common/aer/subtasks/aer-voyages/aer-voyages.subtask-map';
 import { aerVoyagesBacklinkResolver } from '@requests/common/aer/subtasks/aer-voyages/aer-voyages-backlink.resolver';
-import { aerVoyagesMap } from '@requests/common/aer/subtasks/aer-voyages/aer-voyages-subtask-list.map';
 
 export const AER_VOYAGES_ROUTES: Routes = [
   {

@@ -5,7 +5,7 @@ import {
   canActivateAbbreviationsStep,
   canActivateAbbreviationsSummary,
 } from '@requests/common/emp/subtasks/abbreviations';
-import { abbreviationsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { abbreviationsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { backlinkResolver } from '@requests/common/task-navigation';
 
 export const ABBREVIATIONS_ROUTES: Routes = [

@@ -1,7 +1,6 @@
 package uk.gov.mrtm.api.workflow.request.flow.empvariation.validator.requesttaskaction;
 
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.lang3.BooleanUtils;
 import org.springframework.stereotype.Component;
 import uk.gov.mrtm.api.workflow.request.core.domain.constants.MrtmRequestTaskActionType;
 import uk.gov.mrtm.api.workflow.request.core.domain.constants.MrtmRequestTaskType;

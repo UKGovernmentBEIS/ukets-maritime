@@ -401,7 +401,7 @@ describe('RegulatorDetailsComponent', () => {
     });
 
     it('should render header and button text for add new user', () => {
-      expect(fixture.nativeElement.querySelector('h1').textContent.trim()).toEqual('Enter user details');
+      expect(fixture.nativeElement.querySelector('h1').textContent.trim()).toEqual('Enter regulator user details');
       expect(page.submitButton.textContent.trim()).toEqual('Submit');
       expect(fixture.nativeElement.querySelector('button[id="regulator_admin_team"]')).toBeTruthy();
     });

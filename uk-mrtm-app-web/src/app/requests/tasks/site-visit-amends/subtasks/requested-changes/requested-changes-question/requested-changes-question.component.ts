@@ -7,13 +7,13 @@ import { TaskService } from '@netz/common/forms';
 import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 import { CheckboxComponent, CheckboxesComponent } from '@netz/govuk-components';
 
-import { regulatorCommentsSubtaskMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { regulatorCommentsSubtaskMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import {
   REQUESTED_CHANGES_SUB_TASK,
   RequestedChangesWizardStep,
 } from '@requests/tasks/site-visit-amends/subtasks/requested-changes/requested-changes.helpers';
-import { requestedChangesQuestionFormProvider } from '@requests/tasks/site-visit-amends/subtasks/requested-changes/requested-changes-question/requested-changes-question.form.provider';
+import { requestedChangesQuestionFormProvider } from '@requests/tasks/site-visit-amends/subtasks/requested-changes/requested-changes-question/requested-changes-question.form-provider';
 import { siteVisitReviewQuery } from '@requests/tasks/site-visit-review/+store';
 import { ReviewReturnForAmendsSubtaskSummaryTemplateComponent, WizardStepComponent } from '@shared/components';
 

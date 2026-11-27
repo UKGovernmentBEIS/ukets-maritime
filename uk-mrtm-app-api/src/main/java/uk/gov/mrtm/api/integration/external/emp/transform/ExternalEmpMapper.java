@@ -346,7 +346,7 @@ public class ExternalEmpMapper extends ExternalCommonMapper {
         Set<EmpRegisteredOwner> registeredOwners = new LinkedHashSet<>();
         Boolean delegatedResponsibilityUsed = delegatedResponsibility.getDelegatedResponsibilityUsed();
 
-        if (delegatedResponsibilityUsed) {
+        if (Boolean.TRUE.equals(delegatedResponsibilityUsed)) {
             registeredOwners = delegatedResponsibility.getRegisteredOwners().stream().map(
                 registeredOwner -> EmpRegisteredOwner.builder()
                     .uniqueIdentifier(UUID.randomUUID())
@@ -544,7 +544,7 @@ public class ExternalEmpMapper extends ExternalCommonMapper {
         EmpCarbonCaptureTechnologies technologies = null;
 
         Boolean captureAndStorageApplied = ship.getCcsCcu().getCaptureAndStorageApplied();
-        if (captureAndStorageApplied) {
+        if (Boolean.TRUE.equals(captureAndStorageApplied)) {
             technologies = EmpCarbonCaptureTechnologies.builder()
                 .description(ship.getCcsCcu().getTechnology())
                 .technologyEmissionSources(ship.getCcsCcu().getEmissionSourceName())

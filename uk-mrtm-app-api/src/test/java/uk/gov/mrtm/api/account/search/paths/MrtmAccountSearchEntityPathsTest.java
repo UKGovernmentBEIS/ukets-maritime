@@ -37,6 +37,6 @@ class MrtmAccountSearchEntityPathsTest {
         BooleanExpression expected = ACCOUNT.status.in(MrtmAccountStatus.LIVE);
 
         assertThat(expression).isNotNull();
-        assertThat(expression.toString()).isEqualTo(expected.toString());
+        assertThat(expression.toString()).hasToString(expected.toString());
     }
 }

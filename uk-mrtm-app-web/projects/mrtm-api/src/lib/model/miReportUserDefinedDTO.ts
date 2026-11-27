@@ -13,6 +13,7 @@ export interface MiReportUserDefinedDTO {
   reportName: string;
   description?: string;
   queryDefinition: string;
+  competentAuthority?: 'ENGLAND' | 'NORTHERN_IRELAND' | 'OPRED' | 'SCOTLAND' | 'WALES';
   categories?: Array<MiReportUserDefinedCategoryDTO>;
   lastUpdatedOn?: string;
   favourite?: boolean;

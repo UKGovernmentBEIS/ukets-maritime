@@ -12,6 +12,10 @@ describe('PendingRequestService', () => {
     service = TestBed.inject(PendingRequestService);
   });
 
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('should be created', () => {
     expect(service).toBeTruthy();
   });

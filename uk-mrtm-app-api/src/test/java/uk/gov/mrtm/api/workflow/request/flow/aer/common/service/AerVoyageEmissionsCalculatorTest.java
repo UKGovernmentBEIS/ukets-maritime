@@ -1,5 +1,6 @@
 package uk.gov.mrtm.api.workflow.request.flow.aer.common.service;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -38,6 +39,7 @@ import java.math.BigDecimal;
 import java.util.Set;
 import java.util.stream.Stream;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(MockitoExtension.class)
@@ -46,6 +48,33 @@ class AerVoyageEmissionsCalculatorTest {
 
     @InjectMocks
     private AerVoyageEmissionsCalculator validator;
+
+    @Test
+    void calculateEmissions_nullInputs_noop() {
+        assertDoesNotThrow(() -> {
+            validator.calculateEmissions(null);
+            validator.calculateEmissions(Aer.builder().build());
+            validator.calculateEmissions(Aer.builder()
+                .emissions(AerEmissions.builder().ships(Set.of()).build())
+                .build());
+        });
+    }
+
+    @Test
+    void calculateEmissions_whenShipMissing_skipsVoyage() {
+        AerVoyage voyage = AerVoyage.builder()
+            .imoNumber("9999999")
+            .directEmissions(AerPortEmissionsMeasurement.builder()
+                .co2(BigDecimal.ONE).ch4(BigDecimal.ONE).n2o(BigDecimal.ONE).build())
+            .build();
+        Aer aer = Aer.builder()
+            .emissions(AerEmissions.builder().ships(Set.of()).build())
+            .voyageEmissions(AerVoyageEmissions.builder().voyages(Set.of(voyage)).build())
+            .build();
+
+        validator.calculateEmissions(aer);
+        org.assertj.core.api.Assertions.assertThat(voyage.getTotalEmissions()).isNull();
+    }
 
     @ParameterizedTest
     @MethodSource("validScenarios")

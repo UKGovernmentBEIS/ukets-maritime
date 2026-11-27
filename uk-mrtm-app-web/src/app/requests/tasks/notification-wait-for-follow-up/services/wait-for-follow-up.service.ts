@@ -7,7 +7,7 @@ import { TaskService } from '@netz/common/forms';
 import { requestTaskQuery } from '@netz/common/store';
 
 import { waitForFollowUpQuery } from '@requests/tasks/notification-wait-for-follow-up/+state';
-import { WaitForFollowUpApiService } from '@requests/tasks/notification-wait-for-follow-up/services/wait-for-follow-up.api.service';
+import { WaitForFollowUpApiService } from '@requests/tasks/notification-wait-for-follow-up/services/wait-for-follow-up-api.service';
 import { WaitForFollowUpTaskPayload } from '@requests/tasks/notification-wait-for-follow-up/wait-for-follow-up.types';
 
 @Injectable()

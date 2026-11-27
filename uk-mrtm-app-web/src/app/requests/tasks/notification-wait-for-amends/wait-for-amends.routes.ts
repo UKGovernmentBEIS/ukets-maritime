@@ -2,13 +2,13 @@ import { Routes } from '@angular/router';
 
 import { PayloadMutatorsHandler, SideEffectsHandler } from '@netz/common/forms';
 
-import { waitForAmendsMap } from '@requests/tasks/notification-wait-for-amends/subtask-list.map';
 import { canActivateEditDueDate } from '@requests/tasks/notification-wait-for-amends/subtasks/edit-due-date/edit-due-date.guard';
 import {
   provideWaitForAmendsPayloadMutators,
   provideWaitForAmendsStepFlowManagers,
   provideWaitForAmendsTaskServices,
 } from '@requests/tasks/notification-wait-for-amends/wait-for-amends.providers';
+import { waitForAmendsMap } from '@requests/tasks/notification-wait-for-amends/wait-for-amends.subtask-map';
 
 export const WAIT_FOR_AMENDS_ROUTES: Routes = [
   {

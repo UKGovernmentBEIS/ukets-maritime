@@ -12,7 +12,7 @@ import {
   SummaryListRowValueDirective,
 } from '@netz/govuk-components';
 
-import { aerEmissionsShipMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
+import { aerEmissionsShipMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import { BooleanToTextPipe } from '@shared/pipes';
 
 @Component({

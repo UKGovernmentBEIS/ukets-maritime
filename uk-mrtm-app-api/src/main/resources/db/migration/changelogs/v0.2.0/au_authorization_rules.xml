@@ -2591,4 +2591,122 @@
         </rollback>
     </changeSet>
 
+    <changeSet id="0_2_0_create_getDocumentPreviewStatus_au_service" author="P44065">
+        <sql>
+            insert into au_service(id, name)
+            values (nextval('au_service_seq'), 'getDocumentPreviewStatus');
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service where name = 'getDocumentPreviewStatus';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_2_0_add_getDocumentPreviewStatus_permission_for_EMP_ISSUANCE_tasks" author="P44065">
+        <sql>
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s cross join au_rule r
+            where s.name = 'getDocumentPreviewStatus'
+              and r.resource_type = 'REQUEST_TASK'
+              and r.resource_sub_type in ('EMP_ISSUANCE_APPLICATION_REVIEW',
+                                          'EMP_ISSUANCE_APPLICATION_PEER_REVIEW',
+                                          'EMP_ISSUANCE_WAIT_FOR_PEER_REVIEW',
+                                          'EMP_ISSUANCE_WAIT_FOR_AMENDS')
+              and r.handler = 'requestTaskAccessHandler'
+              and r.role_type = 'REGULATOR'
+              and r.scope = 'REQUEST_TASK_VIEW';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name = 'getDocumentPreviewStatus'
+                and r.resource_type = 'REQUEST_TASK'
+                and r.resource_sub_type in ('EMP_ISSUANCE_APPLICATION_REVIEW',
+                'EMP_ISSUANCE_APPLICATION_PEER_REVIEW',
+                'EMP_ISSUANCE_WAIT_FOR_PEER_REVIEW',
+                'EMP_ISSUANCE_WAIT_FOR_AMENDS')
+                and r.handler = 'requestTaskAccessHandler'
+                and r.role_type = 'REGULATOR'
+                and r.scope = 'REQUEST_TASK_VIEW';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_2_0_add_getDocumentPreviewStatus_permission_for_EMP_VARIATION_tasks" author="P44065">
+        <sql>
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s cross join au_rule r
+            where s.name = 'getDocumentPreviewStatus'
+              and r.resource_type = 'REQUEST_TASK'
+              and r.resource_sub_type in ('EMP_VARIATION_WAIT_FOR_AMENDS',
+                                          'EMP_VARIATION_WAIT_FOR_PEER_REVIEW',
+                                          'EMP_VARIATION_APPLICATION_PEER_REVIEW',
+                                          'EMP_VARIATION_APPLICATION_REVIEW')
+              and r.handler = 'requestTaskAccessHandler'
+              and r.role_type = 'REGULATOR'
+              and r.scope = 'REQUEST_TASK_VIEW';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name = 'getDocumentPreviewStatus'
+                and r.resource_type = 'REQUEST_TASK'
+                and r.resource_sub_type in ('EMP_VARIATION_WAIT_FOR_AMENDS',
+                'EMP_VARIATION_WAIT_FOR_PEER_REVIEW',
+                'EMP_VARIATION_APPLICATION_PEER_REVIEW',
+                'EMP_VARIATION_APPLICATION_REVIEW')
+                and r.handler = 'requestTaskAccessHandler'
+                and r.role_type = 'REGULATOR'
+                and r.scope = 'REQUEST_TASK_VIEW';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_2_0_add_getDocumentPreviewStatus_permission_for_EMP_VARIATION_REGULATOR_LED_tasks" author="P44065">
+        <sql>
+            insert into au_service_rule(service_id, rule_id)
+            select s.id, r.id
+            from au_service s cross join au_rule r
+            where s.name = 'getDocumentPreviewStatus'
+              and r.resource_type = 'REQUEST_TASK'
+              and r.resource_sub_type in ('EMP_VARIATION_REGULATOR_LED_WAIT_FOR_PEER_REVIEW',
+                                          'EMP_VARIATION_REGULATOR_LED_APPLICATION_PEER_REVIEW',
+                                          'EMP_VARIATION_REGULATOR_LED_APPLICATION_SUBMIT')
+              and r.handler = 'requestTaskAccessHandler'
+              and r.role_type = 'REGULATOR'
+              and r.scope = 'REQUEST_TASK_VIEW';
+        </sql>
+        <rollback>
+            <sql>
+                delete from au_service_rule sr
+                using
+                au_rule r,
+                au_service s
+                where r.id = sr.rule_id
+                and s.id = sr.service_id
+                and s.name = 'getDocumentPreviewStatus'
+                and r.resource_type = 'REQUEST_TASK'
+                and r.resource_sub_type in ('EMP_VARIATION_REGULATOR_LED_WAIT_FOR_PEER_REVIEW',
+                'EMP_VARIATION_REGULATOR_LED_APPLICATION_PEER_REVIEW',
+                'EMP_VARIATION_REGULATOR_LED_APPLICATION_SUBMIT')
+                and r.handler = 'requestTaskAccessHandler'
+                and r.role_type = 'REGULATOR'
+                and r.scope = 'REQUEST_TASK_VIEW';
+            </sql>
+        </rollback>
+    </changeSet>
+
 </databaseChangeLog>

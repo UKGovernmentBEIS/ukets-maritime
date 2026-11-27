@@ -10,10 +10,10 @@ import { CheckboxComponent, CheckboxesComponent, LabelDirective } from '@netz/go
 
 import { empCommonQuery } from '@requests/common/emp/+state';
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
+import { mandateMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { MANDATE_SUB_TASK, MandateWizardStep } from '@requests/common/emp/subtasks/mandate';
-import { provideMandateResponsibilityDeclarationFormProvider } from '@requests/common/emp/subtasks/mandate/mandate-responsibility-declaration/mandate-responsibility-declaration.form-provider';
+import { mandateResponsibilityDeclarationFormProvider } from '@requests/common/emp/subtasks/mandate/mandate-responsibility-declaration/mandate-responsibility-declaration.form-provider';
 import { MandateResponsibilityDeclarationFormGroupType } from '@requests/common/emp/subtasks/mandate/mandate-responsibility-declaration/mandate-responsibility-declaration.types';
-import { mandateMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { WizardStepComponent } from '@shared/components';
 import { MandateRegisteredOwnersListSummaryTemplateComponent } from '@shared/components/summaries/emp/mandate/mandate-registered-owners-list-summary-template';
@@ -31,7 +31,7 @@ import { MandateRegisteredOwnersListSummaryTemplateComponent } from '@shared/com
   standalone: true,
   templateUrl: './mandate-responsibility-declaration.component.html',
   styleUrl: './mandate-responsibility-declaration.component.scss',
-  providers: [provideMandateResponsibilityDeclarationFormProvider],
+  providers: [mandateResponsibilityDeclarationFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MandateResponsibilityDeclarationComponent {

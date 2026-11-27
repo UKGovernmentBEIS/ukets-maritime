@@ -19,8 +19,8 @@ import { ButtonDirective } from '@netz/govuk-components';
 
 import { TaskItemStatus } from '@requests/common';
 import { aerCommonQuery } from '@requests/common/aer/+state';
+import { aerEmissionsMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import { AerEmissionsWizardStep } from '@requests/common/aer/subtasks/aer-emissions/aer-emissions.helpers';
-import { aerEmissionsMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
 import { ListOfShipsTableComponent } from '@requests/common/components/emissions';
 import { MultiSelectedItem } from '@shared/components';
 import { DropdownButtonGroupComponent, DropdownButtonItemComponent } from '@shared/components/dropdown-button-group';

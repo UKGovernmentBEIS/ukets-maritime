@@ -6,7 +6,7 @@ import { RequestActionStore } from '@netz/common/store';
 import { ActivatedRouteStub, BasePage } from '@netz/common/testing';
 
 import { actionProviders } from '@requests/common/action.providers';
-import { controlActivitiesMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { controlActivitiesMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { mockSubmittedStateBuild } from '@requests/common/emp/testing/emp-action-data.mock';
 import { mockEmpControlActivities } from '@requests/common/emp/testing/emp-data.mock';
 import { ControlActivitiesSubmittedComponent } from '@requests/timeline/emp-submitted/subtasks/control-activities';

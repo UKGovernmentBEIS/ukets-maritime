@@ -8,9 +8,9 @@ import { DateInputComponent } from '@netz/govuk-components';
 
 import { TASK_FORM } from '@requests/common';
 import { WaitForFollowUpService } from '@requests/tasks/notification-wait-for-follow-up/services/wait-for-follow-up.service';
-import { waitForFollowUpMap } from '@requests/tasks/notification-wait-for-follow-up/subtask-list.map';
 import { editDueDateFormProvider } from '@requests/tasks/notification-wait-for-follow-up/subtasks/edit-due-date/edit-due-date.form-provider';
 import { EDIT_DUE_DATE_SUB_TASK } from '@requests/tasks/notification-wait-for-follow-up/subtasks/edit-due-date/edit-due-date.helper';
+import { waitForFollowUpMap } from '@requests/tasks/notification-wait-for-follow-up/wait-for-follow-up.subtask-map';
 import { WaitForFollowUpTaskPayload } from '@requests/tasks/notification-wait-for-follow-up/wait-for-follow-up.types';
 import { WizardStepComponent } from '@shared/components';
 

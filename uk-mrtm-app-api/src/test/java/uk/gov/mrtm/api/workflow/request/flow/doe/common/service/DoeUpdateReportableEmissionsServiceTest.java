@@ -51,7 +51,6 @@ class DoeUpdateReportableEmissionsServiceTest {
         BigDecimal surrenderEmissions = new BigDecimal("1");
         BigDecimal totalReportableEmissions = new BigDecimal("2");
         BigDecimal lessVoyagesInNorthernIrelandDeduction = new BigDecimal("3");
-        BigDecimal smallIslandFerryDeduction = new BigDecimal("4");
 
         Request request = Request.builder()
             .payload(DoeRequestPayload.builder()

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
+import { By } from '@angular/platform-browser';
 
 import { of } from 'rxjs';
 
@@ -9,7 +10,7 @@ import { MiReportsService, RegulatorAuthoritiesService } from '@mrtm/api';
 import { BasePage, MockType } from '@netz/common/testing';
 
 import { RegulatorOutstandingRequestComponent } from '@mi-reports/components/regulator-outstanding-request/regulator-outstanding-request.component';
-import { regulatorOutstandingRequestProvider } from '@mi-reports/components/regulator-outstanding-request/regulator-outstanding-request.provider';
+import { regulatorOutstandingRequestFormProvider } from '@mi-reports/components/regulator-outstanding-request/regulator-outstanding-request.form-provider';
 import { MI_REPORT_FORM_GROUP } from '@mi-reports/core/mi-report.providers';
 
 describe('RegulatorOutstandingRequestComponent', () => {
@@ -19,7 +20,7 @@ describe('RegulatorOutstandingRequestComponent', () => {
     template: `
       <form [formGroup]="formGroup()"><mrtm-regulator-outstanding-request /></form>
     `,
-    providers: [regulatorOutstandingRequestProvider],
+    providers: [regulatorOutstandingRequestFormProvider],
     changeDetection: ChangeDetectionStrategy.OnPush,
   })
   class TestComponent {
@@ -38,18 +39,12 @@ describe('RegulatorOutstandingRequestComponent', () => {
   const regulatorAuthoritiesService: MockType<RegulatorAuthoritiesService> = {
     getCaRegulators: vi.fn().mockReturnValue(
       of({
-        regulators: {
-          caUsers: [
-            {
-              userId: '1reg',
-              firstName: 'Alfyn',
-              lastName: 'Octo',
-              authorityStatus: 'DISABLED',
-              authorityCreationDate: '2020-12-14T12:38:12.846716Z',
-            },
-          ],
-          editable: true,
-        },
+        caUsers: [
+          { userId: '1reg', firstName: 'Zara', lastName: 'Smith', authorityStatus: 'ACTIVE' },
+          { userId: '2reg', firstName: 'alfyn', lastName: 'Octo', authorityStatus: 'DISABLED' },
+          { userId: '3reg', firstName: 'Bob', lastName: 'Jones', authorityStatus: 'ACTIVE' },
+        ],
+        editable: true,
       }),
     ),
   };
@@ -95,5 +90,34 @@ describe('RegulatorOutstandingRequestComponent', () => {
   it('should show all applicable inputs', () => {
     expect(page.query<HTMLDivElement>('div[formcontrolname=requestTaskTypes]')).toBeTruthy();
     expect(page.query<HTMLDivElement>('div[formcontrolname=userIds]')).toBeTruthy();
+  });
+
+  it('should sort the regulator options alphabetically by label', () => {
+    const regulatorOutstandingRequest = fixture.debugElement.query(By.directive(RegulatorOutstandingRequestComponent))
+      .componentInstance as RegulatorOutstandingRequestComponent;
+
+    expect(regulatorOutstandingRequest.regulatorsOptions()).toEqual([
+      { value: '2reg', label: 'alfyn Octo' },
+      { value: '3reg', label: 'Bob Jones' },
+      { value: '1reg', label: 'Zara Smith' },
+    ]);
+  });
+
+  it('should sort the task types alphabetically by label', () => {
+    const regulatorOutstandingRequest = fixture.debugElement.query(By.directive(RegulatorOutstandingRequestComponent))
+      .componentInstance as RegulatorOutstandingRequestComponent;
+
+    expect(regulatorOutstandingRequest.taskTypes().map((taskType) => taskType.label)).toEqual([
+      'Close account',
+      'Notification peer review',
+      'Peer review emissions monitoring plan application',
+      'Peer review emissions monitoring plan variation (Op. led.)',
+      'Peer review emissions monitoring plan variation (Reg. led.)',
+      'Review emissions monitoring plan application',
+      'Review emissions monitoring plan variation',
+      'Review notification follow-up',
+      'Review notification of a change',
+      'Vary the emissions monitoring plan',
+    ]);
   });
 });

@@ -19,8 +19,8 @@ import { ButtonDirective, LinkDirective, WarningTextComponent } from '@netz/govu
 import { MandateRegisteredOwnersTableComponent } from '@requests/common/components/mandate';
 import { empCommonQuery } from '@requests/common/emp/+state';
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
+import { mandateMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { MANDATE_SUB_TASK, MandateWizardStep } from '@requests/common/emp/subtasks/mandate';
-import { mandateMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { XmlErrorSummaryComponent } from '@shared/components';
 import { NestedMessageValidationError, XmlValidationError } from '@shared/types';
 import { isNil } from '@shared/utils';

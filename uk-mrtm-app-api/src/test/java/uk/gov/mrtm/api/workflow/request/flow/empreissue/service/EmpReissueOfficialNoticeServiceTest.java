@@ -30,13 +30,11 @@ import uk.gov.netz.api.workflow.request.core.domain.RequestResource;
 import uk.gov.netz.api.workflow.request.flow.common.service.notification.DocumentTemplateGeneratorParamConstants;
 import uk.gov.netz.api.workflow.request.flow.common.service.notification.DocumentTemplateOfficialNoticeParamsProvider;
 import uk.gov.netz.api.workflow.request.flow.common.service.notification.DocumentTemplateParamsSourceData;
-import uk.gov.netz.api.workflow.request.flow.common.service.notification.OfficialNoticeSendService;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.ExecutionException;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.times;
@@ -100,7 +98,7 @@ class EmpReissueOfficialNoticeServiceTest {
 		
 		final Map<String, String> documentMetadata = Map.of(
         		DocumentTemplateGeneratorParamConstants.CONTEXT_TYPE, DocumentGenerationContextType.EMP_REISSUE.name(),
-        		DocumentTemplateGeneratorParamConstants.REQUEST_ID, request.getId().toString(),
+        		DocumentTemplateGeneratorParamConstants.REQUEST_ID, request.getId(),
 				DocumentTemplateGeneratorParamConstants.FILE_TYPE, RequestGeneratedFileType.OFFICIAL_NOTICE.name(),
 				DocumentTemplateGeneratorParamConstants.FILE_NAME, "Batch_variation_notice_maritime.pdf",
 				DocumentTemplateGeneratorParamConstants.DOCUMENT_TEMPLATE_STAGE, DocumentTemplateStage.FINAL.name()

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { aerTotalEmissionsMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
+import { aerTotalEmissionsMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 
 export const AER_TOTAL_EMISSIONS_ROUTES: Routes = [
   {

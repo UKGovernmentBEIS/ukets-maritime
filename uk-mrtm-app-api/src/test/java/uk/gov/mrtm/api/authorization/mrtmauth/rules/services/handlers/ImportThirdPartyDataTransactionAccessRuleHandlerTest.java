@@ -32,7 +32,7 @@ class ImportThirdPartyDataTransactionAccessRuleHandlerTest {
     @Mock
     private ImportThirdPartyDataJobRepository jobRepository;
 
-    private final AppUser USER = AppUser.builder().roleType(RoleTypeConstants.OPERATOR).authorities(List.of(AppAuthority.builder().accountId(ACCOUNT_ID).build())).build();
+    private static final AppUser USER = AppUser.builder().roleType(RoleTypeConstants.OPERATOR).authorities(List.of(AppAuthority.builder().accountId(ACCOUNT_ID).build())).build();
 
     @Test
     void success() {

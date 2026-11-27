@@ -1,2 +1,2 @@
 export * from './provide-note-redirect.guard';
-export * from './provide-note-redirect.const';
+export * from './provide-note-redirect.constants';

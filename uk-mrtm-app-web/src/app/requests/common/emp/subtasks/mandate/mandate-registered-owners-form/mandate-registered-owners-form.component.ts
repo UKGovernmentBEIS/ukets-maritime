@@ -10,6 +10,7 @@ import { LinkDirective, TextInputComponent } from '@netz/govuk-components';
 
 import { empCommonQuery } from '@requests/common/emp/+state';
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
+import { mandateMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   MANDATE_REGISTERED_OWNER_FORM_MODE,
   MANDATE_SUB_TASK,
@@ -18,7 +19,6 @@ import {
 import { mandateRegisteredOwnersFormProvider } from '@requests/common/emp/subtasks/mandate/mandate-registered-owners-form/mandate-registered-owners.form-provider';
 import { MANDATE_AVAILABLE_SHIPS_COLUMNS } from '@requests/common/emp/subtasks/mandate/mandate-registered-owners-form/mandate-registered-owners-form.constants';
 import { MandateShipSelectItem } from '@requests/common/emp/subtasks/mandate/mandate-registered-owners-form/mandate-registered-owners-form.types';
-import { mandateMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { PaginationStatePersistableComponent } from '@shared/abstraction';
 import { DatePickerComponent, MultiSelectTableComponent, WizardStepComponent } from '@shared/components';

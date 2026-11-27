@@ -1,5 +1,14 @@
-import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, OnInit, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  OnInit,
+  output,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormArray, FormGroup, ReactiveFormsModule, UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -16,6 +25,7 @@ import {
   DetailsComponent,
   LinkDirective,
   SelectComponent,
+  SortEvent,
   TableComponent,
 } from '@netz/govuk-components';
 
@@ -34,7 +44,6 @@ import { isNil } from '@shared/utils';
 @Component({
   selector: 'mrtm-verifier-users-list',
   imports: [
-    AsyncPipe,
     ButtonDirective,
     ReactiveFormsModule,
     TableComponent,
@@ -80,6 +89,10 @@ export class VerifierUsersListComponent implements OnInit {
   public readonly userRole = toSignal(this.authStore.rxSelect(selectUserRoleType));
   public readonly userId = toSignal(this.authStore.rxSelect(selectUserId));
 
+  private readonly items = signal<UserAuthorityInfoDTO[]>([]);
+  private readonly sortEvent = signal<SortEvent>(null);
+  public readonly tableData = computed(() => this.sortItems(this.items(), this.sortEvent()));
+
   public ngOnInit(): void {
     this.authorities()
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -88,10 +101,35 @@ export class VerifierUsersListComponent implements OnInit {
           this.form = this.formCreator(items);
         }
 
+        this.items.set(items ?? []);
         this.form.reset({
-          verifierUsers: items,
+          verifierUsers: this.tableData(),
         });
       });
+  }
+
+  public onSort(sortEvent: SortEvent): void {
+    this.sortEvent.set(sortEvent);
+
+    // Table rows are bound to the form array by index, so the controls must follow the new row order
+    const verifierUsers = this.form.get('verifierUsers') as FormArray;
+    const controls = this.tableData().map((item) =>
+      verifierUsers.controls.find((control) => control.value.userId === item.userId),
+    );
+    controls.forEach((control, index) => verifierUsers.setControl(index, control, { emitEvent: false }));
+  }
+
+  private sortItems(items: UserAuthorityInfoDTO[], sortEvent: SortEvent): UserAuthorityInfoDTO[] {
+    if (sortEvent?.column !== 'name') {
+      return items;
+    }
+
+    const direction = sortEvent.direction === 'ascending' ? 1 : -1;
+    const fullName = (user: UserAuthorityInfoDTO) => `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim();
+
+    return items
+      .slice()
+      .sort((a, b) => fullName(a).localeCompare(fullName(b), 'en-GB', { sensitivity: 'base' }) * direction);
   }
 
   public getTempDisabledStatuses(index: number) {

@@ -14,7 +14,7 @@ import {
   DetailsChangeWizardStep,
 } from '@requests/tasks/notification-submit/subtasks/details-change/details-change.helper';
 import { nonSignificantChangeFormProvider } from '@requests/tasks/notification-submit/subtasks/details-change/non-significant-change/non-significant-change.form-provider';
-import { detailsChangeMap } from '@requests/tasks/notification-submit/subtasks/subtask-list.map';
+import { detailsChangeMap } from '@requests/tasks/notification-submit/subtasks/notification.subtask-map';
 import { MultipleFileInputComponent, WizardStepComponent } from '@shared/components';
 
 @Component({

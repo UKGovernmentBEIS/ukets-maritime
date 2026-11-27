@@ -1,7 +1,7 @@
 import { Provider } from '@angular/core';
 
 import { aerCommonQuery } from '@requests/common/aer/+state';
-import { AER_OBJECT_ROUTE_KEY, AER_SUBTASK, AER_SUBTASK_LIST_MAP } from '@requests/common/aer/aer.consts';
+import { AER_OBJECT_ROUTE_KEY, AER_SUBTASK, AER_SUBTASK_LIST_MAP } from '@requests/common/aer/aer.constants';
 import {
   AER_SELECT_SHIP_QUERY_SELECTOR,
   AER_SELECT_SHIP_SUBMIT_NEXT_STEP,
@@ -12,7 +12,7 @@ import {
   AER_AGGREGATED_DATA_SUB_TASK,
   AerAggregatedDataWizardStep,
 } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data.helpers';
-import { aerAggregatedDataSubtasksListMap } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data-subtasks-list.map';
+import { aerAggregatedDataSubtasksListMap } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data.subtask-map';
 
 export const aerAggregatedDataRouteProviders: Array<Provider> = [
   { provide: AER_SUBTASK, useValue: AER_AGGREGATED_DATA_SUB_TASK },

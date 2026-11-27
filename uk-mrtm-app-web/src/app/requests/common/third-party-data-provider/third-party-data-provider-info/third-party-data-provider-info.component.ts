@@ -14,7 +14,7 @@ import {
 import {
   IMPORT_THIRD_PARTY_DATA_PROVIDER_ROUTE_PATH,
   TASK_ROUTE_PREFIX_MAP,
-} from '@requests/common/third-party-data-provider/third-party-data-provider.const';
+} from '@requests/common/third-party-data-provider/third-party-data-provider.constants';
 import { isAer } from '@shared/utils';
 
 @Component({

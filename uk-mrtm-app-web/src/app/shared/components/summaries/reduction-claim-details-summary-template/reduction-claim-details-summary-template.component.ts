@@ -1,8 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, Signal, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  input,
+  output,
+  Signal,
+  signal,
+  untracked,
+} from '@angular/core';
 
 import {
-  LinkDirective,
   PaginationComponent,
   SummaryListComponent,
   SummaryListRowDirective,
@@ -13,7 +21,7 @@ import {
 
 import { PaginationStatePersistableComponent } from '@shared/abstraction';
 import { SummaryDownloadFilesComponent } from '@shared/components';
-import { provideReductionClaimDetailsSummaryColumns } from '@shared/components/summaries/reduction-claim-details-summary-template/reduction-claim-details-summary-template.consts';
+import { provideReductionClaimDetailsSummaryColumns } from '@shared/components/summaries/reduction-claim-details-summary-template/reduction-claim-details-summary-template.constants';
 import { BigNumberPipe, FuelOriginTitlePipe, InitialDataSourcePipe } from '@shared/pipes';
 import { PersistablePaginationState } from '@shared/services';
 import { ReductionClaimDetailsListItemDto, WithNeedsReview } from '@shared/types';
@@ -25,8 +33,6 @@ import { ReductionClaimDetailsListItemDto, WithNeedsReview } from '@shared/types
     FuelOriginTitlePipe,
     BigNumberPipe,
     SummaryDownloadFilesComponent,
-    LinkDirective,
-    RouterLink,
     InitialDataSourcePipe,
     PaginationComponent,
     SummaryListComponent,
@@ -55,6 +61,26 @@ export class ReductionClaimDetailsSummaryTemplateComponent extends PaginationSta
     const firstIndex = (this.currentPage() - 1) * this.pageSize();
     return (this.data() ?? []).slice(firstIndex, firstIndex + this.pageSize());
   });
+
+  constructor() {
+    super();
+
+    // When the last entry of the current page is removed, move to the new last page
+    effect(() => {
+      const lastPage = Math.max(1, Math.ceil(this.totalItems() / this.pageSize()));
+
+      if (this.currentPage() > lastPage) {
+        untracked(() =>
+          this.router.navigate([], {
+            relativeTo: this.activatedRoute,
+            queryParams: { page: lastPage },
+            queryParamsHandling: 'merge',
+            replaceUrl: true,
+          }),
+        );
+      }
+    });
+  }
 
   public onPageChange(page: number): void {
     this.currentPage.set(page);

@@ -7,7 +7,7 @@ import { TaskService } from '@netz/common/forms';
 import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 import { ButtonDirective, WarningTextComponent } from '@netz/govuk-components';
 
-import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
+import { VirSubmitTaskPayload } from '@requests/tasks/vir-submit/vir-submit.types';
 
 @Component({
   selector: 'mrtm-send-report',
@@ -24,7 +24,7 @@ import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
 })
 export class SendReportComponent {
   private readonly store = inject(RequestTaskStore);
-  private readonly service = inject(TaskService<AerSubmitTaskPayload>);
+  private readonly service = inject(TaskService<VirSubmitTaskPayload>);
   private readonly route: ActivatedRoute = inject(ActivatedRoute);
   private readonly router: Router = inject(Router);
 

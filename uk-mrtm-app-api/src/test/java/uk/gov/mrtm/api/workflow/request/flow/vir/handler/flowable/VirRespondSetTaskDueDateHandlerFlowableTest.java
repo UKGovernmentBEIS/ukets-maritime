@@ -31,7 +31,7 @@ class VirRespondSetTaskDueDateHandlerFlowableTest {
     private DelegateExecution execution;
 
     @Test
-    void execute() throws Exception {
+    void execute() {
         
         String requestId = "AEM-001";
         Date expirationDate = new Date();

@@ -1,12 +1,12 @@
 import { Routes } from '@angular/router';
 
 import { backlinkResolver } from '@requests/common/task-navigation';
+import { followUpReviewDecisionMap } from '@requests/tasks/notification-follow-up-review/subtasks/follow-up-review.subtask-map';
 import {
   canActivateReviewDecisionStep,
   canActivateReviewDecisionSummary,
 } from '@requests/tasks/notification-follow-up-review/subtasks/review-decision/review-decision.guard';
 import { ReviewDecisionWizardStep } from '@requests/tasks/notification-follow-up-review/subtasks/review-decision/review-decision.helper';
-import { followUpReviewDecisionMap } from '@requests/tasks/notification-follow-up-review/subtasks/subtask-list.map';
 
 export const DETAILS_CHANGE_ROUTES: Routes = [
   {

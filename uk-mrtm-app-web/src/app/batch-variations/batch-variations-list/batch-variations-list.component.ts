@@ -24,7 +24,7 @@ import {
 } from '@netz/govuk-components';
 
 import { batchVariationsQuery, BatchVariationStore } from '@batch-variations/+state';
-import { PAGE_SIZE, TABLE_COLUMNS } from '@batch-variations/batch-variations.consts';
+import { PAGE_SIZE, TABLE_COLUMNS } from '@batch-variations/batch-variations.constants';
 import { BatchVariationService } from '@batch-variations/services/batch-variation.service';
 
 interface ViewModel {

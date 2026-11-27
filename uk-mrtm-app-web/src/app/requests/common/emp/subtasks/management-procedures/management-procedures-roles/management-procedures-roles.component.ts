@@ -12,13 +12,13 @@ import {
 } from '@netz/govuk-components';
 
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
+import { managementProceduresMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   createRoleGroup,
   MANAGEMENT_PROCEDURES_SUB_TASK,
   managementProceduresRolesFormProvider,
   ManagementProceduresWizardStep,
 } from '@requests/common/emp/subtasks/management-procedures';
-import { managementProceduresMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { WizardStepComponent } from '@shared/components';
 

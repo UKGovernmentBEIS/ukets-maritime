@@ -9,7 +9,7 @@ import {
   APPLICATION_DETAILS_ROUTE_PATH,
   APPLICATION_DETAILS_SUBTASK,
 } from '@requests/common/site-visit/subtasks/application-details';
-import { siteVisitSubtasksMap } from '@requests/common/site-visit/subtasks/site-visit.subtasks-map';
+import { siteVisitSubtaskMap } from '@requests/common/site-visit/subtasks/site-visit.subtask-map';
 import { siteVisitReviewQuery } from '@requests/tasks/site-visit-review/+store';
 import { SiteVisitReviewActionButtonsComponent } from '@requests/tasks/site-visit-review/components';
 import { SITE_VISIT_REVIEW_ROUTE_PREFIX } from '@requests/tasks/site-visit-review/site-visit-review.constants';
@@ -25,12 +25,12 @@ export const siteVisitReviewTaskContent: RequestTaskPageContentFactory = () => {
     preContentComponent: SiteVisitReviewActionButtonsComponent,
     sections: [
       {
-        title: siteVisitSubtasksMap.applicationDetails.caption,
+        title: siteVisitSubtaskMap.applicationDetails.caption,
         tasks: [
           {
             name: APPLICATION_DETAILS_SUBTASK,
             status: store.select(siteVisitReviewQuery.selectReviewDecisionDTO)()?.type ?? TaskItemStatus.UNDECIDED,
-            linkText: siteVisitSubtasksMap.applicationDetails.title,
+            linkText: siteVisitSubtaskMap.applicationDetails.title,
             link: `${SITE_VISIT_REVIEW_ROUTE_PREFIX}/${APPLICATION_DETAILS_ROUTE_PATH}`,
           },
         ],

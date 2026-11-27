@@ -7,12 +7,12 @@ import { firstValueFrom, of } from 'rxjs';
 
 import { MaritimeAccountsService, MaritimeAccountUpdateService } from '@mrtm/api';
 
+import { ConfigStore } from '@netz/common/config';
 import { DestroySubject, PendingRequestService } from '@netz/common/services';
 import { ActivatedRouteStub, BasePage, mockClass } from '@netz/common/testing';
 
 import { CreateOperatorAccountComponent } from '@accounts/containers/create-operator-account/create-operator-account.component';
 import { OperatorAccountsStore, selectIsInitiallySubmitted, selectNewAccount } from '@accounts/store';
-import { ConfigStore } from '@core/config';
 
 describe('CreateOperatorAccountComponent', () => {
   class Page extends BasePage<CreateOperatorAccountComponent> {

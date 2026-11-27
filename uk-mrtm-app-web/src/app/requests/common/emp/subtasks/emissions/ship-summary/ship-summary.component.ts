@@ -16,7 +16,7 @@ import { ReturnToShipsListTableComponent } from '@requests/common/components/emi
 import { empCommonQuery, empVariationRegulatorQuery, empVariationReviewQuery } from '@requests/common/emp/+state';
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
 import { EmissionsWizardStep } from '@requests/common/emp/subtasks/emissions/emissions.helpers';
-import { EMP_SHIP_SUMMARY_CHANGE_LINKS_MAP } from '@requests/common/emp/subtasks/emissions/ship-summary/ship-summary.consts';
+import { EMP_SHIP_SUMMARY_CHANGE_LINKS_MAP } from '@requests/common/emp/subtasks/emissions/ship-summary/ship-summary.constants';
 import { ShipSummaryTemplateComponent } from '@shared/components';
 
 @Component({

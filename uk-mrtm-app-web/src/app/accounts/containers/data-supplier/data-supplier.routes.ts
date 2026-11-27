@@ -9,7 +9,7 @@ export const DATA_SUPPLIER_ROUTES: Routes = [
   },
   {
     path: 'replace',
-    title: 'Replace a data supplier',
+    title: 'Replace or remove a data supplier',
     loadComponent: () =>
       import('@accounts/containers/data-supplier/data-supplier-appoint').then((c) => c.DataSupplierAppointComponent),
   },
@@ -23,7 +23,7 @@ export const DATA_SUPPLIER_ROUTES: Routes = [
   },
   {
     path: 'unappoint-success',
-    title: 'You have no data supplier appointed',
+    title: 'Data supplier successfully removed',
     loadComponent: () =>
       import('@accounts/containers/data-supplier/data-supplier-unappoint-success').then(
         (c) => c.DataSupplierUnappointSuccessComponent,

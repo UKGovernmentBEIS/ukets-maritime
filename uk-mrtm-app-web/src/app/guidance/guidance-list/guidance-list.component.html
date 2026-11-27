@@ -68,15 +68,12 @@
             </ul>
             @if (section.guidanceDocuments.length > 5) {
               <div class="govuk-!-margin-bottom-3">
-                <a
-                  role="button"
-                  tabindex="0"
-                  class="govuk-link--no-visited-state"
-                  govukLink
-                  href="javascript:void(0)"
+                <button
+                  type="button"
+                  class="link-button govuk-link--no-visited-state"
                   (click)="onToggleSection(section.id)">
                   {{ expandedSections.has(section.id) ? 'View less' : 'View more' }}
-                </a>
+                </button>
               </div>
             }
           } @else {

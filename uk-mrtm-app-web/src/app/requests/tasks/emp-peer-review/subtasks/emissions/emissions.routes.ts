@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 
 import { EmissionsWizardStep } from '@requests/common/emp/subtasks/emissions/emissions.helpers';
 import { emissionsBacklinkResolver } from '@requests/common/emp/subtasks/emissions/emissions-backlink.resolver';
-import { emissionsSubTasksMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { emissionsSubTasksMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { canActivateEmissionsSummary } from '@requests/tasks/emp-review/subtasks/emissions/emissions.guard';
 
 export const EMISSIONS_ROUTES: Routes = [

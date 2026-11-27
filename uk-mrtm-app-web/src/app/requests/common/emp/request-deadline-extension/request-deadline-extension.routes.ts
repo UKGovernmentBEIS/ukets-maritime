@@ -4,10 +4,10 @@ import {
   REQUEST_NOTIFICATION_DATA,
   REQUEST_NOTIFICATION_PREVIEW_DOCUMENTS_ACTION,
   REQUEST_NOTIFICATION_SERVICE,
-} from '@requests/common/emp/components/request-notification-form/request-notification-form.provider';
+} from '@requests/common/emp/components/request-notification-form/request-notification-form.form-provider';
 import { canActivateRfiOrRdeRequestGuard } from '@requests/common/emp/guards';
 import { rdeQuery } from '@requests/common/emp/request-deadline-extension/+state';
-import { RdeWizardSteps } from '@requests/common/emp/request-deadline-extension/request-deadline-extension.consts';
+import { RdeWizardSteps } from '@requests/common/emp/request-deadline-extension/request-deadline-extension.constants';
 import {
   canActivateRdeDecisionSuccess,
   canActivateRdeNotificationForm,

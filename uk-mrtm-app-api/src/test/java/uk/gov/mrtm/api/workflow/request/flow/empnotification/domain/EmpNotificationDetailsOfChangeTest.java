@@ -36,7 +36,7 @@ class EmpNotificationDetailsOfChangeTest {
         Set<ConstraintViolation<EmpNotificationDetailsOfChange>> violations =
                 validator.validate(empNotificationDetailsOfChange);
 
-        assertThat(violations.size()).isZero();
+        assertThat(violations).isEmpty();
     }
 
     @Test
@@ -47,7 +47,7 @@ class EmpNotificationDetailsOfChangeTest {
         Set<ConstraintViolation<EmpNotificationDetailsOfChange>> violations =
                 validator.validate(empNotificationDetailsOfChange);
 
-        assertThat(violations.size()).isEqualTo(2);
+        assertThat(violations).hasSize(2);
         Assertions.assertThat(violations).allMatch(violation -> "must not be blank".equals(violation.getMessage()));
     }
 

@@ -35,14 +35,25 @@ export class ListOfShipsSummarySideEffect extends SideEffect {
     );
   }
 
+  /**
+   * Checks that every ISM ship is associated with a registered owner and that the ship details
+   * stored in the mandate (IMO number and name) are still in sync with the list of ships
+   */
   private allShipsIncluded(payload: EmpIssuanceApplicationSubmitRequestTaskPayload) {
-    const roShips = (payload?.emissionsMonitoringPlan?.mandate?.registeredOwners ?? [])?.flatMap((ro) =>
-      ro.ships.map((ship) => ship.imoNumber),
+    const roShips = (payload?.emissionsMonitoringPlan?.mandate?.registeredOwners ?? [])?.flatMap(
+      (ro) => ro?.ships ?? [],
     );
-    const ismShips = (payload?.emissionsMonitoringPlan?.emissions?.ships ?? [])
-      ?.filter((ship) => ship?.details?.natureOfReportingResponsibility === 'ISM_COMPANY')
-      ?.map((ship) => ship?.details?.imoNumber);
+    const ismShips = (payload?.emissionsMonitoringPlan?.emissions?.ships ?? [])?.filter(
+      (ship) => ship?.details?.natureOfReportingResponsibility === 'ISM_COMPANY',
+    );
 
-    return ismShips?.length === roShips?.length && ismShips?.every((imoNumber) => roShips?.includes(imoNumber));
+    return (
+      ismShips?.length === roShips?.length &&
+      ismShips?.every((ismShip) =>
+        roShips?.some(
+          (roShip) => roShip?.imoNumber === ismShip?.details?.imoNumber && roShip?.name === ismShip?.details?.name,
+        ),
+      )
+    );
   }
 }

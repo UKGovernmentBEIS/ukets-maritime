@@ -13,7 +13,7 @@ import {
   ControlActivitiesWizardStep,
 } from '@requests/common/emp/subtasks/control-activities';
 import { controlActivitiesInternalReviewsFormProvider } from '@requests/common/emp/subtasks/control-activities/control-activities-internal-reviews/control-activities-internal-reviews.form-provider';
-import { controlActivitiesMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { controlActivitiesMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { WizardStepComponent } from '@shared/components';
 

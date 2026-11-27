@@ -1,3 +1,4 @@
+@let displayErrors = shouldDisplayErrors$ | async;
 <div class="moj-multi-file-upload moj-multi-file-upload--enhanced">
   @if (showFileUploadList()) {
     <mrtm-file-upload-list
@@ -29,7 +30,7 @@
   @if (hint()) {
     <div [id]="`${identifier}-hint`" class="govuk-hint" [innerHTML]="hint() | safeHtml"></div>
   }
-  @if (shouldDisplayErrors$ | async) {
+  @if (displayErrors) {
     <govuk-error-message [errors]="control.errors" [identifier]="identifier" />
   }
   <input
@@ -37,7 +38,7 @@
     (blur)="onFileBlur()"
     (change)="onFileChange($event)"
     [accept]="accepted()"
-    [class.govuk-file-upload--error]="shouldDisplayErrors$ | async"
+    [class.govuk-file-upload--error]="displayErrors"
     [disabled]="isDisabled"
     [id]="identifier"
     [name]="identifier"

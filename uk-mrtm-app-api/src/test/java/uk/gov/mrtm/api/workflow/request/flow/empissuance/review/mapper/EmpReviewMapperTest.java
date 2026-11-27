@@ -136,7 +136,7 @@ class EmpReviewMapperTest {
         EmpIssuanceApplicationReturnedForAmendsRequestActionPayload actualRequestTaskPayload = empReviewMapper
             .toEmpIssuanceApplicationReturnedForAmendsRequestActionPayload(payload, payloadType);
 
-        assertThat(actualRequestTaskPayload.getReviewGroupDecisions().size()).isEqualTo(1);
+        assertThat(actualRequestTaskPayload.getReviewGroupDecisions()).hasSize(1);
         assertEquals(amendDecision.getType(),
             actualRequestTaskPayload.getReviewGroupDecisions().get(EmpReviewGroup.ADDITIONAL_DOCUMENTS).getType());
         assertThat(actualRequestTaskPayload.getReviewGroupDecisions().get(EmpReviewGroup.ADDITIONAL_DOCUMENTS)
@@ -147,6 +147,52 @@ class EmpReviewMapperTest {
         assertEquals(actualRequestTaskPayload.getReviewAttachments(), Map.of(DOCUMENT_ID_2, "test"));
     }
 
+
+    @Test
+    void setReviewGroupDecisionsForOperatorAmend_filtersAccepted() {
+        EmpIssuanceReviewDecision amend = EmpIssuanceReviewDecision.builder()
+            .type(EmpReviewDecisionType.OPERATOR_AMENDS_NEEDED)
+            .details(ChangesRequiredDecisionDetails.builder()
+                .notes("n")
+                .requiredChanges(List.of(ReviewDecisionRequiredChange.builder().reason("r").files(Set.of()).build()))
+                .build())
+            .build();
+        EmpIssuanceReviewDecision accepted = EmpIssuanceReviewDecision.builder()
+            .type(EmpReviewDecisionType.ACCEPTED)
+            .details(ReviewDecisionDetails.builder().notes("ok").build())
+            .build();
+
+        Map<EmpReviewGroup, EmpIssuanceReviewDecision> filtered = empReviewMapper.setReviewGroupDecisionsForOperatorAmend(
+            Map.of(
+                EmpReviewGroup.ABBREVIATIONS_AND_DEFINITIONS, accepted,
+                EmpReviewGroup.ADDITIONAL_DOCUMENTS, amend
+            ));
+
+        assertThat(filtered).containsOnlyKeys(EmpReviewGroup.ADDITIONAL_DOCUMENTS);
+        assertThat(filtered.get(EmpReviewGroup.ADDITIONAL_DOCUMENTS).getDetails().getNotes()).isNull();
+    }
+
+    @Test
+    void toEmpIssuanceApplicationAmendsSubmitRequestTaskPayload_copiesAmendAttachments() {
+        EmpIssuanceReviewDecision amend = EmpIssuanceReviewDecision.builder()
+            .type(EmpReviewDecisionType.OPERATOR_AMENDS_NEEDED)
+            .details(ChangesRequiredDecisionDetails.builder()
+                .requiredChanges(List.of(
+                    ReviewDecisionRequiredChange.builder().reason("r").files(Set.of(DOCUMENT_ID_2)).build()))
+                .build())
+            .build();
+        EmpIssuanceRequestPayload payload = EmpIssuanceRequestPayload.builder()
+            .emissionsMonitoringPlan(EmissionsMonitoringPlanFactory.getEmissionsMonitoringPlan(DOCUMENT_ID_1, IMO_NUMBER))
+            .reviewGroupDecisions(Map.of(EmpReviewGroup.ADDITIONAL_DOCUMENTS, amend))
+            .reviewAttachments(Map.of(DOCUMENT_ID_2, "review-file", DOCUMENT_ID_1, "other"))
+            .build();
+
+        var result = empReviewMapper.toEmpIssuanceApplicationAmendsSubmitRequestTaskPayload(payload, "AMENDS");
+
+        assertThat(result.getPayloadType()).isEqualTo("AMENDS");
+        assertThat(result.getReviewAttachments()).containsOnlyKeys(DOCUMENT_ID_2);
+        assertThat(result.getReviewGroupDecisions()).containsOnlyKeys(EmpReviewGroup.ADDITIONAL_DOCUMENTS);
+    }
 
     private  EmpIssuanceApplicationReviewRequestTaskPayload getEmpIssuanceApplicationReviewRequestTaskPayload(
         EmissionsMonitoringPlan emissionsMonitoringPlan) {

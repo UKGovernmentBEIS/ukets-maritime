@@ -23,7 +23,7 @@ import {
   APPLICATION_DETAILS_SUBTASK,
   ApplicationDetailsWizardSteps,
 } from '@requests/common/site-visit/subtasks/application-details';
-import { siteVisitSubtasksMap } from '@requests/common/site-visit/subtasks/site-visit.subtasks-map';
+import { siteVisitSubtaskMap } from '@requests/common/site-visit/subtasks/site-visit.subtask-map';
 import { createAnotherRequiredChange } from '@requests/tasks/emp-review/components';
 import { SiteVisitReviewService } from '@requests/tasks/site-visit-review/services';
 import { applicationDetailsDecisionFormProvider } from '@requests/tasks/site-visit-review/subtasks/application-details/application-details-decision/application-details-decision.form-provider';
@@ -58,7 +58,7 @@ export class ApplicationDetailsDecisionComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly form = inject(TASK_FORM);
-  readonly map = siteVisitSubtasksMap;
+  readonly map = siteVisitSubtaskMap;
   readonly siteVisit = this.store.select(siteVisitCommonQuery.selectSiteVisitSummary);
   readonly downloadUrl = this.store.select(requestTaskQuery.selectTasksDownloadUrl)();
 

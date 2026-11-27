@@ -14,7 +14,7 @@ import {
   UncorrectedNonConformitiesStep,
 } from '@requests/common/aer';
 import { AerVerificationSubmitTaskPayload } from '@requests/common/aer/aer.types';
-import { uncorrectedNonConformitiesPriorYearIssuesExistProvider } from '@requests/tasks/aer-verification-submit/subtasks/uncorrected-non-conformities/uncorrected-non-conformities-prior-year-issues-exist/uncorrected-non-conformities-prior-year-issues-exist.form-provider';
+import { uncorrectedNonConformitiesPriorYearIssuesExistFormProvider } from '@requests/tasks/aer-verification-submit/subtasks/uncorrected-non-conformities/uncorrected-non-conformities-prior-year-issues-exist/uncorrected-non-conformities-prior-year-issues-exist.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({
@@ -22,7 +22,7 @@ import { WizardStepComponent } from '@shared/components';
   imports: [RadioComponent, RadioOptionComponent, ReactiveFormsModule, WizardStepComponent],
   standalone: true,
   templateUrl: './uncorrected-non-conformities-prior-year-issues-exist.component.html',
-  providers: [uncorrectedNonConformitiesPriorYearIssuesExistProvider],
+  providers: [uncorrectedNonConformitiesPriorYearIssuesExistFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UncorrectedNonConformitiesPriorYearIssuesExistComponent {

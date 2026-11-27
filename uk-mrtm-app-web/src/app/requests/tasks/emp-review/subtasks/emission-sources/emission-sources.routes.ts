@@ -6,7 +6,7 @@ import {
   canActivateEmissionSourcesStep,
   EmissionSourcesWizardStep,
 } from '@requests/common/emp/subtasks/emission-sources';
-import { emissionSourcesMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { emissionSourcesMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { canActivateEmissionSourcesSummary } from '@requests/tasks/emp-review/subtasks/emission-sources';
 
 export const EMISSION_SOURCE_ROUTES: Routes = [

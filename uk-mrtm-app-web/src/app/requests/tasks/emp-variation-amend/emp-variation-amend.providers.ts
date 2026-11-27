@@ -34,10 +34,10 @@ import {
 } from '@requests/common/emp/subtasks/data-gaps';
 import {
   EMISSION_SOURCES_SUB_TASK,
-  EmissionSourceFlowManager,
   EmissionSourcesCompletionPayloadMutator,
   EmissionSourcesCompliancePayloadMutator,
   EmissionSourcesFactorsPayloadMutator,
+  EmissionSourcesFlowManager,
   EmissionSourcesSummarySideEffect,
 } from '@requests/common/emp/subtasks/emission-sources';
 import {
@@ -180,7 +180,7 @@ export function provideEmpVariationAmendStepFlowManagers(): EnvironmentProviders
     { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: ControlActivitiesFlowManager },
     { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: DataGapsFlowManager },
     { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: GreenhouseGasFlowManager },
-    { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: EmissionSourceFlowManager },
+    { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: EmissionSourcesFlowManager },
     { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: EmissionsFlowManager },
     { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: VariationDetailsFlowManager },
     { provide: WIZARD_FLOW_MANAGERS, multi: true, useClass: RequestedChangesFlowManager },

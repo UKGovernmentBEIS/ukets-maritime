@@ -37,7 +37,7 @@ public class EmpVariationApplicationSubmitInitializer implements InitializeReque
 		EmissionsMonitoringPlanContainer empContainer =
 			empQueryService.getEmissionsMonitoringPlanDTOByAccountId(request.getAccountId())
 				.map(EmissionsMonitoringPlanDTO::getEmpContainer)
-				.orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND));;
+				.orElseThrow(() -> new BusinessException(ErrorCode.RESOURCE_NOT_FOUND));
 
 		final MrtmAccount mrtmAccount = mrtmAccountQueryService.getAccountById(request.getAccountId());
 		

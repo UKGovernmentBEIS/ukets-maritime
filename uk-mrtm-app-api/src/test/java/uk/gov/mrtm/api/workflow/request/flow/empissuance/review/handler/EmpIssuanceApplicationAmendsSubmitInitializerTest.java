@@ -70,8 +70,8 @@ class EmpIssuanceApplicationAmendsSubmitInitializerTest {
         assertThat(requestTaskPayload.getPayloadType()).isEqualTo(MrtmRequestTaskPayloadType.EMP_ISSUANCE_APPLICATION_AMENDS_SUBMIT_PAYLOAD);
         assertThat(((EmpIssuanceApplicationAmendsSubmitRequestTaskPayload) requestTaskPayload).getReviewAttachments()).hasSize(1);
         assertThat(((EmpIssuanceApplicationAmendsSubmitRequestTaskPayload) requestTaskPayload)
-            .getReviewGroupDecisions().get(EmpReviewGroup.ADDITIONAL_DOCUMENTS))
-            .isEqualTo(reviewGroupDecisions.get(EmpReviewGroup.ADDITIONAL_DOCUMENTS));
+            .getReviewGroupDecisions())
+            .containsEntry(EmpReviewGroup.ADDITIONAL_DOCUMENTS, reviewGroupDecisions.get(EmpReviewGroup.ADDITIONAL_DOCUMENTS));
         assertThat(((EmpIssuanceApplicationAmendsSubmitRequestTaskPayload) requestTaskPayload).getReviewAttachments())
             .containsExactlyInAnyOrderEntriesOf(Map.of(uuid, filename));
         assertThat(((EmpIssuanceApplicationAmendsSubmitRequestTaskPayload) requestTaskPayload)

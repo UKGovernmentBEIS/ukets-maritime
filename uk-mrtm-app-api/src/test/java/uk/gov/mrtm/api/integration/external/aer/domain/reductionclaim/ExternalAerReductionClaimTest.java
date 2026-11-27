@@ -64,19 +64,6 @@ class ExternalAerReductionClaimTest {
     }
 
     @Test
-    void invalid_when_reductionClaimApplied_is_false() {
-        final ExternalAerReductionClaim empCarbonCapture = ExternalAerReductionClaim.builder()
-            .reductionClaimApplied(true)
-            .build();
-
-        final Set<ConstraintViolation<ExternalAerReductionClaim>> violations = validator.validate(empCarbonCapture);
-
-        assertEquals(1, violations.size());
-        assertThat(violations).allMatch(violation ->
-            "{aer.external.smf.reductionClaimApplied}".equals(violation.getMessage()));
-    }
-
-    @Test
     void invalid_when_reductionClaimApplied_is_true() {
         final ExternalAerReductionClaim empCarbonCapture = ExternalAerReductionClaim.builder()
             .reductionClaimApplied(true)

@@ -16,7 +16,6 @@ import uk.gov.mrtm.api.workflow.request.flow.aer.common.domain.AerValidationResu
 import uk.gov.mrtm.api.workflow.request.flow.aer.common.domain.AerViolation;
 import uk.gov.mrtm.api.workflow.request.flow.aer.common.service.AerEmissionsCalculatorUtils;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -25,11 +24,12 @@ import java.util.stream.Collectors;
 
 import static uk.gov.mrtm.api.reporting.validation.AerValidatorHelper.getUniqueFuelName;
 import static uk.gov.mrtm.api.reporting.validation.AerValidatorHelper.validateShipExistsInListOfShips;
-import static uk.gov.mrtm.api.workflow.request.flow.aer.common.service.AerEmissionsCalculatorUtils.sumAndScale;
 
 @Service
 @RequiredArgsConstructor
 public class AerShipAggregatedDataValidator implements AerContextValidator {
+
+    private static final String EMISSIONS = "emissions";
 
     @Override
     public AerValidationResult validate(AerContainer aerContainer, Long accountId) {
@@ -72,7 +72,7 @@ public class AerShipAggregatedDataValidator implements AerContextValidator {
                 .findFirst()
                 .orElse(null);
 
-        validateShipExistsInListOfShips(ship, aggregatedData.getImoNumber(), aerViolations, "emissions");
+        validateShipExistsInListOfShips(ship, aggregatedData.getImoNumber(), aerViolations, EMISSIONS);
 
         validateFetchedShipInPortsOrVoyages(aggregatedData, eligibleShipsForFetch, aerViolations);
 
@@ -103,7 +103,7 @@ public class AerShipAggregatedDataValidator implements AerContextValidator {
 
         if (!invalidFuelOriginTypeNames.isEmpty()) {
             aerViolations.add(new AerViolation(
-                    "emissions",
+                    EMISSIONS,
                     AerViolation.ViolationMessage.INVALID_FUEL_CONSUMPTION,
                     invalidFuelOriginTypeNames.toArray()));
         }
@@ -111,7 +111,7 @@ public class AerShipAggregatedDataValidator implements AerContextValidator {
         Set<String> duplicateFuelNames = getDuplicateFuelNames(aggregatedData.getFuelConsumptions());
         if (!duplicateFuelNames.isEmpty()) {
             aerViolations.add(new AerViolation(
-                "emissions",
+                EMISSIONS,
                 AerViolation.ViolationMessage.DUPLICATE_FUEL_ENTRIES,
                 duplicateFuelNames.toArray()));
         }

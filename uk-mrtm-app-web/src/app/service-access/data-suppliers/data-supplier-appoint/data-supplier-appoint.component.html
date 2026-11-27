@@ -1,18 +1,41 @@
 <mrtm-wizard-step
   [formGroup]="formGroup"
   submitText="Submit"
-  [heading]="dataSupplierId() ? 'Replace a data supplier' : 'Appoint a data supplier'"
+  [heading]="dataSupplierId() ? 'Replace or remove a data supplier' : 'Appoint a data supplier'"
   [isTwoThirds]="true"
   (formSubmit)="onSubmit()">
-  <p class="govuk-body">
-    Some workflows in METS will allow you to import data from an authorised data supplier using an application
-    programming interface (API). When you appoint a data supplier, a secure direct API connection will be established
-    between your system and the supplier.
-  </p>
-  <p class="govuk-body">
-    Choose your supplier and select submit. If data is available the option to import it will be available in the
-    relevant workflows
-  </p>
+  @if (dataSupplierId()) {
+    <p class="govuk-body">You can replace or remove the data supplier assigned to your account at any time.</p>
+
+    <h2 class="govuk-heading-m">Replacing a data supplier</h2>
+
+    <!-- prettier-ignore -->
+    <p class="govuk-body">
+      Select the data supplier you want to appoint from the list, then select <strong>Submit</strong>.
+    </p>
+    <p class="govuk-body">
+      When you appoint a data supplier, a secure direct API connection will be established between your system and the
+      supplier.
+    </p>
+    <p class="govuk-body">If data is available the option to import it will be available in the relevant workflows.</p>
+
+    <h2 class="govuk-heading-m">Removing a data supplier</h2>
+    <!--  prettier-ignore-->
+    <p class="govuk-body govuk-!-margin-bottom-6">Select <strong>Remove data supplier</strong> from the data suppliers list, then select <strong>Submit</strong>.</p>
+  } @else {
+    <p class="govuk-body">
+      Some workflows in METS will allow you to import data from an authorised data supplier using an application
+      programming interface (API). When you appoint a data supplier, a secure direct API connection will be established
+      between your system and the supplier.
+    </p>
+    <!-- prettier-ignore -->
+    <p class="govuk-body">
+      Choose your supplier and select <strong>Submit</strong>. If data is available the option to import it will be
+      available in the relevant workflows.
+    </p>
+    <p class="govuk-body govuk-!-margin-bottom-6">You can replace or remove a data supplier at any time.</p>
+  }
+
   <div
     govuk-select
     formControlName="dataSupplierId"

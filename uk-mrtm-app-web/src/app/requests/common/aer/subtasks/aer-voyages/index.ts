@@ -7,5 +7,5 @@ export * from './side-effects';
 export * from './aer-voyage-emission-summary';
 export * from './aer-voyages-summary';
 export * from './aer-voyage-upload';
-export * from './aer-voyages-subtask-list.map';
+export * from './aer-voyages.subtask-map';
 export * from './aer-voyages.helpers';

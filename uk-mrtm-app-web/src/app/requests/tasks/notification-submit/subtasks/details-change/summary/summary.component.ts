@@ -14,7 +14,7 @@ import {
   DetailsChangeWizardStep,
 } from '@requests/tasks/notification-submit/subtasks/details-change/details-change.helper';
 import { SummaryViewModel } from '@requests/tasks/notification-submit/subtasks/details-change/summary/summary.types';
-import { detailsChangeMap } from '@requests/tasks/notification-submit/subtasks/subtask-list.map';
+import { detailsChangeMap } from '@requests/tasks/notification-submit/subtasks/notification.subtask-map';
 import { NotificationDetailsOfChangeSummaryTemplateComponent } from '@shared/components';
 
 @Component({

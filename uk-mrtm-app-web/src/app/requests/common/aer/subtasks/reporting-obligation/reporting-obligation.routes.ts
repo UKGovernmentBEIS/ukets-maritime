@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { reportingObligationMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
+import { reportingObligationMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import {
   canActivateReportingObligationDetailsForm,
   canActivateReportingObligationSummary,

@@ -44,7 +44,7 @@ class MrtmAccountSearchQueryOrchestratorTest {
         AccountSearchResults<MrtmAccountSearchResultInfoDTO> expected =
                 AccountSearchResults.<MrtmAccountSearchResultInfoDTO>builder().total(0L).build();
 
-        when(mrtmAccountSearchQueryService.search(eq(user), eq(criteria), eq(AccountSearchContactFilter.none())))
+        when(mrtmAccountSearchQueryService.search(user, criteria, AccountSearchContactFilter.none()))
                 .thenReturn(expected);
 
         AccountSearchResults<MrtmAccountSearchResultInfoDTO> results = orchestrator.search(user, criteria);
@@ -63,7 +63,7 @@ class MrtmAccountSearchQueryOrchestratorTest {
 
         when(contactAccountIdsService.resolveAccountIdsByEmail("contact@example.com"))
                 .thenReturn(contactAccountIds);
-        when(mrtmAccountSearchQueryService.search(eq(user), eq(criteria), eq(AccountSearchContactFilter.of(contactAccountIds))))
+        when(mrtmAccountSearchQueryService.search(user, criteria, AccountSearchContactFilter.of(contactAccountIds)))
                 .thenReturn(expected);
 
         AccountSearchResults<MrtmAccountSearchResultInfoDTO> results = orchestrator.search(user, criteria);

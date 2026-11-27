@@ -32,7 +32,6 @@ import uk.gov.netz.api.workflow.request.core.domain.RequestResource;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.ExecutionException;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.times;
@@ -64,7 +63,7 @@ class EmpReissueCreateEmpDocumentServiceTest {
 	private MrtmDocumentTemplateAccountDataCollectFromAccountService mrtmAccountTemplateDataCollectFromAccountService;
 
 	@Test
-	void create() throws InterruptedException, ExecutionException {
+	void create() {
 		Long accountId = 1L;
 		int nextConsolidationNumber = 2;
 		LocalDateTime now = LocalDateTime.now();

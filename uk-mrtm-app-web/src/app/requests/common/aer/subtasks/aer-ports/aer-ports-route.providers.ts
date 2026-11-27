@@ -6,7 +6,7 @@ import {
   AER_RELATED_SHIP_SELECTOR,
   AER_SUBTASK,
   AER_SUBTASK_LIST_MAP,
-} from '@requests/common/aer/aer.consts';
+} from '@requests/common/aer/aer.constants';
 import {
   AER_DIRECT_EMISSIONS_SELECTOR,
   AER_EMISSIONS_CALCULATIONS_SELECTOR,
@@ -16,7 +16,7 @@ import {
   AER_SELECT_SHIPS_ITEMS_SELECTOR,
 } from '@requests/common/aer/components';
 import { AER_PORTS_SUB_TASK, AerPortsWizardStep } from '@requests/common/aer/subtasks/aer-ports/aer-ports.helpers';
-import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports/aer-ports-subtask-list.map';
+import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports/aer-ports.subtask-map';
 
 export const aerPortsRouteProviders: Array<Provider> = [
   { provide: AER_OBJECT_ROUTE_KEY, useValue: 'portId' },

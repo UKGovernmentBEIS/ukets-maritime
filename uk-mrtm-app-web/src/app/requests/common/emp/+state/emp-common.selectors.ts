@@ -28,7 +28,7 @@ import {
 
 import { EMISSIONS_SUB_TASK } from '@requests/common/components/emissions/emissions.helpers';
 import { EmpCommonTaskPayload } from '@requests/common/emp/emp.types';
-import { EMP_SUBTASKS } from '@requests/common/emp/emp-subtasks.constant';
+import { EMP_SUBTASKS } from '@requests/common/emp/emp-subtasks.constants';
 import { empTaskSectionsCompletedDefaultStatusMap } from '@requests/common/emp/utils';
 import { TaskItemStatus } from '@requests/common/task-item-status';
 import { monitoringMethodMap } from '@shared/constants';
@@ -296,6 +296,10 @@ export const selectMandateRegisteredOwnersList: StateSelector<
       if (!sourceShip || sourceShip?.status !== TaskItemStatus.COMPLETED) {
         needsReview = true;
         continue;
+      }
+
+      if (sourceShip?.details?.name !== roShip.name) {
+        needsReview = true;
       }
 
       ships.push(roShip);

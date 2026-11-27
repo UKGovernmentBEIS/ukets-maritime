@@ -12,7 +12,7 @@ import { IMPORT_DATA_WIZARD_STEP } from '@api-data-management/api-data-managemen
 import { IMPORT_DATA_FORM_PROVIDER } from '@api-data-management/import-data';
 import { ImportDataStore } from '@api-data-management/import-data/+state/import-data.store';
 import { SELECTED_ACCOUNTS_COLUMNS } from '@api-data-management/import-data/import-data-select-operator-account-form/import-data-select-operator-account-form.constants';
-import { provideImportDataSelectOperatorAccountFormProvider } from '@api-data-management/import-data/import-data-select-operator-account-form/import-data-select-operator-account-form.provider';
+import { importDataSelectOperatorAccountFormProvider } from '@api-data-management/import-data/import-data-select-operator-account-form/import-data-select-operator-account-form.form-provider';
 import { MultiSelectTableComponent, WizardStepComponent } from '@shared/components';
 import { isNil } from '@shared/utils';
 
@@ -20,7 +20,7 @@ import { isNil } from '@shared/utils';
   selector: 'mrtm-import-data-select-operator-account',
   imports: [WizardStepComponent, RouterLink, LinkDirective, MultiSelectTableComponent],
   templateUrl: './import-data-select-operator-account-form.component.html',
-  providers: [provideImportDataSelectOperatorAccountFormProvider],
+  providers: [importDataSelectOperatorAccountFormProvider],
 })
 export class ImportDataSelectOperatorAccountFormComponent {
   private readonly router = inject(Router);

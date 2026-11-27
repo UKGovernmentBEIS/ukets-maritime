@@ -46,11 +46,12 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Stream;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(MockitoExtension.class)
 class AerAggregatedDataEmissionsCalculatorTest {
-    private final String IMO_NUMBER = "1234567";
+    private static final String IMO_NUMBER = "1234567";
 
     @InjectMocks
     private AerAggregatedDataEmissionsCalculator calculator;
@@ -108,6 +109,61 @@ class AerAggregatedDataEmissionsCalculatorTest {
         calculator.calculateEmissions(aer);
 
         assertEquals(expectedAer, aer);
+    }
+
+    @Test
+    void calculateEmissions_whenAerNull_doesNothing() {
+        assertDoesNotThrow(() -> calculator.calculateEmissions(null));
+    }
+
+    @Test
+    void calculateEmissions_whenEmissionsNull_doesNothing() {
+        Aer aer = Aer.builder()
+            .aggregatedData(AerAggregatedData.builder().build())
+            .build();
+
+        calculator.calculateEmissions(aer);
+
+        assertEquals(Aer.builder().aggregatedData(AerAggregatedData.builder().build()).build(), aer);
+    }
+
+    @Test
+    void calculateEmissions_whenAggregatedDataNull_doesNothing() {
+        Aer aer = Aer.builder()
+            .emissions(AerEmissions.builder().build())
+            .build();
+
+        calculator.calculateEmissions(aer);
+
+        assertEquals(Aer.builder().emissions(AerEmissions.builder().build()).build(), aer);
+    }
+
+    @Test
+    void calculateEmissions_whenShipImoNotMatched_skipsProcessing() {
+        AerShipAggregatedData shipAggregatedData = AerShipAggregatedData.builder()
+            .imoNumber("9999999")
+            .isFromFetch(false)
+            .emissionsWithinUKPorts(AerPortEmissionsMeasurement.builder()
+                .co2(BigDecimal.ONE).ch4(BigDecimal.ONE).n2o(BigDecimal.ONE).build())
+            .emissionsBetweenUKPorts(AerPortEmissionsMeasurement.builder()
+                .co2(BigDecimal.ONE).ch4(BigDecimal.ONE).n2o(BigDecimal.ONE).build())
+            .emissionsBetweenUKAndNIVoyages(AerPortEmissionsMeasurement.builder()
+                .co2(BigDecimal.ONE).ch4(BigDecimal.ONE).n2o(BigDecimal.ONE).build())
+            .build();
+
+        Aer aer = Aer.builder()
+            .emissions(AerEmissions.builder()
+                .ships(Set.of(AerShipEmissions.builder()
+                    .details(AerShipDetails.builder().imoNumber(IMO_NUMBER).build())
+                    .build()))
+                .build())
+            .aggregatedData(AerAggregatedData.builder().emissions(Set.of(shipAggregatedData)).build())
+            .build();
+
+        calculator.calculateEmissions(aer);
+
+        assertEquals(null, shipAggregatedData.getTotalEmissionsFromVoyagesAndPorts());
+        assertEquals(null, shipAggregatedData.getSurrenderEmissions());
     }
 
     @ParameterizedTest

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { managementProceduresMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { managementProceduresMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { canActivateManagementProceduresSummary } from '@requests/tasks/emp-review/subtasks/management-procedures';
 
 export const MANAGEMENT_PROCEDURES_ROUTES: Routes = [

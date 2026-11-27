@@ -1,5 +1,6 @@
 import { ActivatedRouteSnapshot, Routes } from '@angular/router';
 
+import { aerEmissionsMap, aerEmissionsShipMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import {
   canActivateAerEmissionsShipEdit,
   canActivateAerEmissionsShipSummary,
@@ -7,7 +8,6 @@ import {
 } from '@requests/common/aer/subtasks/aer-emissions/aer-emissions.guard';
 import { AerEmissionsWizardStep } from '@requests/common/aer/subtasks/aer-emissions/aer-emissions.helpers';
 import { aerEmissionsBacklinkResolver } from '@requests/common/aer/subtasks/aer-emissions/aer-emissions-backlink.resolver';
-import { aerEmissionsMap, aerEmissionsShipMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
 import { emissionsShipSubtaskMap } from '@requests/common/components/emissions';
 import { deleteShipsGuard } from '@requests/common/components/emissions/delete-ships/';
 import { backlinkResolver } from '@requests/common/task-navigation';

@@ -3,7 +3,7 @@ import { RelatedActionsMap } from '@netz/common/components';
 import {
   AER_VERIFICATION_RETURN_TO_OPERATOR_ROUTE,
   AER_VERIFICATION_SUBMIT_ROUTE_PREFIX,
-} from '@requests/common/aer/aer.consts';
+} from '@requests/common/aer/aer.constants';
 import { isCancelActionAvailable } from '@requests/common/is-cancel-action-available';
 import { NON_COMPLIANCE_AMEND_DETAILS_ROUTE_PREFIX } from '@requests/common/non-compliance/non-compliance-amend-details';
 import { NON_COMPLIANCE_CLOSE_ROUTE_PREFIX } from '@requests/common/non-compliance/non-compliance-close';

@@ -1,4 +1,4 @@
-export * from './aer-additional-documents-subtasks-list.map';
+export * from './aer-additional-documents.subtask-map';
 export * from './aer-additional-documents-upload';
 export * from './aer-additional-documents-summary';
 export * from './aer-additional-documents.guard';

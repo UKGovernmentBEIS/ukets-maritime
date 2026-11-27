@@ -1,12 +1,12 @@
 import { Routes } from '@angular/router';
 
+import { respondToFollowUpMap } from '@requests/tasks/notification-follow-up/subtasks/follow-up.subtask-map';
 import {
   canActivateFollowUpResponseStep,
   canActivateFollowUpResponseSummary,
 } from '@requests/tasks/notification-follow-up/subtasks/follow-up-response/follow-up-response.guard';
 import { FollowUpResponseWizardStep } from '@requests/tasks/notification-follow-up/subtasks/follow-up-response/follow-up-response.helper';
 import { followUpResponseBacklinkResolver } from '@requests/tasks/notification-follow-up/subtasks/follow-up-response/follow-up-response-backlink.resolver';
-import { respondToFollowUpMap } from '@requests/tasks/notification-follow-up/subtasks/subtask-list.map';
 
 export const FOLLOW_UP_RESPONSE_ROUTES: Routes = [
   {

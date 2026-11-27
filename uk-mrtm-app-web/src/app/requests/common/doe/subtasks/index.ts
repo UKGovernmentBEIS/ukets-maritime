@@ -1,2 +1,2 @@
 export * from './subtask.helpers';
-export * from './subtask-list.map';
+export * from './doe.subtask-map';

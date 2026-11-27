@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 
+import { mandateMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   MANDATE_REGISTERED_OWNER_FORM_MODE,
   MANDATE_REGISTERED_OWNER_PARAM,
@@ -11,7 +12,6 @@ import {
   canActivateMandateSummary,
   canActivateRegisteredOwners,
 } from '@requests/common/emp/subtasks/mandate/mandate.guard';
-import { mandateMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { backlinkResolver } from '@requests/common/task-navigation';
 
 export const MANDATE_ROUTES: Routes = [

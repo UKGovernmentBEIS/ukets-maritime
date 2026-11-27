@@ -6,7 +6,6 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
-import uk.gov.mrtm.api.account.domain.MrtmAccountStatus;
 import uk.gov.netz.api.mireport.system.outstandingrequesttasks.OutstandingRequestTask;
 
 import java.time.LocalDate;

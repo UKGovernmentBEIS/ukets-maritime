@@ -24,7 +24,7 @@ import {
   provideAerAggregatedDataShipSummaryPayloadMutator,
 } from '@requests/common/aer/subtasks/aer-aggregated-data';
 import {
-  AerBasicShipDetailPayloadMutator,
+  AerBasicShipDetailsPayloadMutator,
   AerDeleteShipsPayloadMutator,
   AerDerogationsPayloadMutator,
   AerEmissionsFlowManager,
@@ -33,8 +33,8 @@ import {
   AerEmissionsSummarySideEffect,
   AerEmissionsWizardStep,
   AerFetchShipsFromEmpSideEffect,
-  AerFuelsAndEmissionFactorsFormPayloadMutator,
-  AerFuelsAndEmissionFactorsListPayloadMutator,
+  AerFuelsAndEmissionsFactorsFormPayloadMutator,
+  AerFuelsAndEmissionsFactorsListPayloadMutator,
   AerShipSummaryPayloadMutator,
   AerUncertaintyLevelPayloadMutator,
   AerUploadShipsPayloadMutator,
@@ -127,9 +127,9 @@ export function provideAerSubmitPayloadMutators(): EnvironmentProviders {
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: MonitoringPlanChangesFormPayloadMutator },
 
     // Emissions (Ships)
-    { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerBasicShipDetailPayloadMutator },
-    { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerFuelsAndEmissionFactorsListPayloadMutator },
-    { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerFuelsAndEmissionFactorsFormPayloadMutator },
+    { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerBasicShipDetailsPayloadMutator },
+    { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerFuelsAndEmissionsFactorsListPayloadMutator },
+    { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerFuelsAndEmissionsFactorsFormPayloadMutator },
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerEmissionSourcesAndFuelTypesUsedListPayloadMutator },
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerEmissionSourcesAndFuelTypesUsedFormPayloadMutator },
     { provide: PAYLOAD_MUTATORS, multi: true, useClass: AerDerogationsPayloadMutator },

@@ -11,12 +11,12 @@ import { TaskService } from '@netz/common/forms';
 import { RadioComponent, RadioOptionComponent } from '@netz/govuk-components';
 
 import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
-import { aerEmissionsShipMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
+import { aerEmissionsShipMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import {
   AER_REDUCTION_CLAIM_SUB_TASK,
   ReductionClaimWizardStep,
 } from '@requests/common/aer/subtasks/reduction-claim/reduction-claim.helpers';
-import { reductionClaimMap } from '@requests/common/aer/subtasks/reduction-claim/reduction-claim.map';
+import { reductionClaimMap } from '@requests/common/aer/subtasks/reduction-claim/reduction-claim.subtask-map';
 import { reductionClaimExistFormProvider } from '@requests/common/aer/subtasks/reduction-claim/reduction-claim-exist/reduction-claim-exist.form-provider';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { WizardStepComponent } from '@shared/components';

@@ -5,7 +5,7 @@ import { AuthStore } from '@netz/common/auth';
 import { RequestActionStore } from '@netz/common/store';
 import { ActivatedRouteStub, BasePage } from '@netz/common/testing';
 
-import { emissionSourcesMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { emissionSourcesMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { mockSubmittedStateBuild } from '@requests/common/emp/testing/emp-action-data.mock';
 import { mockEmpEmissionSources } from '@requests/common/emp/testing/emp-data.mock';
 import { taskProviders } from '@requests/common/task.providers';

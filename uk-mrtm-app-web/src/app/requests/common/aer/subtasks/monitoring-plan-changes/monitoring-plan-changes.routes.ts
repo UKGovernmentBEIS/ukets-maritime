@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { monitoringPlanChangesMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
+import { monitoringPlanChangesMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import {
   canActivateMonitoringPlanChangesForm,
   canActivateMonitoringPlanChangesSummary,

@@ -160,10 +160,7 @@ export class CustomReportsPreviewComponent {
       });
   }
 
-  protected toggleFavourites(event: MouseEvent, favourite: boolean) {
-    event.stopPropagation();
-    event.preventDefault();
-
+  protected toggleFavourites(favourite: boolean) {
     const id = Number(this.id());
 
     (favourite

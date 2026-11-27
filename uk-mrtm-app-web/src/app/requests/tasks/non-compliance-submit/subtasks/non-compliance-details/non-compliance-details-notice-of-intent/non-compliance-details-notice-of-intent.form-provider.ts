@@ -8,7 +8,7 @@ import { NonComplianceSubmitTaskPayload } from '@requests/common/non-compliance'
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { nonComplianceSubmitQuery } from '@requests/tasks/non-compliance-submit/+state';
 
-export const nonComplianceDetailsNoticeOfIntentProvider: Provider = {
+export const nonComplianceDetailsNoticeOfIntentFormProvider: Provider = {
   provide: TASK_FORM,
   deps: [FormBuilder, RequestTaskStore],
   useFactory: (formBuilder: FormBuilder, store: RequestTaskStore) => {

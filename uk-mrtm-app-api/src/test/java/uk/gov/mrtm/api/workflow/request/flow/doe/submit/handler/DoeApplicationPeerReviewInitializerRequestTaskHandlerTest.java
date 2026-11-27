@@ -47,7 +47,6 @@ class DoeApplicationPeerReviewInitializerRequestTaskHandlerTest {
         RequestTaskPayload result = cut.initializePayload(request);
 
         assertThat(result.getPayloadType()).isEqualTo(MrtmRequestTaskPayloadType.DOE_APPLICATION_PEER_REVIEW_PAYLOAD);
-        assertThat(result).isInstanceOf(DoeApplicationSubmitRequestTaskPayload.class);
         assertThat(result).isEqualTo(DoeApplicationSubmitRequestTaskPayload.builder()
             .payloadType(MrtmRequestTaskPayloadType.DOE_APPLICATION_PEER_REVIEW_PAYLOAD).doe(doe).build());
     }

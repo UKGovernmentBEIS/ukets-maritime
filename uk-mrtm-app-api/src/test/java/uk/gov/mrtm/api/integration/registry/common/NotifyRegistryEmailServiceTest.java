@@ -65,7 +65,6 @@ class NotifyRegistryEmailServiceTest {
     @Test
     void notifyRegulator_when_account_is_null() {
         String emitterId = "emitterId";
-        String correlationId = "correlationId";
         List<IntegrationEventErrorDetails> errorsForMail = List.of(mock(IntegrationEventErrorDetails.class));
         String recipient = "recipient";
         boolean isFordway = true;

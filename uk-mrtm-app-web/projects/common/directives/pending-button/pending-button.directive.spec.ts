@@ -44,6 +44,10 @@ describe('PendingButtonDirective', () => {
     directive = fixture.debugElement.query(By.directive(PendingButtonDirective)).componentInstance;
   });
 
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('should create an instance', () => {
     expect(directive).toBeTruthy();
   });
@@ -59,6 +63,5 @@ describe('PendingButtonDirective', () => {
     vi.advanceTimersByTime(500);
     fixture.detectChanges();
     expect(page.button.disabled).toBeFalsy();
-    vi.useFakeTimers();
   });
 });

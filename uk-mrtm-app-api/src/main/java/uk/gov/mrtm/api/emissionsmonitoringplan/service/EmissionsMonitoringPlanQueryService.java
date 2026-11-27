@@ -100,7 +100,7 @@ public class EmissionsMonitoringPlanQueryService implements EmpAuthorityInfoProv
 
     @Transactional(readOnly = true)
     public EmissionsMonitoringPlan getLastestEmissionsMonitoringPlan(Long accountId) {
-        Optional<EmissionsMonitoringPlanDTO> empOptional = getEmissionsMonitoringPlanDTOByAccountId(accountId);
+        Optional<EmissionsMonitoringPlanDTO> empOptional = this.getEmissionsMonitoringPlanDTOByAccountId(accountId);
 
         return empOptional.isPresent()
             ? empOptional.get().getEmpContainer().getEmissionsMonitoringPlan()

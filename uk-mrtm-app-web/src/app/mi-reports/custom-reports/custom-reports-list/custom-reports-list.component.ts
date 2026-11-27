@@ -22,7 +22,7 @@ import {
 
 import { MI_CUSTOM_REPORTS_FORM } from '@mi-reports/custom-reports/custom-reports.constants';
 import { CUSTOM_REPORTS_LIST_COLUMNS } from '@mi-reports/custom-reports/custom-reports-list/custom-reports-list.constants';
-import { provideCustomReportsListFiltersForm } from '@mi-reports/custom-reports/custom-reports-list/custom-reports-list.provider';
+import { customReportsListFiltersFormProvider } from '@mi-reports/custom-reports/custom-reports-list/custom-reports-list.form-provider';
 
 @Component({
   selector: 'mrtm-custom-reports-list',
@@ -40,7 +40,7 @@ import { provideCustomReportsListFiltersForm } from '@mi-reports/custom-reports/
   ],
   templateUrl: './custom-reports-list.component.html',
   styleUrl: './custom-reports-list.component.scss',
-  providers: [provideCustomReportsListFiltersForm],
+  providers: [customReportsListFiltersFormProvider],
 })
 export class CustomReportsListComponent {
   private readonly activatedRoute = inject(ActivatedRoute);

@@ -38,7 +38,7 @@ class SiteVisitDocumentTemplateWorkflowParamsProviderTest {
             .build();
 
         Map<String, Object> params = provider.constructParams(payload);
-        assertThat(params.size()).isEqualTo(1);
+        assertThat(params).hasSize(1);
         assertThat(params).containsEntry("officialNotice", officialNotice);
     }
 }

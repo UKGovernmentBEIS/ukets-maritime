@@ -12,9 +12,9 @@ import {
   SummaryListRowValueDirective,
 } from '@netz/govuk-components';
 
-import { AER_ACCREDITATION_REFERENCE_DOCUMENT_TYPES } from '@requests/common/aer/aer.consts';
+import { AER_ACCREDITATION_REFERENCE_DOCUMENT_TYPES } from '@requests/common/aer/aer.constants';
 import { MaterialityLevelStep } from '@requests/common/aer/subtasks/materiality-level/materiality-level.helpers';
-import { materialityLevelMap } from '@requests/common/aer/subtasks/materiality-level/materiality-level-subtask-list.map';
+import { materialityLevelMap } from '@requests/common/aer/subtasks/materiality-level/materiality-level.subtask-map';
 import { NotProvidedDirective } from '@shared/directives';
 import { AccreditationReferenceDocumentTypesPipe } from '@shared/pipes';
 

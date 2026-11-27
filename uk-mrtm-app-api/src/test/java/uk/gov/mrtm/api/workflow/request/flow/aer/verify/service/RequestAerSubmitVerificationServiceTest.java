@@ -33,7 +33,7 @@ import uk.gov.netz.api.workflow.request.core.domain.RequestTask;
 import uk.gov.netz.api.workflow.request.core.service.RequestService;
 
 import java.math.BigDecimal;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
@@ -134,7 +134,7 @@ class RequestAerSubmitVerificationServiceTest {
     }
 
     public static Stream<Arguments> submitVerificationReportScenarios() {
-        Map<AerReviewGroup, AerReviewDecision> aerReviewGroups = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> aerReviewGroups = new EnumMap<>(AerReviewGroup.class);
         aerReviewGroups.put(AerReviewGroup.VERIFIER_DETAILS, AerDataReviewDecision.builder().build());
         aerReviewGroups.put(AerReviewGroup.OPINION_STATEMENT, AerDataReviewDecision.builder().build());
         aerReviewGroups.put(AerReviewGroup.ETS_COMPLIANCE_RULES, AerDataReviewDecision.builder().build());

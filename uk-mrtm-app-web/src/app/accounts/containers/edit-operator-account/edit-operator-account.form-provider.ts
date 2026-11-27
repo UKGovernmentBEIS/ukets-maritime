@@ -1,14 +1,13 @@
 import { InjectionToken, Provider } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 
 import { MrtmAccountUpdateDTO } from '@mrtm/api';
 
+import { ConfigStore, selectConfigProperty } from '@netz/common/config';
 import { GovukValidators } from '@netz/govuk-components';
 
 import { commencementDateValidator } from '@accounts/components/operator-account-form';
 import { OperatorAccountsStore } from '@accounts/store';
-import { ConfigService } from '@core/config';
 import { getLocationStateFormGroup } from '@shared/components';
 import { isNil } from '@shared/utils';
 
@@ -16,11 +15,11 @@ export const EDIT_OPERATOR_ACCOUNT_FORM: InjectionToken<string> = new InjectionT
 
 export const editOperatorAccountFormProvider: Provider = {
   provide: EDIT_OPERATOR_ACCOUNT_FORM,
-  deps: [FormBuilder, OperatorAccountsStore, ConfigService],
+  deps: [FormBuilder, OperatorAccountsStore, ConfigStore],
   useFactory: (
     formBuilder: FormBuilder,
     store: OperatorAccountsStore,
-    configService: ConfigService,
+    configStore: ConfigStore,
   ): FormGroup<Record<keyof MrtmAccountUpdateDTO, FormControl>> => {
     const currentOperatorAccount = store.getState().currentAccount?.account;
     const firstMaritimeActivityDateValue = !isNil(currentOperatorAccount?.firstMaritimeActivityDate)
@@ -40,7 +39,7 @@ export const editOperatorAccountFormProvider: Provider = {
           validators: [
             GovukValidators.required('Enter the first year of reporting obligation'),
             commencementDateValidator(
-              toSignal(configService.getConfigProperty('minYearOfFirstMrtmActivity'))(),
+              configStore.select(selectConfigProperty('minYearOfFirstMrtmActivity'))(),
               firstMaritimeActivityDateValue,
             ),
           ],

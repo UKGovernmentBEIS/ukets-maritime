@@ -151,6 +151,57 @@ class NullLeafFieldPathResolverTest {
         assertThat(resolved).isEqualTo(COMPANY_NATURE_FIELD);
     }
 
+    @Test
+    void resolve_withoutBrackets_returnsFieldUnchanged() {
+        ExternalEmissionsMonitoringPlan plan = planWithShips(shipWithCompanyNature(null));
+        BeanPropertyBindingResult bindingResult = new BeanPropertyBindingResult(plan, "externalEmissionsMonitoringPlan");
+
+        FieldError noBrackets = new FieldError(
+            "externalEmissionsMonitoringPlan", "shipParticulars.shipDetails.companyNature", null, false,
+            new String[] {"NotNull"}, null, "msg");
+        assertThat(NullLeafFieldPathResolver.resolve(noBrackets, bindingResult, new HashMap<>()))
+            .isEqualTo("shipParticulars.shipDetails.companyNature");
+    }
+
+    @Test
+    void resolve_pathEndingWithIndexedCollection_fallsBack() {
+        FieldError fieldError = new FieldError(
+            "externalEmissionsMonitoringPlan",
+            "shipParticulars[]",
+            null,
+            false,
+            new String[] {"NotNull.externalEmissionsMonitoringPlan.shipParticulars"},
+            null,
+            "must not be null");
+
+        String resolved = NullLeafFieldPathResolver.resolve(
+            fieldError,
+            new BeanPropertyBindingResult(planWithShips(shipWithCompanyNature(null)), "externalEmissionsMonitoringPlan"),
+            new HashMap<>());
+
+        assertThat(resolved).isEqualTo("shipParticulars[]");
+    }
+
+    @Test
+    void resolve_notNullDetectedViaCodesContainingNotNull() {
+        ExternalEmissionsMonitoringPlan plan = planWithShips(shipWithCompanyNature(null));
+        FieldError fieldError = new FieldError(
+            "externalEmissionsMonitoringPlan",
+            COMPANY_NATURE_FIELD,
+            null,
+            false,
+            new String[] {"jakarta.validation.constraints.NotNull.message"},
+            null,
+            "must not be null");
+
+        String resolved = NullLeafFieldPathResolver.resolve(
+            fieldError,
+            new BeanPropertyBindingResult(plan, "externalEmissionsMonitoringPlan"),
+            new HashMap<>());
+
+        assertThat(resolved).isEqualTo("shipParticulars[0].shipDetails.companyNature");
+    }
+
     private static List<String> segmentLabels(List<NullLeafFieldPathResolver.PathSegment> segments) {
         return segments.stream()
             .map(segment -> segment instanceof NullLeafFieldPathResolver.Property property

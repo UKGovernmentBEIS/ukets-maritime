@@ -7,7 +7,7 @@ import { RegulatorCurrentUserDTO } from '@mrtm/api';
 import { AuthStore, selectUser } from '@netz/common/auth';
 
 import { batchVariationsQuery, BatchVariationStore } from '@batch-variations/+state';
-import { PAGE_SIZE } from '@batch-variations/batch-variations.consts';
+import { PAGE_SIZE } from '@batch-variations/batch-variations.constants';
 import { BatchVariationState } from '@batch-variations/batch-variations.types';
 import { BatchVariationsApiService } from '@batch-variations/services/batch-variations-api.service';
 

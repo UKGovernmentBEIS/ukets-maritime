@@ -4,10 +4,10 @@ import { PAYLOAD_MUTATORS, SIDE_EFFECTS, TaskApiService, TaskService, WIZARD_FLO
 
 import { FollowUpAmendApiService, FollowUpAmendService } from '@requests/tasks/notification-follow-up-amend/services';
 import { AmendsDetailsFlowManager } from '@requests/tasks/notification-follow-up-amend/subtasks/amends-details/amends-details.flow-manager';
-import { AmendsDetailsSideEffect } from '@requests/tasks/notification-follow-up-amend/subtasks/amends-details/amends-details-side-effect';
+import { AmendsDetailsSideEffect } from '@requests/tasks/notification-follow-up-amend/subtasks/amends-details/amends-details.side-effect';
 import { ResponseFlowManager } from '@requests/tasks/notification-follow-up-amend/subtasks/follow-up-response/response.flow-manager';
 import { ResponsePayloadMutator } from '@requests/tasks/notification-follow-up-amend/subtasks/follow-up-response/response/response.payload-mutator';
-import { ResponseSummarySideEffect } from '@requests/tasks/notification-follow-up-amend/subtasks/follow-up-response/response-summary/response-summary-side-effect';
+import { ResponseSummarySideEffect } from '@requests/tasks/notification-follow-up-amend/subtasks/follow-up-response/response-summary/response-summary.side-effect';
 
 export function provideFollowUpAmendPayloadMutators(): EnvironmentProviders {
   return makeEnvironmentProviders([{ provide: PAYLOAD_MUTATORS, multi: true, useClass: ResponsePayloadMutator }]);

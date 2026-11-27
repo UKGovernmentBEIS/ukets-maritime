@@ -17,14 +17,20 @@ import { initialState } from '@service-access/site-contacts/+store';
 export interface SiteContactsContact {
   accountId?: number;
   accountName?: string;
+  imoNumber?: string;
+  accountStatus?: 'NEW' | 'LIVE' | 'CLOSED' | 'WITHDRAWN';
   userId?: string;
-  type?: string;
 }
 
 export interface SiteContactsPage {
   contacts?: SiteContactsContact[];
   editable?: boolean;
   totalItems?: number;
+}
+
+export interface SiteContactsSearchCriteria {
+  businessId?: string;
+  userId?: string;
 }
 
 export interface SiteContactsAssignee {
@@ -43,15 +49,23 @@ export interface SiteContactsAssignee {
 export interface SiteContactsAdapter {
   readonly columns: GovukTableColumn[];
   readonly pageSize: number;
-  readonly showFilter: boolean;
-  /** Overrides the contact's own account type when set. */
-  readonly accountType?: string;
   readonly saveErrorCodes: ErrorCodes[];
-  loadContacts(page: number, pageSize: number, businessId: string | null): Observable<SiteContactsPage>;
+  loadContacts(
+    page: number,
+    pageSize: number,
+    searchCriteria: SiteContactsSearchCriteria,
+  ): Observable<SiteContactsPage>;
   loadAssignees(): Observable<SiteContactsAssignee[]>;
   saveContacts(siteContacts: { accountId: number; userId: string }[]): Observable<unknown>;
   successMessages(updatedAccountNames: string[]): string[];
 }
+
+const SITE_CONTACTS_COLUMNS: GovukTableColumn[] = [
+  { field: 'accountName', header: 'Operator name', isHeader: true, widthClass: 'app-column-width-30-per' },
+  { field: 'imoNumber', header: 'IMO number' },
+  { field: 'accountStatus', header: 'Account status' },
+  { field: 'user', header: 'Assigned to' },
+];
 
 export const SITE_CONTACTS_ADAPTER = new InjectionToken<SiteContactsAdapter>('Site contacts adapter');
 
@@ -60,18 +74,16 @@ export class RegulatorSiteContactsAdapter implements SiteContactsAdapter {
   private readonly siteContactsService = inject(CaSiteContactsService);
   private readonly regulatorAuthoritiesService = inject(RegulatorAuthoritiesService);
 
-  readonly columns: GovukTableColumn[] = [
-    { field: 'accountName', header: 'Permit holding account', isHeader: true },
-    { field: 'type', header: 'Type' },
-    { field: 'user', header: 'Assigned to' },
-  ];
+  readonly columns = SITE_CONTACTS_COLUMNS;
   readonly pageSize = initialState.paging.pageSize;
-  readonly showFilter = true;
-  readonly accountType = 'Maritime';
   readonly saveErrorCodes = [ErrorCodes.AUTHORITY1003, ErrorCodes.ACCOUNT1004];
 
-  loadContacts(page: number, pageSize: number, businessId: string | null): Observable<SiteContactsPage> {
-    return this.siteContactsService.getCaSiteContacts(page, pageSize, businessId ? { businessId } : {});
+  loadContacts(
+    page: number,
+    pageSize: number,
+    searchCriteria: SiteContactsSearchCriteria,
+  ): Observable<SiteContactsPage> {
+    return this.siteContactsService.getCaSiteContacts(page, pageSize, searchCriteria);
   }
 
   loadAssignees(): Observable<SiteContactsAssignee[]> {
@@ -92,13 +104,8 @@ export class VerifierSiteContactsAdapter implements SiteContactsAdapter {
   private readonly siteContactsService = inject(VBSiteContactsService);
   private readonly verifierAuthoritiesService = inject(VerifierAuthoritiesService);
 
-  readonly columns: GovukTableColumn[] = [
-    { field: 'accountName', header: 'Operator name', isHeader: true },
-    { field: 'type', header: 'Type' },
-    { field: 'user', header: 'Assigned to' },
-  ];
+  readonly columns = SITE_CONTACTS_COLUMNS;
   readonly pageSize = 50;
-  readonly showFilter = false;
   readonly saveErrorCodes = [
     ErrorCodes.AUTHORITY1003,
     ErrorCodes.ACCOUNT1004,
@@ -106,8 +113,12 @@ export class VerifierSiteContactsAdapter implements SiteContactsAdapter {
     ErrorCodes.AUTHORITY1006,
   ];
 
-  loadContacts(page: number, pageSize: number): Observable<SiteContactsPage> {
-    return this.siteContactsService.getVbSiteContacts(page, pageSize);
+  loadContacts(
+    page: number,
+    pageSize: number,
+    searchCriteria: SiteContactsSearchCriteria,
+  ): Observable<SiteContactsPage> {
+    return this.siteContactsService.getVbSiteContacts(page, pageSize, searchCriteria);
   }
 
   loadAssignees(): Observable<SiteContactsAssignee[]> {

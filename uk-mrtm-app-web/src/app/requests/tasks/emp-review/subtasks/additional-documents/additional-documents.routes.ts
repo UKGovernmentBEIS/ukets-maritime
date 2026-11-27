@@ -5,7 +5,7 @@ import {
   canActivateAdditionalDocumentsDecision,
   canActivateAdditionalDocumentsStep,
 } from '@requests/common/emp/subtasks/additional-documents';
-import { additionalDocumentsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { additionalDocumentsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { AdditionalDocumentsWizardStep } from '@requests/common/utils/additional-documents';
 import { canActivateAdditionalDocumentsSummary } from '@requests/tasks/emp-review/subtasks/additional-documents';
 

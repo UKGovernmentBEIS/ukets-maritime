@@ -64,7 +64,7 @@ class EmpOfficialNoticeSendServiceTest {
 
         service.sendOfficialNotice(attachedFiles, linkedFiles, testData.request(), cc, bcc, template);
 
-        ArgumentCaptor<EmailData<EmailNotificationTemplateData>> captured = ArgumentCaptor.forClass(EmailData.class);;
+        ArgumentCaptor<EmailData<EmailNotificationTemplateData>> captured = ArgumentCaptor.forClass(EmailData.class);
         verify(notificationEmailService).notifyRecipients(captured.capture(), eq(List.of(testData.primaryContact().getEmail())),
             eq(expectedCc), eq(bcc));
         EmailData<EmailNotificationTemplateData> email = captured.getValue();

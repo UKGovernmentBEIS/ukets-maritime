@@ -8,8 +8,8 @@ import { RequestTaskStore } from '@netz/common/store';
 import { BasePage, MockType } from '@netz/common/testing';
 
 import { TaskItemStatus } from '@requests/common';
+import { aerEmissionsMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import { AerFetchShipsFromEmpComponent } from '@requests/common/aer/subtasks/aer-emissions/aer-fetch-ships-from-emp/aer-fetch-ships-from-emp.component';
-import { aerEmissionsMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
 import { aerEmissionsMock, mockAerStateBuild } from '@requests/common/aer/testing';
 import { taskProviders } from '@requests/common/task.providers';
 

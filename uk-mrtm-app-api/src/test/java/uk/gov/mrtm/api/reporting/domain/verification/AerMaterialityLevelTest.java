@@ -37,7 +37,7 @@ class AerMaterialityLevelTest {
         Set<ConstraintViolation<AerMaterialityLevel>> violations =
             validator.validate(aerMaterialityLevel);
 
-        assertThat(violations.size()).isZero();
+        assertThat(violations).isEmpty();
     }
 
 
@@ -53,7 +53,7 @@ class AerMaterialityLevelTest {
         Set<ConstraintViolation<AerMaterialityLevel>> violations =
             validator.validate(aerMaterialityLevel);
 
-        assertThat(violations.size()).isEqualTo(1);
+        assertThat(violations).hasSize(1);
         Assertions.assertThat(violations).allMatch(violation ->
             "{aerVerificationData.materialityLevel.otherReference}".equals(violation.getMessage()));
     }
@@ -69,6 +69,6 @@ class AerMaterialityLevelTest {
         Set<ConstraintViolation<AerMaterialityLevel>> violations =
             validator.validate(aerMaterialityLevel);
 
-        assertThat(violations.size()).isZero();
+        assertThat(violations).isEmpty();
     }
 }

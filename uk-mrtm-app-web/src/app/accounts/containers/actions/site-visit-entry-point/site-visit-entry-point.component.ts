@@ -14,7 +14,7 @@ import { LinkDirective, RadioComponent, RadioOptionComponent } from '@netz/govuk
 import {
   SITE_VISIT_ENTRY_POINT_FORM,
   siteVisitEntryPointFormProvider,
-} from '@accounts/containers/actions/site-visit-entry-point/site-visit-entry-point-form.provider';
+} from '@accounts/containers/actions/site-visit-entry-point/site-visit-entry-point-form.form-provider';
 import { WizardStepComponent } from '@shared/components';
 import { requestTypesWhitelistForItemLinkPipe } from '@shared/constants';
 

@@ -41,7 +41,7 @@ class EmpReissueDoReissueHandlerTest {
     }
     
     @Test
-    void execute_error_occurred() throws Exception {
+    void execute_error_occurred() {
         String requestId = "1";
         when(execution.getVariable(BpmnProcessConstants.REQUEST_ID)).thenReturn(requestId);
         doThrow(BusinessException.class).when(service).doReissue(requestId);

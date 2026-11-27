@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { AER_SUBTASK_NEW_ENTRY_FLOW } from '@requests/common/aer/aer.consts';
+import { AER_SUBTASK_NEW_ENTRY_FLOW } from '@requests/common/aer/aer.constants';
 import {
   canActivateAggregatedDataEdit,
   canActivateAggregatedDataListSummary,
@@ -10,9 +10,9 @@ import {
   AER_AGGREGATED_DATA_PARAM,
   AerAggregatedDataWizardStep,
 } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data.helpers';
+import { aerAggregatedDataSubtasksListMap } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data.subtask-map';
 import { aerAggregatedDataBacklinkResolver } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data-backlink.resolver';
-import { aerAggregatedDataSubtasksListMap } from '@requests/common/aer/subtasks/aer-aggregated-data/aer-aggregated-data-subtasks-list.map';
-import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports/aer-ports-subtask-list.map';
+import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports/aer-ports.subtask-map';
 
 export const AER_AGGREGATED_DATA_ROUTES: Routes = [
   {

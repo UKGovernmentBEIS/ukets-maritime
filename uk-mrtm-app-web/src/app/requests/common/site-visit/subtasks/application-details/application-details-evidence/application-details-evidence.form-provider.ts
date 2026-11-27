@@ -13,7 +13,7 @@ import { TASK_FORM } from '@requests/common/task-form.token';
 import { taskActionTypeToUploadSectionTaskActionTypeMap } from '@shared/constants/upload-attachment-request-task-action-type.map';
 import { RequestTaskFileService } from '@shared/services';
 
-export const provideEvidenceRequestTypeForm: Provider = {
+export const evidenceRequestTypeFormProvider: Provider = {
   provide: TASK_FORM,
   deps: [FormBuilder, RequestTaskStore, RequestTaskFileService],
   useFactory: (

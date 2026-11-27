@@ -15,11 +15,11 @@ import {
 } from '@netz/govuk-components';
 
 import { empCommonQuery } from '@requests/common/emp/+state';
-import { RfiWizardSteps } from '@requests/common/emp/request-for-information/request-for-information.consts';
+import { RfiWizardSteps } from '@requests/common/emp/request-for-information/request-for-information.constants';
 import {
   addQuestion,
   requestForInformationFormProvider,
-} from '@requests/common/emp/request-for-information/request-for-information-form/request-for-information-form.provider';
+} from '@requests/common/emp/request-for-information/request-for-information-form/request-for-information-form.form-provider';
 import {
   RequestForInformationApiService,
   RequestForInformationStore,

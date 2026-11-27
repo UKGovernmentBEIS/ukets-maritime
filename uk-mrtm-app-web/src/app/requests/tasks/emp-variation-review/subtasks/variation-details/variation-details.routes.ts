@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { backlinkResolver } from '@requests/common';
-import { variationDetailsSubtaskMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { variationDetailsSubtaskMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   canActivateVariationDetailsDecision,
   canActivateVariationDetailsStep,

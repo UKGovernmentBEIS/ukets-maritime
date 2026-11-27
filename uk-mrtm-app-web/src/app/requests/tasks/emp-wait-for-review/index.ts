@@ -1,1 +1,1 @@
-export * from './emp-wait-for-review-task-content';
+export * from './emp-wait-for-review.task-content';

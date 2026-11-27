@@ -29,7 +29,7 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class VirRespondToRegulatorCommentsNotificationService {
 
-    private final NotificationEmailService notificationEmailService;
+    private final NotificationEmailService<EmailNotificationTemplateData> notificationEmailService;
     private final UserAuthService userAuthService;
     private final AuthorityService authorityService;
     private final AccountCaSiteContactService accountCaSiteContactService;
@@ -67,7 +67,7 @@ public class VirRespondToRegulatorCommentsNotificationService {
         if(!recipientsEmails.isEmpty()) {
             AccountInfoDTO accountInfoDTO = accountQueryService.getAccountInfoDTOById(accountId);
 
-            EmailData notifyInfo = EmailData.builder()
+            EmailData<EmailNotificationTemplateData> notifyInfo = EmailData.builder()
                     .notificationTemplateData(EmailNotificationTemplateData.builder()
                             .templateName(templateName)
                             .templateParams(Map.of(

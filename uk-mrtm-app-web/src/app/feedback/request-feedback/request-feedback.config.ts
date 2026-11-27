@@ -5,7 +5,9 @@ import {
   EmpVariationSubmitRequestFeedbackPayload,
 } from '@mrtm/api';
 
-import { BusinessError, dashboardLink } from '@netz/common/error';
+import { dashboardLink } from '@netz/common/error';
+
+import { RequestFeedbackBusinessError } from '@shared/services';
 
 export type RequestFeedbackType =
   'AER_SUBMIT' | 'AER_VERIFICATION_SUBMIT' | 'EMP_ISSUANCE_SUBMIT' | 'EMP_VARIATION_SUBMIT';
@@ -221,4 +223,4 @@ export const isRequestFeedbackType = (type: unknown): type is RequestFeedbackTyp
   typeof type === 'string' && type in REQUEST_FEEDBACK_CONFIG;
 
 export const feedbackNotAvailableError = () =>
-  new BusinessError('This feedback form is not available').withLink(dashboardLink);
+  new RequestFeedbackBusinessError('This feedback form is not available').withLink(dashboardLink);

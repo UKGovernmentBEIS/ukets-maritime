@@ -11,7 +11,7 @@ import { ABBREVIATIONS_SUB_TASK } from '@requests/common/emp/subtasks/abbreviati
 import { ReviewDecisionComponent } from '@requests/tasks/emp-variation-review/components/review-decision/review-decision.component';
 import { VARIATION_REVIEW_DECISION_FORM } from '@requests/tasks/emp-variation-review/components/review-decision/review-decision-form.token';
 import { ReviewDecisionFormModel } from '@requests/tasks/emp-variation-review/components/review-decision/review-decision-form-model.type';
-import { reviewEmpSubtaskDecisionFormProvider } from '@requests/tasks/emp-variation-review/components/review-decision/review-emp-subtask-decision-form.provider';
+import { reviewEmpSubtaskDecisionFormProvider } from '@requests/tasks/emp-variation-review/components/review-decision/review-emp-subtask-decision-form.form-provider';
 
 @Component({
   selector: 'mrtm-test',

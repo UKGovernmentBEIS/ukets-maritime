@@ -4,7 +4,7 @@ import { createAggregateSelector, createDescendingSelector, RequestTaskState, St
 
 import { empCommonQuery } from '@requests/common/emp/+state/emp-common.selectors';
 import { EmpReviewTaskPayload } from '@requests/common/emp/emp.types';
-import { EMP_SUBTASKS } from '@requests/common/emp/emp-subtasks.constant';
+import { EMP_SUBTASKS } from '@requests/common/emp/emp-subtasks.constants';
 import { ReviewAmendDecisionDTO } from '@requests/common/emp/return-for-amends';
 import { OVERALL_DECISION_SUB_TASK } from '@requests/common/emp/subtasks/overall-decision/overall-decision.helpers';
 import { subtaskReviewGroupMap } from '@requests/common/emp/utils/subtask-review-group.map';

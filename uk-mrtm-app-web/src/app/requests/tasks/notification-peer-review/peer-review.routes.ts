@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { DetailsChangeWizardStep } from '@requests/tasks/notification-peer-review/subtasks/details-change';
-import { detailsChangeMap } from '@requests/tasks/notification-peer-review/subtasks/subtask-list.map';
+import { detailsChangeMap } from '@requests/tasks/notification-peer-review/subtasks/peer-review.subtask-map';
 
 export const PEER_REVIEW_ROUTES: Routes = [
   {

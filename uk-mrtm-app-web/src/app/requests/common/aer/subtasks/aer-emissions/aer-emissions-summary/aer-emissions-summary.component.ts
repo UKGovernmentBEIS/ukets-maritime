@@ -7,8 +7,8 @@ import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 import { ButtonDirective, LinkDirective } from '@netz/govuk-components';
 
 import { aerCommonQuery } from '@requests/common/aer/+state';
+import { aerEmissionsMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import { AerEmissionsWizardStep } from '@requests/common/aer/subtasks/aer-emissions/aer-emissions.helpers';
-import { aerEmissionsMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
 import { EMISSIONS_SUB_TASK } from '@requests/common/components/emissions/emissions.helpers';
 import { ListOfShipsSummaryTemplateComponent } from '@shared/components';
 

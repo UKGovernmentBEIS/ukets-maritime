@@ -9,7 +9,7 @@ import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 
 import { empVariationQuery } from '@requests/common/emp/+state';
 import { EmpVariationReviewTaskPayload } from '@requests/common/emp/emp.types';
-import { variationDetailsSubtaskMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { variationDetailsSubtaskMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   VARIATION_DETAILS_SUB_TASK,
   VariationDetailsWizardStep,

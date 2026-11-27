@@ -12,7 +12,7 @@ import { TASK_FORM } from '@requests/common';
 import { RESPOND_TO_RECOMMENDATION_SUBTASK, virSubtaskList } from '@requests/common/vir';
 import { virCommonQuery } from '@requests/common/vir/+state';
 import { VirRespondToRecommendationWizardStep } from '@requests/tasks/vir-submit/subtasks/respond-to-recommendation';
-import { uploadEvidenceQuestionFormProvider } from '@requests/tasks/vir-submit/subtasks/respond-to-recommendation/upload-evidence-question-form/upload-evidence-question-form.provider';
+import { uploadEvidenceQuestionFormProvider } from '@requests/tasks/vir-submit/subtasks/respond-to-recommendation/upload-evidence-question-form/upload-evidence-question-form.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({

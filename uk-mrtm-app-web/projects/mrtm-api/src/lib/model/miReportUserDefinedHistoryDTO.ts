@@ -17,4 +17,5 @@ export interface MiReportUserDefinedHistoryDTO {
   description?: string;
   queryDefinition?: string;
   changeType?: 'CREATE' | 'UPDATE';
+  competentAuthority?: 'ENGLAND' | 'NORTHERN_IRELAND' | 'OPRED' | 'SCOTLAND' | 'WALES';
 }

@@ -17,9 +17,6 @@
           </div>
         }
       }
-      @case ('requestType') {
-        {{ row[column.field] | itemType }}
-      }
       @case ('taskAssignee') {
         {{ !row[column.field] ? unassignedLabel() : (row[column.field] | userFullName) }}
       }

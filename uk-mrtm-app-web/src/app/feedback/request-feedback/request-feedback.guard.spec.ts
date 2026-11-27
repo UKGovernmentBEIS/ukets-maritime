@@ -5,9 +5,9 @@ import { firstValueFrom, Observable, of } from 'rxjs';
 
 import { UIConfigurationService } from '@mrtm/api';
 
+import { ConfigStore } from '@netz/common/config';
 import { BusinessErrorService } from '@netz/common/error';
 
-import { ConfigStore } from '@core/config';
 import { canActivateRequestFeedback } from '@feedback/request-feedback/request-feedback.guard';
 
 describe('canActivateRequestFeedback', () => {
@@ -33,14 +33,14 @@ describe('canActivateRequestFeedback', () => {
   });
 
   it('should activate when request feedback is enabled', async () => {
-    store.setState({ ...store.getState(), properties: { requestFeedbackEnabled: 'true' } });
+    store.setState({ ...store.state, properties: { requestFeedbackEnabled: 'true' } });
 
     await expect(runGuard()).resolves.toBe(true);
     expect(businessErrorService.showError).not.toHaveBeenCalled();
   });
 
   it('should show the not available error when request feedback is disabled', async () => {
-    store.setState({ ...store.getState(), properties: { requestFeedbackEnabled: 'false' } });
+    store.setState({ ...store.state, properties: { requestFeedbackEnabled: 'false' } });
 
     await expect(runGuard()).resolves.toBe(false);
     expect(businessErrorService.showError).toHaveBeenCalledWith(

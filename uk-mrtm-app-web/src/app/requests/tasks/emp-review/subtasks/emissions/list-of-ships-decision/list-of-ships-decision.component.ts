@@ -10,7 +10,7 @@ import { ButtonDirective, LinkDirective, WarningTextComponent } from '@netz/govu
 import { empCommonQuery, EmpReviewTaskPayload, TaskItemStatus } from '@requests/common';
 import { EMISSIONS_SUB_TASK } from '@requests/common/components/emissions/emissions.helpers';
 import { EmissionsWizardStep } from '@requests/common/emp/subtasks/emissions/emissions.helpers';
-import { emissionsSubTasksMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { emissionsSubTasksMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { subtaskReviewGroupMap } from '@requests/common/emp/utils';
 import { transformWizardStepDecision } from '@requests/common/emp/utils/transform-wizard-step-decision';
 import {

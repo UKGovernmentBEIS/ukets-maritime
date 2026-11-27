@@ -3,9 +3,9 @@ import { ReactiveFormsModule } from '@angular/forms';
 
 import { AboutProcedureDetailsComponent, EmpProcedureFormComponent } from '@requests/common/emp/components';
 import { EmpProcedureWizardStepAbstract } from '@requests/common/emp/components/emp-procedure-wizard-step.abstract-control';
+import { greenhouseGasMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { GREENHOUSE_GAS_SUB_TASK, GreenhouseGasWizardStep } from '@requests/common/emp/subtasks/greenhouse-gas';
 import { greenhouseGasQaEquipmentFormProvider } from '@requests/common/emp/subtasks/greenhouse-gas/greenhouse-gas-qa-equipment/greenhouse-gas-qa-equipment.form-provider';
-import { greenhouseGasMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({

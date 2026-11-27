@@ -2,8 +2,6 @@ package uk.gov.mrtm.api.workflow.request.flow.vir.service;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
-import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -36,8 +34,6 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.Assert.assertEquals;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -53,9 +49,6 @@ class VirReviewServiceTest {
 
     @Mock
     private RequestActionUserInfoResolver requestActionUserInfoResolver;
-
-    @Captor
-    private ArgumentCaptor<VirApplicationReviewedRequestActionPayload> payloadCaptor;
 
     @Test
     void saveReview() {

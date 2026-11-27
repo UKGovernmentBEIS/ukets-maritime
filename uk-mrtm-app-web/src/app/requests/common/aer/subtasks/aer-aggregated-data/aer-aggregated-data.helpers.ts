@@ -5,7 +5,7 @@ import {
   AerShipEmissions,
 } from '@mrtm/api';
 
-import { AER_SELECT_SHIP_STEP } from '@requests/common/aer/aer.consts';
+import { AER_SELECT_SHIP_STEP } from '@requests/common/aer/aer.constants';
 import { TaskItemStatus } from '@requests/common/task-item-status';
 import { AerAggregatedDataEmissionDto } from '@shared/types';
 import { isNil } from '@shared/utils';

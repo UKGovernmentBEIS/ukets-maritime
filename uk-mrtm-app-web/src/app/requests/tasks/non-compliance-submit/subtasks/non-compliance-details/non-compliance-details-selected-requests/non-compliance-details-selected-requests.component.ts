@@ -17,7 +17,7 @@ import {
   NonComplianceSubmitTaskPayload,
 } from '@requests/common/non-compliance';
 import { nonComplianceSubmitQuery } from '@requests/tasks/non-compliance-submit/+state';
-import { nonComplianceDetailsSelectedRequestsProvider } from '@requests/tasks/non-compliance-submit/subtasks/non-compliance-details/non-compliance-details-selected-requests/non-compliance-details-selected-requests.form-provider';
+import { nonComplianceDetailsSelectedRequestsFormProvider } from '@requests/tasks/non-compliance-submit/subtasks/non-compliance-details/non-compliance-details-selected-requests/non-compliance-details-selected-requests.form-provider';
 import { WizardStepComponent } from '@shared/components';
 import { RequestNamePipe } from '@shared/pipes';
 
@@ -26,7 +26,7 @@ import { RequestNamePipe } from '@shared/pipes';
   imports: [ButtonDirective, SelectComponent, ReactiveFormsModule, WizardStepComponent],
   standalone: true,
   templateUrl: './non-compliance-details-selected-requests.component.html',
-  providers: [nonComplianceDetailsSelectedRequestsProvider],
+  providers: [nonComplianceDetailsSelectedRequestsFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NonComplianceDetailsSelectedRequestsComponent {

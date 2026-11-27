@@ -18,7 +18,7 @@ import {
 
 import { guidanceQuery, GuidanceStore } from '@guidance/+state';
 import { MANAGE_GUIDANCE_FORM } from '@guidance/guidance.constants';
-import { manageSectionsTypeFormProvider } from '@guidance/manage-sections/manage-sections-type-form/manage-sections-type-form.provider';
+import { manageSectionsTypeFormProvider } from '@guidance/manage-sections/manage-sections-type-form/manage-sections-type-form.form-provider';
 import { ManageSectionsFromModel } from '@guidance/manage-sections/manage-sections-type-form/manage-sections-type-form.types';
 import { WizardStepComponent } from '@shared/components';
 import { isNil } from '@shared/utils';

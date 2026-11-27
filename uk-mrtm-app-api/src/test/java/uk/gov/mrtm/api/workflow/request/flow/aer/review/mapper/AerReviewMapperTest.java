@@ -34,7 +34,7 @@ import uk.gov.netz.api.workflow.request.flow.common.domain.review.ReviewDecision
 
 import java.math.BigDecimal;
 import java.time.Year;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -148,7 +148,7 @@ class AerReviewMapperTest {
                 .details(ReviewDecisionDetails.builder().notes("notes").build())
                 .build();
 
-        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new EnumMap<>(AerReviewGroup.class);
         reviewGroupDecisions.put(AerReviewGroup.ADDITIONAL_DOCUMENTS, aerDataReviewAcceptedDecision);
         reviewGroupDecisions.put(AerReviewGroup.OPERATOR_DETAILS, aerDataReviewAmendsNeededDecision);
         reviewGroupDecisions.put(AerReviewGroup.VERIFIER_DETAILS, verificationReportDataReviewDecision);
@@ -230,7 +230,7 @@ class AerReviewMapperTest {
                 .details(ReviewDecisionDetails.builder().notes("notes").build())
                 .build();
 
-        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new EnumMap<>(AerReviewGroup.class);
         reviewGroupDecisions.put(AerReviewGroup.MONITORING_PLAN_CHANGES, aerDataReviewAcceptedDecision);
         reviewGroupDecisions.put(AerReviewGroup.OPERATOR_DETAILS, aerDataReviewAmendsNeededDecision);
         reviewGroupDecisions.put(AerReviewGroup.VERIFIER_DETAILS, verificationReportDataReviewDecision);

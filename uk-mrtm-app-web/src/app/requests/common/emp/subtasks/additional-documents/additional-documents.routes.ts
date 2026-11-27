@@ -4,7 +4,7 @@ import {
   canActivateAdditionalDocumentsStep,
   canActivateAdditionalDocumentsSummary,
 } from '@requests/common/emp/subtasks/additional-documents';
-import { additionalDocumentsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { additionalDocumentsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { backlinkResolver } from '@requests/common/task-navigation';
 import { AdditionalDocumentsWizardStep } from '@requests/common/utils/additional-documents';
 

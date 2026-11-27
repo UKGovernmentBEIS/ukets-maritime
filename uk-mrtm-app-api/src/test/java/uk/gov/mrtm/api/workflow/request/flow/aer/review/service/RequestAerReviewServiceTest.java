@@ -61,6 +61,7 @@ import uk.gov.netz.api.workflow.request.flow.common.domain.review.ReviewDecision
 
 import java.math.BigDecimal;
 import java.time.Year;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -109,7 +110,7 @@ class RequestAerReviewServiceTest {
         AerApplicationReviewRequestTaskPayload reviewRequestTaskPayload =
                 AerApplicationReviewRequestTaskPayload.builder()
                         .payloadType(MrtmRequestTaskPayloadType.AER_APPLICATION_REVIEW_PAYLOAD)
-                        .reviewGroupDecisions(new HashMap<>(Map.of(AerReviewGroup.LIST_OF_SHIPS, acceptedDecision)))
+                        .reviewGroupDecisions(new EnumMap<>(Map.of(AerReviewGroup.LIST_OF_SHIPS, acceptedDecision)))
                         .aerSectionsCompleted(Map.of("section_a", "completed"))
                         .build();
 
@@ -303,7 +304,7 @@ class RequestAerReviewServiceTest {
     }
 
     private static Stream<Arguments> sendAmendedAerToVerifierScenarios() {
-        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisionsWhenReportingRequired = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisionsWhenReportingRequired = new EnumMap<>(AerReviewGroup.class);
         reviewGroupDecisionsWhenReportingRequired.put(AerReviewGroup.OPERATOR_DETAILS, AerDataReviewDecision.builder().build());
         reviewGroupDecisionsWhenReportingRequired.put(AerReviewGroup.MONITORING_PLAN_CHANGES, AerDataReviewDecision.builder().build());
         reviewGroupDecisionsWhenReportingRequired.put(AerReviewGroup.LIST_OF_SHIPS, AerDataReviewDecision.builder().build());
@@ -314,7 +315,7 @@ class RequestAerReviewServiceTest {
         reviewGroupDecisionsWhenReportingRequired.put(AerReviewGroup.TOTAL_EMISSIONS, AerDataReviewDecision.builder().build());
         reviewGroupDecisionsWhenReportingRequired.put(AerReviewGroup.ADDITIONAL_DOCUMENTS, AerDataReviewDecision.builder().build());
 
-        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisionsWhenReportingNotRequired = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisionsWhenReportingNotRequired = new EnumMap<>(AerReviewGroup.class);
         reviewGroupDecisionsWhenReportingNotRequired.put(AerReviewGroup.REPORTING_OBLIGATION_DETAILS, AerDataReviewDecision.builder().build());
 
         return Stream.of(
@@ -476,6 +477,67 @@ class RequestAerReviewServiceTest {
         ).allMatch(dec -> ((AerVerificationReportDataReviewDecision) dec).getType() == AerVerificationReportDataReviewDecisionType.ACCEPTED));
     }
 
+    @Test
+    void updateRequestPayloadWithSkipReviewOutcome_withVerificationAndSmf() {
+        String userId = "userId";
+        AppUser user = AppUser.builder().userId(userId).build();
+
+        AerRequestPayload requestPayload = AerRequestPayload.builder()
+            .reportingRequired(true)
+            .verificationPerformed(true)
+            .aer(Aer.builder()
+                .portEmissions(AerPortEmissions.builder().ports(Set.of()).build())
+                .voyageEmissions(AerVoyageEmissions.builder().voyages(Set.of()).build())
+                .smf(AerSmf.builder().exist(true).build())
+                .build())
+            .build();
+        Request request = Request.builder().payload(requestPayload).build();
+        RequestTask requestTask = RequestTask.builder().request(request).build();
+
+        AerApplicationSkipReviewRequestTaskActionPayload skipPayload = AerApplicationSkipReviewRequestTaskActionPayload.builder()
+            .aerSkipReviewDecision(AerSkipReviewDecision.builder().type(AerSkipReviewActionType.OTHER).reason("reason").build())
+            .build();
+
+        reviewService.updateRequestPayloadWithSkipReviewOutcome(requestTask, skipPayload, user);
+
+        AerRequestPayload updated = (AerRequestPayload) request.getPayload();
+        Set<AerReviewGroup> expected = new HashSet<>(AerReviewGroup.getAerDataReviewGroups(true, false, false));
+        expected.addAll(AerReviewGroup.getVerificationReportDataReviewGroups(true));
+
+        assertThat(updated.getReviewGroupDecisions().keySet()).containsExactlyInAnyOrderElementsOf(expected);
+        assertThat(updated.getRegulatorReviewer()).isEqualTo(userId);
+        assertThat(updated.getReviewGroupDecisions().values())
+            .filteredOn(AerVerificationReportDataReviewDecision.class::isInstance)
+            .isNotEmpty()
+            .allMatch(dec -> ((AerVerificationReportDataReviewDecision) dec).getType()
+                == AerVerificationReportDataReviewDecisionType.ACCEPTED);
+    }
+
+    @Test
+    void updateRequestPayloadWithSkipReviewOutcome_whenAerIsNull() {
+        AppUser user = AppUser.builder().userId("userId").build();
+        AerRequestPayload requestPayload = AerRequestPayload.builder()
+            .reportingRequired(true)
+            .verificationPerformed(false)
+            .aer(null)
+            .build();
+        Request request = Request.builder().payload(requestPayload).build();
+        RequestTask requestTask = RequestTask.builder().request(request).build();
+
+        AerApplicationSkipReviewRequestTaskActionPayload skipPayload = AerApplicationSkipReviewRequestTaskActionPayload.builder()
+            .aerSkipReviewDecision(AerSkipReviewDecision.builder().type(AerSkipReviewActionType.OTHER).reason("reason").build())
+            .build();
+
+        reviewService.updateRequestPayloadWithSkipReviewOutcome(requestTask, skipPayload, user);
+
+        AerRequestPayload updated = (AerRequestPayload) request.getPayload();
+        assertThat(updated.getReviewGroupDecisions().keySet())
+            .containsExactlyInAnyOrderElementsOf(AerReviewGroup.getAerDataReviewGroups(true, false, false));
+        assertThat(updated.getReviewGroupDecisions().values())
+            .filteredOn(AerVerificationReportDataReviewDecision.class::isInstance)
+            .isEmpty();
+    }
+
     public static Stream<Arguments> updateRequestPayloadWithSkipReviewOutcomeScenarios() {
         Set<AerReviewGroup> mandatoryReviewGroups = new HashSet<>();
         mandatoryReviewGroups.add(AerReviewGroup.OPERATOR_DETAILS);
@@ -542,7 +604,7 @@ class RequestAerReviewServiceTest {
                 .build())
             .build();
 
-        Map<AerReviewGroup, AerReviewDecision> aerReviewDecisions = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> aerReviewDecisions = new EnumMap<>(AerReviewGroup.class);
         aerReviewDecisions.put(AerReviewGroup.OPERATOR_DETAILS, aerData);
         aerReviewDecisions.put(AerReviewGroup.MONITORING_PLAN_CHANGES, aerData);
         aerReviewDecisions.put(AerReviewGroup.LIST_OF_SHIPS, aerData);
@@ -553,7 +615,7 @@ class RequestAerReviewServiceTest {
         aerReviewDecisions.put(AerReviewGroup.TOTAL_EMISSIONS, aerData);
         aerReviewDecisions.put(AerReviewGroup.ADDITIONAL_DOCUMENTS, aerData);
 
-        Map<AerReviewGroup, AerReviewDecision> verificationReviewDecisions = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> verificationReviewDecisions = new EnumMap<>(AerReviewGroup.class);
         verificationReviewDecisions.put(AerReviewGroup.VERIFIER_DETAILS, verificationData);
         verificationReviewDecisions.put(AerReviewGroup.OPINION_STATEMENT, verificationData);
         verificationReviewDecisions.put(AerReviewGroup.ETS_COMPLIANCE_RULES, verificationData);
@@ -566,7 +628,7 @@ class RequestAerReviewServiceTest {
         verificationReviewDecisions.put(AerReviewGroup.CLOSE_DATA_GAPS_METHODOLOGIES, verificationData);
         verificationReviewDecisions.put(AerReviewGroup.MATERIALITY_LEVEL, verificationData);
 
-        Map<AerReviewGroup, AerReviewDecision> allReviewDecisions = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> allReviewDecisions = new EnumMap<>(AerReviewGroup.class);
         allReviewDecisions.putAll(verificationReviewDecisions);
         allReviewDecisions.putAll(aerReviewDecisions);
 

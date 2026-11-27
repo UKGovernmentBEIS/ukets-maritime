@@ -14,12 +14,13 @@ import { UserRegistrationStore } from '@registration/store/user-registration.sto
   imports: [PanelComponent, LinkDirective, RouterLink, AsyncPipe, UserTypePipeWithArticle],
   standalone: true,
   template: `
+    @let invitation = operatorInvitationResultData$ | async;
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
         <govuk-panel
-          title="You have been added as {{
-            (operatorInvitationResultData$ | async)?.roleCode | userTypeWithArticle
-          }} to the account of {{ (operatorInvitationResultData$ | async)?.accountName }}" />
+          title="You have been added as {{ invitation?.roleCode | userTypeWithArticle }} to the account of {{
+            invitation?.accountName
+          }}" />
 
         <h2 class="govuk-heading-m">What happens next</h2>
         <p class="govuk-body">

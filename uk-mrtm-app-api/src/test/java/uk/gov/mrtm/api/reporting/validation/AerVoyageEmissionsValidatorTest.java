@@ -108,7 +108,7 @@ class AerVoyageEmissionsValidatorTest {
         AerValidationResult result = validator.validate(aerContainer, ACCOUNT_ID);
 
         assertFalse(result.isValid());
-        assertThat(result.getAerViolations().size()).isEqualTo(1);
+        assertThat(result.getAerViolations()).hasSize(1);
         assertThat(result.getAerViolations()).allMatch(aerViolation ->
             aerViolation.getMessage().equals(NEGATIVE_EMISSIONS_INPUT.getMessage()));
     }
@@ -151,7 +151,7 @@ class AerVoyageEmissionsValidatorTest {
         AerValidationResult result = validator.validate(aerContainer, ACCOUNT_ID);
 
         assertFalse(result.isValid());
-        assertThat(result.getAerViolations().size()).isEqualTo(2);
+        assertThat(result.getAerViolations()).hasSize(2);
         assertThat(result.getAerViolations()).allMatch(aerViolation ->
             aerViolation.getMessage().equals(PORT_VISIT_INVALID_PORT_CODE.getMessage()));
     }
@@ -165,7 +165,7 @@ class AerVoyageEmissionsValidatorTest {
         AerValidationResult result = validator.validate(aerContainer, ACCOUNT_ID);
 
         assertFalse(result.isValid());
-        assertThat(result.getAerViolations().size()).isEqualTo(2);
+        assertThat(result.getAerViolations()).hasSize(2);
         assertThat(result.getAerViolations()).allMatch(aerViolation ->
             aerViolation.getMessage().equals(PORT_VISIT_INVALID_PORT_COUNTRY.getMessage()));
     }
@@ -244,7 +244,7 @@ class AerVoyageEmissionsValidatorTest {
         AerValidationResult result = validator.validate(aerContainer, ACCOUNT_ID);
 
         assertFalse(result.isValid());
-        assertThat(result.getAerViolations().size()).isEqualTo(3);
+        assertThat(result.getAerViolations()).hasSize(3);
         assertThat(result.getAerViolations()).allMatch(aerViolation ->
             aerViolation.getMessage().equals(OVERLAPPING_VOYAGES_FOUND.getMessage()));
     }

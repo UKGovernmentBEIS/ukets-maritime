@@ -24,7 +24,7 @@ class EmpNotificationApplicationCancelledHandlerTest {
     private EmpNotificationCancelledService service;
 
     @Test
-    void execute() throws Exception {
+    void execute() {
         final DelegateExecution execution = mock(DelegateExecution.class);
         final String requestId = "1";
         when(execution.getVariable(BpmnProcessConstants.REQUEST_ID)).thenReturn(requestId);

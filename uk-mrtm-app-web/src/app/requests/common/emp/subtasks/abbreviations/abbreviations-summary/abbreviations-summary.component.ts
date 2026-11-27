@@ -17,7 +17,7 @@ import {
 } from '@requests/common/emp/+state';
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
 import { ABBREVIATIONS_SUB_TASK, AbbreviationsWizardStep } from '@requests/common/emp/subtasks/abbreviations';
-import { abbreviationsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { abbreviationsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { AbbreviationsSummaryTemplateComponent, ReviewDecisionSummaryTemplateComponent } from '@shared/components';
 import { VariationRegulatorDecisionPartialSummaryTemplateComponent } from '@shared/components/summaries/variation-regulator-decision-partial-summary-template';
 import { EmpVariationReviewDecisionDto, SubTaskListMap } from '@shared/types';

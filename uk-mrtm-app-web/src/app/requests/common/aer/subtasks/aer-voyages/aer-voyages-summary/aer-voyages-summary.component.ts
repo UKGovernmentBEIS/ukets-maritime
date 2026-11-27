@@ -16,7 +16,7 @@ import {
   AER_VOYAGES_SUB_TASK,
   AerVoyagesWizardStep,
 } from '@requests/common/aer/subtasks/aer-voyages/aer-voyages.helpers';
-import { aerVoyagesMap } from '@requests/common/aer/subtasks/aer-voyages/aer-voyages-subtask-list.map';
+import { aerVoyagesMap } from '@requests/common/aer/subtasks/aer-voyages/aer-voyages.subtask-map';
 import { TaskItemStatus } from '@requests/common/task-item-status';
 import { VoyagesListSummaryTemplateComponent } from '@shared/components';
 

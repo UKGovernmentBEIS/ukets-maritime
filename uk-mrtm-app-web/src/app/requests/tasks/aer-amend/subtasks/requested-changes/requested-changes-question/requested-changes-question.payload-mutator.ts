@@ -11,7 +11,7 @@ import { RequestedChangesUserInput } from '@requests/common/emp/subtasks/request
 import { TaskItemStatus } from '@requests/common/task-item-status';
 import { AerAmendTaskPayload } from '@requests/tasks/aer-amend/aer-amend.types';
 
-export class AerRequestedChangesQuestionPayloadMutator extends PayloadMutator {
+export class RequestedChangesQuestionPayloadMutator extends PayloadMutator {
   subtask = REQUESTED_CHANGES_SUB_TASK;
   step = RequestedChangesWizardStep.REQUESTED_CHANGES_AGREEMENT;
 

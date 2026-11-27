@@ -20,7 +20,7 @@ import { createAggregateSelector, createDescendingSelector, RequestTaskState, St
 
 import { empCommonQuery } from '@requests/common/emp/+state';
 import { EmpVariationRegulatorTaskPayload } from '@requests/common/emp/emp.types';
-import { EMP_SUBTASKS } from '@requests/common/emp/emp-subtasks.constant';
+import { EMP_SUBTASKS } from '@requests/common/emp/emp-subtasks.constants';
 import { subtaskReviewGroupMap } from '@requests/common/emp/utils';
 import { TaskItemStatus } from '@requests/common/task-item-status';
 import { AttachedFile, ShipEmissionTableListItem } from '@shared/types';

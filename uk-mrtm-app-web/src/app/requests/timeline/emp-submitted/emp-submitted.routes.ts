@@ -11,7 +11,7 @@ import {
   identifyMaritimeOperatorMap,
   managementProceduresMap,
   mandateMap,
-} from '@requests/common/emp/subtasks/subtask-list.map';
+} from '@requests/common/emp/subtasks/emp.subtask-map';
 
 export const EMP_SUBMITTED_ROUTES: Routes = [
   {

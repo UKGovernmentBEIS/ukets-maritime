@@ -27,7 +27,7 @@ class AerCompleteHandlerFlowableTest {
 
 
     @Test
-    void execute() throws Exception {
+    void execute() {
 
         String requestId = "TEST-REQUEST-123";
         when(delegateExecution.getVariable(BpmnProcessConstants.REQUEST_ID)).thenReturn(requestId);

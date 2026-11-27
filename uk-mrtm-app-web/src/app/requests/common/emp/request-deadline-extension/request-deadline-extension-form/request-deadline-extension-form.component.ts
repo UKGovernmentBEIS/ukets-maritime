@@ -14,8 +14,8 @@ import { GovukDatePipe } from '@netz/common/pipes';
 import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 import { DateInputComponent } from '@netz/govuk-components';
 
-import { RdeWizardSteps } from '@requests/common/emp/request-deadline-extension/request-deadline-extension.consts';
-import { requestDeadlineExtensionFormProvider } from '@requests/common/emp/request-deadline-extension/request-deadline-extension-form/request-deadline-extension-form.provider';
+import { RdeWizardSteps } from '@requests/common/emp/request-deadline-extension/request-deadline-extension.constants';
+import { requestDeadlineExtensionFormProvider } from '@requests/common/emp/request-deadline-extension/request-deadline-extension-form/request-deadline-extension-form.form-provider';
 import {
   RequestDeadlineExtensionApiService,
   RequestDeadlineExtensionStore,

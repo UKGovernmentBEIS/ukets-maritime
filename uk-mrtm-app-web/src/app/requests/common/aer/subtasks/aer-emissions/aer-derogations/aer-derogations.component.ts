@@ -9,9 +9,9 @@ import { RequestTaskStore } from '@netz/common/store';
 import { RadioComponent, RadioOptionComponent } from '@netz/govuk-components';
 
 import { aerCommonQuery } from '@requests/common/aer/+state';
+import { aerEmissionsShipMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import { aerDerogationsFormProvider } from '@requests/common/aer/subtasks/aer-emissions/aer-derogations/aer-derogations.form-provider';
 import { AerEmissionsWizardStep } from '@requests/common/aer/subtasks/aer-emissions/aer-emissions.helpers';
-import { aerEmissionsShipMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
 import { emissionsSubtaskMap } from '@requests/common/components/emissions';
 import { EMISSIONS_SUB_TASK } from '@requests/common/components/emissions/emissions.helpers';
 import { ReturnToShipsListTableComponent } from '@requests/common/components/emissions/return-to-ships-list-table';

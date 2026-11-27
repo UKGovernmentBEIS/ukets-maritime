@@ -33,7 +33,7 @@ class EmpAccessRuleHandlerTest {
     @Mock
     private AppAuthorizationService appAuthorizationService;
 
-    private final AppUser USER = AppUser.builder().roleType(RoleTypeConstants.OPERATOR).build();
+    private static final AppUser USER = AppUser.builder().roleType(RoleTypeConstants.OPERATOR).build();
 
     @Test
     void single_rule() {

@@ -1,7 +1,7 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { map, take } from 'rxjs';
 
@@ -17,7 +17,7 @@ import {
   TextInputComponent,
 } from '@netz/govuk-components';
 
-import { provideCustomReportFormModel } from '@mi-reports/custom-reports/create-custom-report/create-custom-report.provider';
+import { customReportFormProvider } from '@mi-reports/custom-reports/create-custom-report/create-custom-report.form-provider';
 import { MI_CUSTOM_REPORTS_FORM, MiReportFormMode } from '@mi-reports/custom-reports/custom-reports.constants';
 import { MultiSelectComponent, MultiSelectItemComponent, WizardStepComponent } from '@shared/components';
 import { ScrollablePaneDirective } from '@shared/directives';
@@ -34,11 +34,12 @@ import { ScrollablePaneDirective } from '@shared/directives';
     MultiSelectItemComponent,
     TableComponent,
     LinkDirective,
+    RouterLink,
     ScrollablePaneDirective,
   ],
   templateUrl: './create-custom-report.component.html',
   styleUrl: './create-custom-report.component.scss',
-  providers: [provideCustomReportFormModel],
+  providers: [customReportFormProvider],
 })
 export class CreateCustomReportComponent {
   private readonly service = inject(MiReportsUserDefinedService);

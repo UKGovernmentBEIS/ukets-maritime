@@ -32,7 +32,7 @@ class CalculateVirRespondExpirationRemindersHandlerFlowableTest {
     private RequestExpirationVarsBuilder requestExpirationVarsBuilder;
 
     @Test
-    void execute() throws Exception {
+    void execute() {
         
         final DelegateExecution execution = mock(DelegateExecution.class);
         final String requestId = "AEM-001";

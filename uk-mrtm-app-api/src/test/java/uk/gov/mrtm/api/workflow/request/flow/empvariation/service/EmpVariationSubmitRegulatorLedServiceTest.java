@@ -16,7 +16,7 @@ import uk.gov.mrtm.api.workflow.request.flow.empissuance.common.domain.EmpReview
 import uk.gov.mrtm.api.workflow.request.flow.empvariation.domain.EmpAcceptedVariationDecisionDetails;
 import uk.gov.mrtm.api.workflow.request.flow.empvariation.domain.EmpVariationSaveReviewGroupDecisionRegulatorLedRequestTaskActionPayload;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
@@ -81,7 +81,7 @@ public class EmpVariationSubmitRegulatorLedServiceTest {
 
         RequestTask requestTask = RequestTask.builder()
                 .payload(EmpVariationApplicationSubmitRegulatorLedRequestTaskPayload.builder()
-                        .reviewGroupDecisions(new HashMap<>(Map.of(
+                        .reviewGroupDecisions(new EnumMap<>(Map.of(
                                 EmpReviewGroup.ABBREVIATIONS_AND_DEFINITIONS, EmpAcceptedVariationDecisionDetails.builder()
                                         .notes("notes1")
                                         .variationScheduleItems(List.of("var1"))

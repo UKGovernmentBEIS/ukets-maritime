@@ -26,7 +26,7 @@ import {
   AER_RELATED_SHIP_SELECTOR,
   AER_SUBTASK,
   AER_SUBTASK_LIST_MAP,
-} from '@requests/common/aer/aer.consts';
+} from '@requests/common/aer/aer.constants';
 import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
 import { aerFuelConsumptionFormProvider } from '@requests/common/aer/components/aer-fuel-consumption/aer-fuel-consumption.form-provider';
 import {

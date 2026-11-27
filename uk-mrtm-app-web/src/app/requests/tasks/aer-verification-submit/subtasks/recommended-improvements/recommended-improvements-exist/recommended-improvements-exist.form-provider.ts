@@ -9,7 +9,7 @@ import { GovukValidators } from '@netz/govuk-components';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { aerVerificationSubmitQuery } from '@requests/tasks/aer-verification-submit/+state/aer-verification-submit.selectors';
 
-export const recommendedImprovementsExistProvider: Provider = {
+export const recommendedImprovementsExistFormProvider: Provider = {
   provide: TASK_FORM,
   deps: [FormBuilder, RequestTaskStore],
   useFactory: (formBuilder: FormBuilder, store: RequestTaskStore) => {

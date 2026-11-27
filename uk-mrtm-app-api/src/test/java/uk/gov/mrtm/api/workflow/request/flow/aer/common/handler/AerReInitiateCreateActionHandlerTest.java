@@ -53,7 +53,7 @@ class AerReInitiateCreateActionHandlerTest {
                 .payloadType(RequestCreateActionPayloadTypes.REPORT_RELATED_REQUEST_CREATE_ACTION_PAYLOAD)
                 .requestId(requestId)
                 .build();
-        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new HashMap<>();
+        Map<AerReviewGroup, AerReviewDecision> reviewGroupDecisions = new EnumMap<>(AerReviewGroup.class);
         reviewGroupDecisions.put(
             AerReviewGroup.OPERATOR_DETAILS, AerDataReviewDecision.builder()
                 .type(AerDataReviewDecisionType.OPERATOR_AMENDS_NEEDED)

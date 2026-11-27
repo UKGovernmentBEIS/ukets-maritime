@@ -15,7 +15,7 @@ import {
 import { TASK_FORM } from '@requests/common';
 import { AerReviewService } from '@requests/tasks/aer-review/services';
 import { SkipReviewWizardSteps } from '@requests/tasks/aer-review/subtasks/skip-review';
-import { provideSkipReviewForm } from '@requests/tasks/aer-review/subtasks/skip-review/skip-review-form/skip-review-form.provider';
+import { skipReviewFormProvider } from '@requests/tasks/aer-review/subtasks/skip-review/skip-review-form/skip-review-form.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({
@@ -30,7 +30,7 @@ import { WizardStepComponent } from '@shared/components';
   ],
   standalone: true,
   templateUrl: './skip-review-form.component.html',
-  providers: [provideSkipReviewForm],
+  providers: [skipReviewFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkipReviewFormComponent {

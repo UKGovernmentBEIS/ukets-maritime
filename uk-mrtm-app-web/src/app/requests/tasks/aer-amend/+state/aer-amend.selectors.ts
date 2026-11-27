@@ -8,7 +8,7 @@ import {
 
 import { TaskItemStatus } from '@requests/common';
 import { aerCommonQuery } from '@requests/common/aer/+state';
-import { OPERATOR_SUBTASKS, REPORTING_OBLIGATION_SUBTASKS } from '@requests/common/aer/aer-subtask-groups.const';
+import { OPERATOR_SUBTASKS, REPORTING_OBLIGATION_SUBTASKS } from '@requests/common/aer/aer-subtask-groups.constants';
 import { AER_SUBTASK_REVIEW_GROUP_MAP } from '@requests/common/aer/common';
 import { ReviewAmendDecisionDTO } from '@requests/common/emp/return-for-amends';
 import { AerAmendTaskPayload } from '@requests/tasks/aer-amend/aer-amend.types';

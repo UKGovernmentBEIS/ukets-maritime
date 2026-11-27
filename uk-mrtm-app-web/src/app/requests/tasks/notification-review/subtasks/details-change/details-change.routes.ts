@@ -5,7 +5,7 @@ import {
   canActivateDetailsChangeSummary,
 } from '@requests/tasks/notification-review/subtasks/details-change/details-change.guard';
 import { DetailsChangeWizardStep } from '@requests/tasks/notification-review/subtasks/details-change/details-change.helper';
-import { detailsChangeMap } from '@requests/tasks/notification-review/subtasks/subtask-list.map';
+import { detailsChangeMap } from '@requests/tasks/notification-review/subtasks/review.subtask-map';
 
 export const DETAILS_CHANGE_ROUTES: Routes = [
   {

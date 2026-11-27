@@ -1,1 +1,1 @@
-export * from './emp-batch-reissue-task-content';
+export * from './emp-batch-reissue.task-content';

@@ -81,11 +81,11 @@ class SiteVisitRejectedOfficialLetterPreviewHandlerTest {
 
         verify(requestTaskService).findTaskById(taskId);
         verify(siteVisitOfficialNoticeService).doGenerateOfficialNoticeWithoutSave(
-            eq(request),
-            eq(reviewDecision),
-            eq(decisionNotification),
-            eq(MrtmDocumentTemplateType.SITE_VISIT_REJECTED),
-            eq("Virtual_site_visit_letter.pdf"));
+            request,
+            reviewDecision,
+            decisionNotification,
+            MrtmDocumentTemplateType.SITE_VISIT_REJECTED,
+            "Virtual_site_visit_letter.pdf");
         verifyNoMoreInteractions(requestTaskService, siteVisitOfficialNoticeService);
     }
 

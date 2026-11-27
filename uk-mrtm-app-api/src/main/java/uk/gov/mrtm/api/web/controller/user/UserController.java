@@ -21,9 +21,8 @@ import org.springframework.web.bind.annotation.RestController;
 import uk.gov.mrtm.api.web.constants.SwaggerApiInfo;
 import uk.gov.mrtm.api.web.controller.exception.ErrorResponse;
 import uk.gov.netz.api.authorization.core.domain.AppUser;
-import uk.gov.netz.api.common.config.WebAppProperties;
-import uk.gov.netz.api.feedback.UserFeedbackDto;
-import uk.gov.netz.api.feedback.UserFeedbackService;
+import uk.gov.netz.api.feedback.domain.FeedbackPayload;
+import uk.gov.netz.api.feedback.service.UserFeedbackService;
 import uk.gov.netz.api.token.FileToken;
 import uk.gov.netz.api.user.application.UserServiceDelegator;
 import uk.gov.netz.api.user.core.domain.dto.UserDTO;
@@ -50,7 +49,6 @@ public class UserController {
     private final UserServiceDelegator userServiceDelegator;
     private final UserSignatureService userSignatureService;
     private final UserFeedbackService userFeedbackService;
-    private final WebAppProperties webAppProperties;
 
     /**
      * Retrieves info of the logged in user.
@@ -101,8 +99,8 @@ public class UserController {
             content = {@Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ErrorResponse.class))})
     public ResponseEntity<Void> provideUserFeedback(
             @Parameter(hidden = true) AppUser appUser,
-            @RequestBody @Valid @Parameter(description = "The user feedback", required = true) UserFeedbackDto userFeedbackDto) {
-        userFeedbackService.sendFeedback(webAppProperties.getUrl(), userFeedbackDto);
+            @RequestBody @Valid @Parameter(description = "The user feedback", required = true) FeedbackPayload payload) {
+        userFeedbackService.submitFeedback(appUser, payload);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 }

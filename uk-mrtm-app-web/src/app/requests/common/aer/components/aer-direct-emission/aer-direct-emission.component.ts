@@ -17,7 +17,7 @@ import {
   AER_RELATED_SHIP_SELECTOR,
   AER_SUBTASK,
   AER_SUBTASK_LIST_MAP,
-} from '@requests/common/aer/aer.consts';
+} from '@requests/common/aer/aer.constants';
 import { aerDirectEmissionFormProvider } from '@requests/common/aer/components/aer-direct-emission/aer-direct-emission.form-provider';
 import { AerDirectEmissionsFormGroupModel } from '@requests/common/aer/components/aer-direct-emission/aer-direct-emission.types';
 import { TASK_FORM } from '@requests/common/task-form.token';

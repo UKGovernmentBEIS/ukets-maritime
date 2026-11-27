@@ -9,7 +9,7 @@ import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 
 import { empCommonQuery, empVariationReviewQuery } from '@requests/common/emp/+state';
 import { EmpVariationReviewTaskPayload } from '@requests/common/emp/emp.types';
-import { additionalDocumentsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { additionalDocumentsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { subtaskReviewGroupMap } from '@requests/common/emp/utils';
 import { transformWizardStepDecision } from '@requests/common/emp/utils/transform-wizard-step-decision';
 import {

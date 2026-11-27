@@ -6,7 +6,7 @@ import {
   canActivateAdditionalDocumentsStep,
   canActivateAdditionalDocumentsSummary,
 } from '@requests/common/emp/subtasks/additional-documents';
-import { additionalDocumentsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { additionalDocumentsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { AdditionalDocumentsWizardStep } from '@requests/common/utils/additional-documents';
 
 export const ADDITIONAL_DOCUMENTS_ROUTES: Routes = [

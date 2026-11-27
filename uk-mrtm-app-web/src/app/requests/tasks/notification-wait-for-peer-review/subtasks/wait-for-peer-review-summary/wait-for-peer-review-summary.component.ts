@@ -6,7 +6,7 @@ import { PageHeadingComponent, ReturnToTaskOrActionPageComponent } from '@netz/c
 import { RequestTaskStore } from '@netz/common/store';
 
 import { waitForPeerReviewQuery } from '@requests/tasks/notification-wait-for-peer-review/+state';
-import { waitForPeerReviewMap } from '@requests/tasks/notification-wait-for-peer-review/subtask-list.map';
+import { waitForPeerReviewMap } from '@requests/tasks/notification-wait-for-peer-review/wait-for-peer-review.subtask-map';
 import {
   NotificationDetailsOfChangeSummaryTemplateComponent,
   NotificationReviewDecisionSummaryTemplateComponent,

@@ -21,12 +21,12 @@ import { RequestTaskStore } from '@netz/common/store';
 import { FieldsetDirective, LegendDirective, LinkDirective, SelectComponent } from '@netz/govuk-components';
 
 import { aerCommonQuery } from '@requests/common/aer/+state';
-import { AER_SUBTASK_NEW_ENTRY_FLOW } from '@requests/common/aer/aer.consts';
+import { AER_SUBTASK_NEW_ENTRY_FLOW } from '@requests/common/aer/aer.constants';
 import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
 import { aerPortDetailsFormProvider } from '@requests/common/aer/subtasks/aer-ports/aer-port-details/aer-port-details.form-provider';
 import { AerPortDetailsFormGroupModel } from '@requests/common/aer/subtasks/aer-ports/aer-port-details/aer-port-details.types';
 import { AER_PORTS_SUB_TASK, AerPortsWizardStep } from '@requests/common/aer/subtasks/aer-ports/aer-ports.helpers';
-import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports/aer-ports-subtask-list.map';
+import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports/aer-ports.subtask-map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { DatePickerComponent, DatePickerConfig } from '@shared/components';
 import { TimeInputComponent } from '@shared/components/time-input';

@@ -2,7 +2,7 @@ import { Provider } from '@angular/core';
 
 import { CompletedWorkFormComponent, completedWorkFormProvider } from '@mi-reports/components';
 import { RegulatorOutstandingRequestComponent } from '@mi-reports/components/regulator-outstanding-request';
-import { regulatorOutstandingRequestProvider } from '@mi-reports/components/regulator-outstanding-request/regulator-outstanding-request.provider';
+import { regulatorOutstandingRequestFormProvider } from '@mi-reports/components/regulator-outstanding-request/regulator-outstanding-request.form-provider';
 import { MI_REPORT_FORM_COMPONENT } from '@mi-reports/core/mi-report.providers';
 import { MiReportType } from '@mi-reports/core/mi-report-type.enum';
 import { MI_REPORT_USE_CASE_SERVICE } from '@mi-reports/use-cases/common';
@@ -19,7 +19,7 @@ export const miReportUseCaseMap: Partial<Record<keyof typeof MiReportType, Array
     { provide: MI_REPORT_FORM_COMPONENT, useValue: CompletedWorkFormComponent },
   ],
   REGULATOR_OUTSTANDING_REQUEST_TASKS: [
-    regulatorOutstandingRequestProvider,
+    regulatorOutstandingRequestFormProvider,
     { provide: MI_REPORT_USE_CASE_SERVICE, useClass: RegulatorOutstandingRequestTasksUseCaseService },
     { provide: MI_REPORT_FORM_COMPONENT, useValue: RegulatorOutstandingRequestComponent },
   ],

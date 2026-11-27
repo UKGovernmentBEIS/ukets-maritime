@@ -26,7 +26,7 @@ class AerSecondReminderDateReachedHandlerFlowableTest {
     private AerSecondReminderDateReachedHandlerFlowable aerSecondReminderDateReachedHandler;
 
     @Test
-    public void execute() throws Exception {
+    public void execute() {
         // Arrange
         DelegateExecution execution = mock(DelegateExecution.class);
         String requestId = "request-id";

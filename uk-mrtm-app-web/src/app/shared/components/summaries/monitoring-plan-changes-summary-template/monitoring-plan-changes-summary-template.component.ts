@@ -12,7 +12,7 @@ import {
   SummaryListRowValueDirective,
 } from '@netz/govuk-components';
 
-import { monitoringPlanChangesMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
+import { monitoringPlanChangesMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import { MonitoringPlanVersionSummaryTemplateComponent } from '@shared/components/summaries/monitoring-plan-version-summary-template';
 import { NotProvidedDirective } from '@shared/directives';
 import { BooleanToTextPipe } from '@shared/pipes';

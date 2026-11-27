@@ -46,9 +46,10 @@ public class AerEmissionsValidator implements AerContextValidator {
 
         Set<String> duplicateNames = getDuplicateEmissionSourceNames(ships);
 
+        String emissionsSources = "emissionsSources";
         if (!duplicateNames.isEmpty()) {
             aerViolations.add(new AerViolation(
-                "emissionsSources",
+                emissionsSources,
                 AerViolation.ViolationMessage.DUPLICATE_EMISSIONS_SOURCE_NAME,
                 duplicateNames.toArray()));
         }
@@ -56,7 +57,7 @@ public class AerEmissionsValidator implements AerContextValidator {
         Set<String> allFuelTypesAssociated = getUnAssociatedFuelTypes(ships);
         if (!allFuelTypesAssociated.isEmpty()) {
             aerViolations.add(new AerViolation(
-                "emissionsSources",
+                emissionsSources,
                 AerViolation.ViolationMessage.FUEL_NOT_ASSOCIATED_WITH_EMISSION_SOURCES,
                 allFuelTypesAssociated.toArray()));
         }
@@ -64,7 +65,7 @@ public class AerEmissionsValidator implements AerContextValidator {
         final Set<String> invalidFuelOriginTypeNames = getDuplicateEmissionSourcesFuelTypes(ships);
         if (!invalidFuelOriginTypeNames.isEmpty()) {
             aerViolations.add(new AerViolation(
-                "emissionsSources",
+                emissionsSources,
                 AerViolation.ViolationMessage.INVALID_EMISSIONS_SOURCES_POTENTIAL_FUEL_TYPE,
                 invalidFuelOriginTypeNames.toArray()));
         }

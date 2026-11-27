@@ -38,7 +38,7 @@ class EmpVariationDetailsTest {
         Set<ConstraintViolation<EmpVariationDetails>> violations =
             validator.validate(empVariationDetails);
 
-        assertThat(violations.size()).isZero();
+        assertThat(violations).isEmpty();
     }
 
 
@@ -55,7 +55,7 @@ class EmpVariationDetailsTest {
         Set<ConstraintViolation<EmpVariationDetails>> violations =
             validator.validate(empVariationDetails);
 
-        assertThat(violations.size()).isEqualTo(2);
+        assertThat(violations).hasSize(2);
         Assertions.assertThat(violations).allMatch(violation ->
             "{emp.variation.non.significant.changes.reason}".equals(violation.getMessage())
             || "{emp.variation.significant.changes.reason}".equals(violation.getMessage()));
@@ -86,6 +86,6 @@ class EmpVariationDetailsTest {
         Set<ConstraintViolation<EmpVariationDetails>> violations =
             validator.validate(empVariationDetails);
 
-        assertThat(violations.size()).isZero();
+        assertThat(violations).isEmpty();
     }
 }

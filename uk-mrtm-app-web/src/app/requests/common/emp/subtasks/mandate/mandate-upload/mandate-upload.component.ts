@@ -12,6 +12,7 @@ import { RequestTaskStore } from '@netz/common/store';
 import { ButtonDirective, LinkDirective, WarningTextComponent } from '@netz/govuk-components';
 
 import { empCommonQuery, TASK_FORM } from '@requests/common';
+import { mandateMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { MANDATE_SUB_TASK, MandateWizardStep } from '@requests/common/emp/subtasks/mandate';
 import {
   addMandateFormGroup,
@@ -23,7 +24,6 @@ import {
   mandateCSVMapper,
   MandateUploadCSVFormModel,
 } from '@requests/common/emp/subtasks/mandate/mandate-upload/mandate-upload.map';
-import { mandateMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { DataParserWizardStepComponent } from '@shared/components';
 import { MandateRegisteredOwnersListSummaryTemplateComponent } from '@shared/components/summaries/emp/mandate/mandate-registered-owners-list-summary-template';
 import { formatDateFromString } from '@shared/utils';

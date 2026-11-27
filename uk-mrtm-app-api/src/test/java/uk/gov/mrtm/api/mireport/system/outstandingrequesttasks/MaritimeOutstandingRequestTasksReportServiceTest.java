@@ -41,7 +41,7 @@ class MaritimeOutstandingRequestTasksReportServiceTest {
         Set<String> actualRequestTasks =
                 service.getRequestTaskTypesByRoleType(appUser.getRoleType());
 
-        Assertions.assertThat(actualRequestTasks.size()).isEqualTo(expectedRequestTaskTypes.size() - 2);
+        Assertions.assertThat(actualRequestTasks).hasSize(expectedRequestTaskTypes.size() - 2);
         Assertions.assertThat(actualRequestTasks).containsAll(Set.of(MrtmRequestTaskType.EMP_ISSUANCE_APPLICATION_SUBMIT,
                 MrtmRequestTaskType.EMP_ISSUANCE_APPLICATION_REVIEW));
     }

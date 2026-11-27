@@ -24,7 +24,8 @@ import { Observable } from 'rxjs';
 import { Configuration } from '../configuration';
 import { CustomHttpParameterCodec } from '../encoder';
 import { AccountContactDTO } from '../model/accountContactDTO';
-import { AccountContactVbInfoResponse } from '../model/accountContactVbInfoResponse';
+import { MrtmAccountContactInfoResponse } from '../model/mrtmAccountContactInfoResponse';
+import { MrtmVbSiteContactSearchCriteriaDTO } from '../model/mrtmVbSiteContactSearchCriteriaDTO';
 import { BASE_PATH } from '../variables';
 
 @Service()
@@ -97,33 +98,38 @@ export class VBSiteContactsService {
    * Retrieves the accounts and verification body site contact of the accounts
    * @param page The page number starting from zero
    * @param size The page size
+   * @param searchCriteria The site contacts search criteria
    * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
    * @param reportProgress flag to report request and response progress.
    */
   public getVbSiteContacts(
     page: number,
     size: number,
+    searchCriteria: MrtmVbSiteContactSearchCriteriaDTO,
     observe?: 'body',
     reportProgress?: boolean,
     options?: { httpHeaderAccept?: 'application/json'; context?: HttpContext; transferCache?: boolean },
-  ): Observable<AccountContactVbInfoResponse>;
+  ): Observable<MrtmAccountContactInfoResponse>;
   public getVbSiteContacts(
     page: number,
     size: number,
+    searchCriteria: MrtmVbSiteContactSearchCriteriaDTO,
     observe?: 'response',
     reportProgress?: boolean,
     options?: { httpHeaderAccept?: 'application/json'; context?: HttpContext; transferCache?: boolean },
-  ): Observable<HttpResponse<AccountContactVbInfoResponse>>;
+  ): Observable<HttpResponse<MrtmAccountContactInfoResponse>>;
   public getVbSiteContacts(
     page: number,
     size: number,
+    searchCriteria: MrtmVbSiteContactSearchCriteriaDTO,
     observe?: 'events',
     reportProgress?: boolean,
     options?: { httpHeaderAccept?: 'application/json'; context?: HttpContext; transferCache?: boolean },
-  ): Observable<HttpEvent<AccountContactVbInfoResponse>>;
+  ): Observable<HttpEvent<MrtmAccountContactInfoResponse>>;
   public getVbSiteContacts(
     page: number,
     size: number,
+    searchCriteria: MrtmVbSiteContactSearchCriteriaDTO,
     observe: any = 'body',
     reportProgress: boolean = false,
     options?: { httpHeaderAccept?: 'application/json'; context?: HttpContext; transferCache?: boolean },
@@ -134,6 +140,9 @@ export class VBSiteContactsService {
     if (size === null || size === undefined) {
       throw new Error('Required parameter size was null or undefined when calling getVbSiteContacts.');
     }
+    if (searchCriteria === null || searchCriteria === undefined) {
+      throw new Error('Required parameter searchCriteria was null or undefined when calling getVbSiteContacts.');
+    }
 
     let localVarQueryParameters = new HttpParams({ encoder: this.encoder });
     if (page !== undefined && page !== null) {
@@ -141,6 +150,9 @@ export class VBSiteContactsService {
     }
     if (size !== undefined && size !== null) {
       localVarQueryParameters = this.addToHttpParams(localVarQueryParameters, <any>size, 'size');
+    }
+    if (searchCriteria !== undefined && searchCriteria !== null) {
+      localVarQueryParameters = this.addToHttpParams(localVarQueryParameters, <any>searchCriteria, 'searchCriteria');
     }
 
     let localVarHeaders = this.defaultHeaders;
@@ -183,7 +195,7 @@ export class VBSiteContactsService {
     }
 
     const localVarPath = `/v1.0/vb-site-contacts`;
-    return this.httpClient.request<AccountContactVbInfoResponse>(
+    return this.httpClient.request<MrtmAccountContactInfoResponse>(
       'get',
       `${this.configuration.basePath}${localVarPath}`,
       {

@@ -13,7 +13,7 @@ import {
   CONTROL_ACTIVITIES_SUB_TASK,
   ControlActivitiesWizardStep,
 } from '@requests/common/emp/subtasks/control-activities';
-import { controlActivitiesMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { controlActivitiesMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { subtaskReviewGroupMap } from '@requests/common/emp/utils';
 import { transformWizardStepDecision } from '@requests/common/emp/utils/transform-wizard-step-decision';
 import {

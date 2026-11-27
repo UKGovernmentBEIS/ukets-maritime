@@ -34,8 +34,6 @@ class EmpBatchReissueDocumentTemplateWorkflowParamsProviderTest {
                 .build();
 
         Map<String, Object> params = provider.constructParams(payload);
-        assertThat(params).hasSize(2);
-        assertThat(params).containsEntry("summary", summary);
-        assertThat(params).containsEntry("empConsolidationNumber", 2);
+        assertThat(params).containsExactlyInAnyOrderEntriesOf(Map.of("summary", summary, "empConsolidationNumber", 2));
     }
 }

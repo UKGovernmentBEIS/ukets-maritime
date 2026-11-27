@@ -10,7 +10,7 @@ import {
 } from '@requests/common/emp/subtasks/emissions/emissions.guard';
 import { EmissionsWizardStep } from '@requests/common/emp/subtasks/emissions/emissions.helpers';
 import { emissionsBacklinkResolver } from '@requests/common/emp/subtasks/emissions/emissions-backlink.resolver';
-import { emissionShipSubtasksMap, emissionsSubTasksMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { emissionShipSubtasksMap, emissionsSubTasksMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { HTML_DIFF } from '@shared/directives';
 
 export const EMISSIONS_ROUTES: Routes = [

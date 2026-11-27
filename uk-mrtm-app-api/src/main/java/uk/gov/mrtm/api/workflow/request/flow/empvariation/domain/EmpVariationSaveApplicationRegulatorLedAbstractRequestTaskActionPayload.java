@@ -11,7 +11,6 @@ import uk.gov.mrtm.api.emissionsmonitoringplan.domain.EmissionsMonitoringPlan;
 import uk.gov.netz.api.workflow.request.core.domain.RequestTaskActionPayload;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 @Data

@@ -14,11 +14,11 @@ import { ButtonDirective } from '@netz/govuk-components';
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
 import { followUpReviewQuery } from '@requests/tasks/notification-follow-up-review/+state';
 import { FollowUpReviewTaskPayload } from '@requests/tasks/notification-follow-up-review/follow-up-review.types';
+import { followUpReviewDecisionMap } from '@requests/tasks/notification-follow-up-review/subtasks/follow-up-review.subtask-map';
 import {
   REVIEW_DECISION_SUB_TASK,
   ReviewDecisionWizardStep,
 } from '@requests/tasks/notification-follow-up-review/subtasks/review-decision';
-import { followUpReviewDecisionMap } from '@requests/tasks/notification-follow-up-review/subtasks/subtask-list.map';
 import {
   FollowUpResponseRegulatorSummaryTemplateComponent,
   FollowUpReviewDecisionSummaryTemplateComponent,

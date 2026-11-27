@@ -52,6 +52,8 @@ public class DocumentTemplateController {
 
     private final DocumentTemplateQueryService documentTemplateQueryService;
     private final DocumentTemplateQueryOrchestratorService documentTemplateQueryOrchestratorService;
+    // Use MrtmDocumentTemplateUpdateService against DocumentTemplateUpdateService
+    // in order to clean docx core metadata (like author)
     private final DocumentTemplateUpdateService documentTemplateUpdateService;
     private final FileDtoMapper fileDtoMapper = Mappers.getMapper(FileDtoMapper.class);
 

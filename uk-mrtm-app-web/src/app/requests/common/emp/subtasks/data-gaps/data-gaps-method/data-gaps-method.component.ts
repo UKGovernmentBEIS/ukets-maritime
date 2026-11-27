@@ -8,7 +8,7 @@ import { TextareaComponent, TextInputComponent } from '@netz/govuk-components';
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
 import { DATA_GAPS_SUB_TASK, DataGapsWizardStep } from '@requests/common/emp/subtasks/data-gaps';
 import { dataGapsMethodFormProvider } from '@requests/common/emp/subtasks/data-gaps/data-gaps-method/data-gaps-method.form-provider';
-import { dataGapsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { dataGapsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { WizardStepComponent } from '@shared/components';
 

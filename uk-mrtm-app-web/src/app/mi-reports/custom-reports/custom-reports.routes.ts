@@ -14,6 +14,15 @@ export const CUSTOM_REPORTS_ROUTES: Routes = [
       import('@mi-reports/custom-reports/create-custom-report').then((c) => c.CreateCustomReportComponent),
   },
   {
+    path: 'category-definitions',
+    title: 'Category definitions',
+    data: { breadcrumb: true },
+    loadComponent: () =>
+      import('@mi-reports/custom-reports/custom-reports-category-definitions').then(
+        (c) => c.CustomReportsCategoryDefinitionsComponent,
+      ),
+  },
+  {
     path: ':id',
     // Re-fetch the report when navigating between its child pages, e.g. back to the preview after saving an edit
     runGuardsAndResolvers: 'always',

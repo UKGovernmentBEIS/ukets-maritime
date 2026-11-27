@@ -26,7 +26,7 @@ import {
   AerReviewWizardSteps,
 } from '@requests/tasks/aer-review';
 import { ReviewApplicationFormGroupModel } from '@requests/tasks/aer-review/aer-review.types';
-import { reviewApplicationFormProvider } from '@requests/tasks/aer-review/subtasks/review-application/review-application-form/review-application-form.provider';
+import { reviewApplicationFormProvider } from '@requests/tasks/aer-review/subtasks/review-application/review-application-form/review-application-form.form-provider';
 import { createAnotherRequiredChange } from '@requests/tasks/emp-review/components';
 import { MultipleFileInputComponent, WizardStepComponent } from '@shared/components';
 import { ReviewSubtaskTitlePipe } from '@shared/pipes/review-subtask-title.pipe';

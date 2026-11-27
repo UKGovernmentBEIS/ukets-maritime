@@ -17,7 +17,7 @@ import {
   REQUEST_NOTIFICATION_DATA,
   REQUEST_NOTIFICATION_PREVIEW_DOCUMENTS_ACTION,
   REQUEST_NOTIFICATION_SERVICE,
-} from '@requests/common/emp/components/request-notification-form/request-notification-form.provider';
+} from '@requests/common/emp/components/request-notification-form/request-notification-form.form-provider';
 import { taskProviders } from '@requests/common/task.providers';
 import { NotifyUsersService } from '@shared/services';
 

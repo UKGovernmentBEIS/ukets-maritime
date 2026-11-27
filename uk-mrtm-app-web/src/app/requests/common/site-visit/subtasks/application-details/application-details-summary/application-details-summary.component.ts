@@ -13,7 +13,7 @@ import {
   APPLICATION_DETAILS_SUBTASK,
   ApplicationDetailsWizardSteps,
 } from '@requests/common/site-visit/subtasks/application-details';
-import { siteVisitSubtasksMap } from '@requests/common/site-visit/subtasks/site-visit.subtasks-map';
+import { siteVisitSubtaskMap } from '@requests/common/site-visit/subtasks/site-visit.subtask-map';
 import { TaskItemStatus } from '@requests/common/task-item-status';
 import { SiteVisitSummaryTemplateComponent } from '@shared/components';
 
@@ -35,7 +35,7 @@ export class ApplicationDetailsSummaryComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly map = siteVisitSubtasksMap.applicationDetails;
+  readonly map = siteVisitSubtaskMap.applicationDetails;
   readonly wizardStep = ApplicationDetailsWizardSteps;
   readonly isEditable = this.store.select(requestTaskQuery.selectIsEditable);
   readonly siteVisitSummary = this.store.select(siteVisitCommonQuery.selectSiteVisitSummary);

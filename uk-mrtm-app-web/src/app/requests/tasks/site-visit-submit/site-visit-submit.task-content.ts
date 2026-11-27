@@ -9,7 +9,7 @@ import {
   APPLICATION_DETAILS_ROUTE_PATH,
   APPLICATION_DETAILS_SUBTASK,
 } from '@requests/common/site-visit/subtasks/application-details';
-import { siteVisitSubtasksMap } from '@requests/common/site-visit/subtasks/site-visit.subtasks-map';
+import { siteVisitSubtaskMap } from '@requests/common/site-visit/subtasks/site-visit.subtask-map';
 import { SITE_VISIT_ROUTE_PREFIX } from '@requests/tasks/site-visit-submit/site-visit-submit.constants';
 import { taskActionTypeToTitleTransformer } from '@shared/utils';
 
@@ -23,23 +23,23 @@ export const siteVisitSubmitTaskContent: RequestTaskPageContentFactory = () => {
     header: taskActionTypeToTitleTransformer(requestTaskType, year),
     sections: [
       {
-        title: siteVisitSubtasksMap.applicationDetails.caption,
+        title: siteVisitSubtaskMap.applicationDetails.caption,
         tasks: [
           {
             name: APPLICATION_DETAILS_SUBTASK,
             status: store.select(siteVisitCommonQuery.selectStatusForSubtask(APPLICATION_DETAILS_SUBTASK))(),
-            linkText: siteVisitSubtasksMap.applicationDetails.title,
+            linkText: siteVisitSubtaskMap.applicationDetails.title,
             link: `${SITE_VISIT_ROUTE_PREFIX}/${APPLICATION_DETAILS_ROUTE_PATH}`,
           },
         ],
       },
       {
-        title: siteVisitSubtasksMap.submit.caption,
+        title: siteVisitSubtaskMap.submit.caption,
         tasks: [
           {
             name: 'send-application',
             status: canSubmit ? TaskItemStatus.NOT_STARTED : TaskItemStatus.CANNOT_START_YET,
-            linkText: siteVisitSubtasksMap.submit.title,
+            linkText: siteVisitSubtaskMap.submit.title,
             link: canSubmit ? `${SITE_VISIT_ROUTE_PREFIX}/submit` : null,
           },
         ],

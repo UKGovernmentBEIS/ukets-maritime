@@ -22,15 +22,15 @@ import { EMISSIONS_SUB_TASK } from '@requests/common/components/emissions/emissi
 import {
   emissionsShipSubtaskMap,
   emissionsSubtaskMap,
-} from '@requests/common/components/emissions/emissions-subtask-list.map';
+} from '@requests/common/components/emissions/emissions.subtask-map';
+import {
+  fuelsAndEmissionFactorsFormProvider,
+  getNitrousOxideValidators,
+} from '@requests/common/components/emissions/fuels-and-emissions-factors-form/fuels-and-emissions-factors-form.form-provider';
 import {
   FUELS_AND_EMISSIONS_FORM_STEP,
   fuelsAndEmissionsFormFlowMap,
 } from '@requests/common/components/emissions/fuels-and-emissions-factors-form/fuels-and-emissions-factors-form.helper';
-import {
-  fuelsAndEmissionFactorsFormProvider,
-  getNitrousOxideValidators,
-} from '@requests/common/components/emissions/fuels-and-emissions-factors-form/fuels-and-emissions-factors-form.provider';
 import { ShipFuelOriginPipe, ShipStepTitleCustomPipe } from '@requests/common/components/emissions/pipes';
 import { ReturnToShipsListTableComponent } from '@requests/common/components/emissions/return-to-ships-list-table';
 import { TASK_FORM } from '@requests/common/task-form.token';

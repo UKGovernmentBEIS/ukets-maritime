@@ -5,6 +5,5 @@ export const empHistoryTypesMap: Record<MrtmRequestType, string> = {
   ACCOUNT_CLOSURE: 'Account closure',
   EMP_ISSUANCE: 'Application',
   EMP_REISSUE: 'Batch variation',
-  EMP_NOTIFICATION: 'Notification',
   EMP_VARIATION: 'Variation',
 };

@@ -8,7 +8,7 @@ import {
   provideFollowUpStepFlowManagers,
   provideFollowUpTaskServices,
 } from '@requests/tasks/notification-follow-up/follow-up.providers';
-import { respondToFollowUpMap } from '@requests/tasks/notification-follow-up/subtasks/subtask-list.map';
+import { respondToFollowUpMap } from '@requests/tasks/notification-follow-up/subtasks/follow-up.subtask-map';
 
 export const FOLLOW_UP_ROUTES: Routes = [
   {

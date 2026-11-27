@@ -1,8 +1,9 @@
+@let userLoaded = userLoaded$ | async;
 @if (isSummaryDisplayed) {
   <govuk-error-summary [form]="form" />
 }
-<netz-page-heading size="xl">
-  {{ (userLoaded$ | async) ? 'External contact details' : 'Add an external contact' }}
+<netz-page-heading size="xl" [caption]="userLoaded ? null : 'Add a new user'">
+  {{ userLoaded ? 'External contact details' : 'Enter external contact details' }}
 </netz-page-heading>
 
 <form (ngSubmit)="addExternalContact()" [formGroup]="form" id="add-external-contact">
@@ -22,6 +23,6 @@
   <div formControlName="description" govuk-text-input label="Description" widthClass="govuk-!-width-one-third"></div>
 
   <button netzPendingButton govukButton type="submit">
-    {{ userLoaded$ | async | submitIfEmpty }}
+    {{ userLoaded | submitIfEmpty }}
   </button>
 </form>

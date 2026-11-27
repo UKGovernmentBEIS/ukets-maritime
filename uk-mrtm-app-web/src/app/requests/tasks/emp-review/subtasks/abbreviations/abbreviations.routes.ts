@@ -5,7 +5,7 @@ import {
   canActivateAbbreviationsDecision,
   canActivateAbbreviationsStep,
 } from '@requests/common/emp/subtasks/abbreviations';
-import { abbreviationsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { abbreviationsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { backlinkResolver } from '@requests/common/task-navigation';
 import { canActivateAbbreviationsSummary } from '@requests/tasks/emp-review/subtasks/abbreviations';
 

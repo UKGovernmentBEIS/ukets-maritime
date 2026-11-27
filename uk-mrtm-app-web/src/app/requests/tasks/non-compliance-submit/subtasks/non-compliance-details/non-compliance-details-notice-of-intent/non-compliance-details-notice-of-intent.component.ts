@@ -14,7 +14,7 @@ import {
   NonComplianceDetailsStep,
   NonComplianceSubmitTaskPayload,
 } from '@requests/common/non-compliance';
-import { nonComplianceDetailsNoticeOfIntentProvider } from '@requests/tasks/non-compliance-submit/subtasks/non-compliance-details/non-compliance-details-notice-of-intent/non-compliance-details-notice-of-intent.form-provider';
+import { nonComplianceDetailsNoticeOfIntentFormProvider } from '@requests/tasks/non-compliance-submit/subtasks/non-compliance-details/non-compliance-details-notice-of-intent/non-compliance-details-notice-of-intent.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({
@@ -22,7 +22,7 @@ import { WizardStepComponent } from '@shared/components';
   imports: [RadioComponent, RadioOptionComponent, ReactiveFormsModule, WizardStepComponent],
   standalone: true,
   templateUrl: './non-compliance-details-notice-of-intent.component.html',
-  providers: [nonComplianceDetailsNoticeOfIntentProvider],
+  providers: [nonComplianceDetailsNoticeOfIntentFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NonComplianceDetailsNoticeOfIntentComponent {

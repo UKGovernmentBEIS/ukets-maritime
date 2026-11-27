@@ -153,6 +153,37 @@ public class EmpVariationAmendSubmitMapperTest {
                 .build());
     }
 
+    @Test
+    void setVariationDetailsReviewDecisionForOperatorAmend_filtersNonAmendAndNull() {
+        assertThat(empVariationAmendSubmitMapper.setVariationDetailsReviewDecisionForOperatorAmend(null)).isNull();
+        assertThat(empVariationAmendSubmitMapper.setVariationDetailsReviewDecisionForOperatorAmend(
+            EmpVariationReviewDecision.builder().type(EmpVariationReviewDecisionType.ACCEPTED).build())).isNull();
+
+        EmpVariationReviewDecision amend = EmpVariationReviewDecision.builder()
+            .type(EmpVariationReviewDecisionType.OPERATOR_AMENDS_NEEDED)
+            .details(ChangesRequiredDecisionDetails.builder()
+                .notes("notes")
+                .requiredChanges(List.of(ReviewDecisionRequiredChange.builder().reason("r").files(Set.of()).build()))
+                .build())
+            .build();
+        EmpVariationReviewDecision filtered =
+            empVariationAmendSubmitMapper.setVariationDetailsReviewDecisionForOperatorAmend(amend);
+        assertThat(filtered.getType()).isEqualTo(EmpVariationReviewDecisionType.OPERATOR_AMENDS_NEEDED);
+        assertThat(filtered.getDetails().getNotes()).isNull();
+    }
+
+    @Test
+    void setReviewGroupDecisionsForOperatorAmend_keepsOnlyAmendNeeded() {
+        UUID attachment = UUID.randomUUID();
+        Map<EmpReviewGroup, EmpVariationReviewDecision> decisions = buildReviewGroupDecisions(attachment);
+
+        Map<EmpReviewGroup, EmpVariationReviewDecision> filtered =
+            empVariationAmendSubmitMapper.setReviewGroupDecisionsForOperatorAmend(decisions);
+
+        assertThat(filtered).containsOnlyKeys(EmpReviewGroup.ABBREVIATIONS_AND_DEFINITIONS);
+        assertThat(filtered.get(EmpReviewGroup.ABBREVIATIONS_AND_DEFINITIONS).getDetails().getNotes()).isNull();
+    }
+
     private EmissionsMonitoringPlan buildEmp() {
         return EmissionsMonitoringPlan.builder()
                 .abbreviations(EmpAbbreviations.builder().exist(false).build())

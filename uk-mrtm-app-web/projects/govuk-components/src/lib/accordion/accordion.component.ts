@@ -20,18 +20,19 @@ import { AccordionItemComponent } from './accordion-item/accordion-item.componen
   imports: [AsyncPipe],
   standalone: true,
   template: `
+    @let areExpanded = areExpanded$ | async;
     <div class="govuk-accordion" [id]="id()">
       <div class="govuk-accordion__controls">
         <button
           type="button"
           class="govuk-accordion__show-all"
-          [attr.aria-expanded]="areExpanded$ | async"
+          [attr.aria-expanded]="areExpanded"
           (click)="toggleAllSections()">
           <span
             class="govuk-accordion-nav__chevron"
-            [class.govuk-accordion-nav__chevron--down]="(areExpanded$ | async) === false"></span>
+            [class.govuk-accordion-nav__chevron--down]="areExpanded === false"></span>
           <span class="govuk-accordion__show-all-text">
-            {{ (areExpanded$ | async) ? 'Hide all sections' : 'Show all sections' }}
+            {{ areExpanded ? 'Hide all sections' : 'Show all sections' }}
           </span>
         </button>
       </div>

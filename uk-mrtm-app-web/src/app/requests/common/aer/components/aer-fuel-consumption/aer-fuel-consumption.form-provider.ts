@@ -6,7 +6,7 @@ import { RequestTaskStore } from '@netz/common/store';
 import { GovukValidators } from '@netz/govuk-components';
 
 import { aerCommonQuery } from '@requests/common/aer/+state';
-import { AER_OBJECT_ROUTE_KEY } from '@requests/common/aer/aer.consts';
+import { AER_OBJECT_ROUTE_KEY } from '@requests/common/aer/aer.constants';
 import { AER_SELECT_SHIP_QUERY_SELECTOR, AerShipStateQuery } from '@requests/common/aer/components';
 import {
   AER_FUEL_CONSUMPTION_SELECTOR,

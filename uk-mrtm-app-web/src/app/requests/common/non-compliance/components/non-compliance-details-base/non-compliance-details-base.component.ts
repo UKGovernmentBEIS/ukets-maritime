@@ -9,14 +9,14 @@ import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 import { DateInputComponent, GovukSelectOption, SelectComponent, TextareaComponent } from '@netz/govuk-components';
 
 import { TASK_FORM } from '@requests/common';
-import { nonComplianceDetailsBaseProvider } from '@requests/common/non-compliance/components/non-compliance-details-base/non-compliance-details-base.form-provider';
-import { NON_COMPLIANCE_AMEND_DETAILS_SUB_TASK } from '@requests/common/non-compliance/non-compliance-amend-details/non-compliance-amend-details.const';
+import { nonComplianceDetailsBaseFormProvider } from '@requests/common/non-compliance/components/non-compliance-details-base/non-compliance-details-base.form-provider';
+import { NON_COMPLIANCE_AMEND_DETAILS_SUB_TASK } from '@requests/common/non-compliance/non-compliance-amend-details/non-compliance-amend-details.constants';
 import { NonComplianceAmendDetailsService } from '@requests/common/non-compliance/non-compliance-amend-details/services/non-compliance-amend-details.service';
 import {
   NON_COMPLIANCE_DETAILS_SUB_TASK,
   NonComplianceDetailsStep,
 } from '@requests/common/non-compliance/non-compliance-details/non-compliance-details.helpers';
-import { nonComplianceDetailsMap } from '@requests/common/non-compliance/non-compliance-details/non-compliance-details-subtask-list.map';
+import { nonComplianceDetailsMap } from '@requests/common/non-compliance/non-compliance-details/non-compliance-details.subtask-map';
 import { WizardStepComponent } from '@shared/components';
 import { NonComplianceReasonPipe } from '@shared/pipes';
 import { NON_COMPLIANCE_REASON_TYPES, NonComplianceReason } from '@shared/types';
@@ -26,7 +26,7 @@ import { NON_COMPLIANCE_REASON_TYPES, NonComplianceReason } from '@shared/types'
   imports: [DateInputComponent, SelectComponent, TextareaComponent, ReactiveFormsModule, WizardStepComponent],
   standalone: true,
   templateUrl: './non-compliance-details-base.component.html',
-  providers: [nonComplianceDetailsBaseProvider],
+  providers: [nonComplianceDetailsBaseFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NonComplianceDetailsBaseComponent {

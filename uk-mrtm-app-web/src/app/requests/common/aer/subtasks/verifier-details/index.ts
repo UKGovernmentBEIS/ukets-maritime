@@ -1,2 +1,2 @@
 export * from './verifier-details.helpers';
-export * from './verifier-details-subtask-list.map';
+export * from './verifier-details.subtask-map';

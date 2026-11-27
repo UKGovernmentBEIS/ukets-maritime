@@ -4,7 +4,7 @@ import {
   AER_VERIFIER_FINDINGS_STEP_ITEM_FORM_ADD,
   AER_VERIFIER_FINDINGS_STEP_ITEM_FORM_EDIT,
   AER_VERIFIER_FINDINGS_STEP_ITEMS_LIST,
-} from '@requests/common/aer/aer.consts';
+} from '@requests/common/aer/aer.constants';
 
 export const UNCORRECTED_MISSTATEMENTS_SUB_TASK = 'uncorrectedMisstatements';
 

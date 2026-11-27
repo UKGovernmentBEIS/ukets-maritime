@@ -18,7 +18,7 @@ import {
 
 import { guidanceQuery, GuidanceStore } from '@guidance/+state';
 import { MANAGE_GUIDANCE_FORM } from '@guidance/guidance.constants';
-import { manageDocumentsTypeFormProvider } from '@guidance/manage-documents/manage-documents-type-form/manage-documents-type-form.provider';
+import { manageDocumentsTypeFormProvider } from '@guidance/manage-documents/manage-documents-type-form/manage-documents-type-form.form-provider';
 import { WizardStepComponent } from '@shared/components';
 import { isNil } from '@shared/utils';
 

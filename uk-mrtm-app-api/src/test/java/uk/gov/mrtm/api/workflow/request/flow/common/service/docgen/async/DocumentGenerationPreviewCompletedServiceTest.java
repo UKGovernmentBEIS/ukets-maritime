@@ -1,6 +1,8 @@
 package uk.gov.mrtm.api.workflow.request.flow.common.service.docgen.async;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -119,6 +121,89 @@ class DocumentGenerationPreviewCompletedServiceTest {
 		
     	verify(requestTaskService, times(1)).findTaskById(requestTaskId);
     	verifyNoInteractions(documentGeneratorClient, fileAttachmentService);
+    }
+
+    @Test
+    void completed_whenPreviewFileMissing_skips() {
+    	Long requestTaskId = 1L;
+    	RequestGeneratedFileType fileType = RequestGeneratedFileType.EMP;
+    	FileInfoDTO fileInfoDTO = FileInfoDTO.builder().name("name").uuid("uuid").build();
+
+    	EmpVariationApplicationReviewRequestTaskPayload requestTaskPayload =
+    			EmpVariationApplicationReviewRequestTaskPayload.builder()
+    						.previewFiles(Map.of())
+    						.build();
+    	RequestTask requestTask = RequestTask.builder().payload(requestTaskPayload).build();
+		when(requestTaskService.findTaskById(requestTaskId)).thenReturn(requestTask);
+
+		cut.completed(requestTaskId, fileType, fileInfoDTO, "jobId");
+
+    	verify(requestTaskService, times(1)).findTaskById(requestTaskId);
+    	verifyNoInteractions(documentGeneratorClient, fileAttachmentService);
+    }
+
+    @Test
+    void completed_whenJobBecomesStaleAfterDownload_skipsPersist() {
+    	Long requestTaskId = 1L;
+    	RequestGeneratedFileType fileType = RequestGeneratedFileType.EMP;
+    	FileInfoDTO fileInfoDTO = FileInfoDTO.builder().name("name").uuid("uuid").build();
+    	byte[] bytes = "bytes".getBytes();
+    	String jobId = "12";
+
+    	EmpVariationApplicationReviewRequestTaskPayload beforeLockPayload =
+    			EmpVariationApplicationReviewRequestTaskPayload.builder()
+    						.previewFiles(Map.of(fileType, RequestTaskPreviewFileInfoDTO.builder()
+    								.asyncJobId(jobId)
+    								.status(RequestTaskPreviewFileStatus.IN_PROGRESS)
+    								.build()))
+    						.build();
+    	EmpVariationApplicationReviewRequestTaskPayload afterLockPayload =
+    			EmpVariationApplicationReviewRequestTaskPayload.builder()
+    						.previewFiles(Map.of(fileType, RequestTaskPreviewFileInfoDTO.builder()
+    								.asyncJobId("otherJob")
+    								.status(RequestTaskPreviewFileStatus.IN_PROGRESS)
+    								.build()))
+    						.build();
+
+		when(requestTaskService.findTaskById(requestTaskId))
+				.thenReturn(RequestTask.builder().payload(beforeLockPayload).build());
+		when(requestTaskService.findTaskByIdForUpdate(requestTaskId))
+				.thenReturn(RequestTask.builder().payload(afterLockPayload).build());
+		when(documentGeneratorClient.downloadBytes(fileInfoDTO.getUuid())).thenReturn(bytes);
+
+		cut.completed(requestTaskId, fileType, fileInfoDTO, jobId);
+
+    	verify(documentGeneratorClient, times(1)).downloadBytes(fileInfoDTO.getUuid());
+    	verifyNoInteractions(fileAttachmentService);
+    }
+
+    @Test
+    void completed_whenStatusNotInProgress_doesNotMarkCompleted() {
+    	Long requestTaskId = 1L;
+    	RequestGeneratedFileType fileType = RequestGeneratedFileType.EMP;
+    	FileInfoDTO fileInfoDTO = FileInfoDTO.builder().name("name").uuid("uuid").build();
+    	byte[] bytes = "bytes".getBytes();
+    	String jobId = "12";
+
+    	EmpVariationApplicationReviewRequestTaskPayload requestTaskPayload =
+    			EmpVariationApplicationReviewRequestTaskPayload.builder()
+    						.previewFiles(Map.of(fileType, RequestTaskPreviewFileInfoDTO.builder()
+    								.asyncJobId(jobId)
+    								.status(RequestTaskPreviewFileStatus.FAILED)
+    								.build()))
+    						.build();
+    	RequestTask requestTask = RequestTask.builder().payload(requestTaskPayload).build();
+		when(requestTaskService.findTaskById(requestTaskId)).thenReturn(requestTask);
+		when(requestTaskService.findTaskByIdForUpdate(requestTaskId)).thenReturn(requestTask);
+		when(documentGeneratorClient.downloadBytes(fileInfoDTO.getUuid())).thenReturn(bytes);
+
+		cut.completed(requestTaskId, fileType, fileInfoDTO, jobId);
+
+		assertThat(requestTaskPayload.getPreviewFiles().get(fileType).getFile()).isEqualTo(fileInfoDTO);
+		assertThat(requestTaskPayload.getPreviewFiles().get(fileType).getStatus())
+				.isEqualTo(RequestTaskPreviewFileStatus.FAILED);
+		verify(fileAttachmentService, times(1)).createFileAttachment(
+				any(FileDTO.class), eq(FileStatus.PENDING), eq(fileInfoDTO.getUuid()));
     }
     
 }

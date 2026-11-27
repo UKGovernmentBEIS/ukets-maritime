@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject } from '@angular/core';
 
 import { PanelComponent } from '@netz/govuk-components';
+
+import { ServiceFeedbackLinkService } from '@shared/services';
 
 @Component({
   selector: 'mrtm-feedback-sent',
@@ -9,4 +11,8 @@ import { PanelComponent } from '@netz/govuk-components';
   templateUrl: './feedback-sent.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FeedbackSentComponent {}
+export class FeedbackSentComponent {
+  constructor() {
+    inject(ServiceFeedbackLinkService).hideUntilDestroyed(inject(DestroyRef));
+  }
+}

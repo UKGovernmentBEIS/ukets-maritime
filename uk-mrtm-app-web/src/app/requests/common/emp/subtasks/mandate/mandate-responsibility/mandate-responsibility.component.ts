@@ -17,10 +17,10 @@ import {
 
 import { empCommonQuery } from '@requests/common/emp/+state';
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
+import { mandateMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { MANDATE_SUB_TASK, MandateWizardStep } from '@requests/common/emp/subtasks/mandate';
 import { mandateResponsibilityFormProvider } from '@requests/common/emp/subtasks/mandate/mandate-responsibility/mandate-responsibility.form-provider';
 import { MandateResponsibilityFormGroupModel } from '@requests/common/emp/subtasks/mandate/mandate-responsibility/mandate-responsibility.types';
-import { mandateMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { WizardStepComponent } from '@shared/components';
 

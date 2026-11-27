@@ -18,6 +18,7 @@ import uk.gov.mrtm.api.workflow.request.flow.empvariation.domain.EmpVariationDet
 import uk.gov.mrtm.api.workflow.request.flow.empvariation.domain.EmpVariationRegulatorLedReason;
 import uk.gov.mrtm.api.workflow.request.flow.empvariation.domain.EmpVariationRequestInfo;
 import uk.gov.mrtm.api.workflow.request.flow.empvariation.domain.EmpVariationRequestMetadata;
+import uk.gov.mrtm.api.workflow.request.flow.empvariation.domain.EmpVariationRequestPayload;
 import uk.gov.netz.api.common.constants.RoleTypeConstants;
 import uk.gov.netz.api.common.utils.DateService;
 import uk.gov.netz.api.workflow.request.core.domain.Request;
@@ -34,8 +35,8 @@ class EmpVariationDraftDataQueryServiceTest {
 
     @Test
     void getEmpVariationDraftData_operator_led() {
-    	LocalDateTime CREATION_DATE = LocalDateTime.of(2023, 6, 1, 9, 0, 0);
-        LocalDateTime SUBMISSION_DATE = LocalDateTime.of(2023, 6, 10, 9, 0, 0);
+    	LocalDateTime creationDate = LocalDateTime.of(2023, 6, 1, 9, 0, 0);
+        LocalDateTime submissionDate = LocalDateTime.of(2023, 6, 10, 9, 0, 0);
         
         EmpVariationRequestMetadata requestMetadata = EmpVariationRequestMetadata.builder()
                 .type("type")
@@ -44,8 +45,8 @@ class EmpVariationDraftDataQueryServiceTest {
         
         Request request = Request.builder()
                 .id("1")
-                .creationDate(CREATION_DATE)
-                .submissionDate(SUBMISSION_DATE)
+                .creationDate(creationDate)
+                .submissionDate(submissionDate)
                 .metadata(requestMetadata)
                 .build();
         
@@ -81,8 +82,8 @@ class EmpVariationDraftDataQueryServiceTest {
     
     @Test
     void getEmpVariationDraftData_Reg() {
-    	LocalDateTime CREATION_DATE = LocalDateTime.of(2023, 6, 1, 9, 0, 0);
-        LocalDateTime SUBMISSION_DATE = LocalDateTime.of(2023, 6, 10, 9, 0, 0);
+    	LocalDateTime creationDate = LocalDateTime.of(2023, 6, 1, 9, 0, 0);
+        LocalDateTime submissionDate = LocalDateTime.of(2023, 6, 10, 9, 0, 0);
         
         EmpVariationRequestMetadata requestMetadata = EmpVariationRequestMetadata.builder()
                 .type("type")
@@ -91,8 +92,8 @@ class EmpVariationDraftDataQueryServiceTest {
         
         Request request = Request.builder()
                 .id("1")
-                .creationDate(CREATION_DATE)
-                .submissionDate(SUBMISSION_DATE)
+                .creationDate(creationDate)
+                .submissionDate(submissionDate)
                 .metadata(requestMetadata)
                 .build();
         
@@ -149,6 +150,74 @@ class EmpVariationDraftDataQueryServiceTest {
                         .build();
 
         assertThat(cut.getEmpVariationDeterminationRegulatorLedSummary(payload)).isEmpty();
+    }
+
+    @Test
+    void getEmpVariationDeterminationSummary_whenDeterminationNull_returnsEmptyString() {
+        EmpVariationApplicationReviewRequestTaskPayload payload =
+                EmpVariationApplicationReviewRequestTaskPayload.builder().build();
+
+        assertThat(cut.getEmpVariationDeterminationSummary(payload)).isEmpty();
+    }
+
+    @Test
+    void getEmpVariationDeterminationRegulatorLedSummary_whenReasonNull_returnsEmptyString() {
+        EmpVariationApplicationSubmitRegulatorLedRequestTaskPayload payload =
+                EmpVariationApplicationSubmitRegulatorLedRequestTaskPayload.builder().build();
+
+        assertThat(cut.getEmpVariationDeterminationRegulatorLedSummary(payload)).isEmpty();
+    }
+
+    @Test
+    void getEmpVariationDeterminationSummary_fromRequest_operator() {
+        Request request = Request.builder()
+                .payload(EmpVariationRequestPayload.builder()
+                        .determination(EmpVariationDetermination.builder().summary("op-sum").build())
+                        .build())
+                .metadata(EmpVariationRequestMetadata.builder()
+                        .initiatorRoleType(RoleTypeConstants.OPERATOR)
+                        .build())
+                .build();
+
+        assertThat(cut.getEmpVariationDeterminationSummary(request)).isEqualTo("op-sum");
+    }
+
+    @Test
+    void getEmpVariationDeterminationSummary_fromRequest_operator_whenDeterminationNull_returnsEmptyString() {
+        Request request = Request.builder()
+                .payload(EmpVariationRequestPayload.builder().build())
+                .metadata(EmpVariationRequestMetadata.builder()
+                        .initiatorRoleType(RoleTypeConstants.OPERATOR)
+                        .build())
+                .build();
+
+        assertThat(cut.getEmpVariationDeterminationSummary(request)).isEmpty();
+    }
+
+    @Test
+    void getEmpVariationDeterminationSummary_fromRequest_regulator() {
+        Request request = Request.builder()
+                .payload(EmpVariationRequestPayload.builder()
+                        .reasonRegulatorLed(EmpVariationRegulatorLedReason.builder().summary("reg-sum").build())
+                        .build())
+                .metadata(EmpVariationRequestMetadata.builder()
+                        .initiatorRoleType(RoleTypeConstants.REGULATOR)
+                        .build())
+                .build();
+
+        assertThat(cut.getEmpVariationDeterminationSummary(request)).isEqualTo("reg-sum");
+    }
+
+    @Test
+    void getEmpVariationDeterminationSummary_fromRequest_regulator_whenReasonNull_returnsEmptyString() {
+        Request request = Request.builder()
+                .payload(EmpVariationRequestPayload.builder().build())
+                .metadata(EmpVariationRequestMetadata.builder()
+                        .initiatorRoleType(RoleTypeConstants.REGULATOR)
+                        .build())
+                .build();
+
+        assertThat(cut.getEmpVariationDeterminationSummary(request)).isEmpty();
     }
     
 }

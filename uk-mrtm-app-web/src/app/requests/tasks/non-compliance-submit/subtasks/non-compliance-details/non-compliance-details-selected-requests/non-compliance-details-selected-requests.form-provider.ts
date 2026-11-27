@@ -6,7 +6,7 @@ import { RequestTaskStore } from '@netz/common/store';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { nonComplianceSubmitQuery } from '@requests/tasks/non-compliance-submit/+state';
 
-export const nonComplianceDetailsSelectedRequestsProvider: Provider = {
+export const nonComplianceDetailsSelectedRequestsFormProvider: Provider = {
   provide: TASK_FORM,
   deps: [FormBuilder, RequestTaskStore],
   useFactory: (formBuilder: FormBuilder, store: RequestTaskStore) => {

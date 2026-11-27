@@ -28,4 +28,53 @@
         </sql>
         <rollback/>
     </changeSet>
+
+    <changeSet id="0_2_0_drop_au_user_role_type_views" author="P44065" runOrder="first" runAlways="true">
+        <validCheckSum>ANY</validCheckSum>
+        <sql>
+            drop view if exists sch_report_sepa.au_user_role_type cascade;
+            drop view if exists sch_report_opred.au_user_role_type cascade;
+            drop view if exists sch_report_nrw.au_user_role_type cascade;
+            drop view if exists sch_report_niea.au_user_role_type cascade;
+            drop view if exists sch_report_ea.au_user_role_type cascade;
+        </sql>
+        <rollback/>
+    </changeSet>
+
+    <changeSet id="0_2_0_create_au_user_role_type_views" author="P44065" runOrder="last" runAlways="true">
+        <validCheckSum>ANY</validCheckSum>
+        <sql>
+            create or replace view sch_report_sepa.au_user_role_type as SELECT au_urt.* FROM au_user_role_type au_urt WHERE au_urt.role_type != 'REGULATOR' OR EXISTS (SELECT 1 FROM au_authority a_au WHERE a_au.user_id = au_urt.user_id AND a_au.competent_authority = 'SCOTLAND');
+            create or replace view sch_report_opred.au_user_role_type as SELECT au_urt.* FROM au_user_role_type au_urt WHERE au_urt.role_type != 'REGULATOR' OR EXISTS (SELECT 1 FROM au_authority a_au WHERE a_au.user_id = au_urt.user_id AND a_au.competent_authority = 'OPRED');
+            create or replace view sch_report_nrw.au_user_role_type as SELECT au_urt.* FROM au_user_role_type au_urt WHERE au_urt.role_type != 'REGULATOR' OR EXISTS (SELECT 1 FROM au_authority a_au WHERE a_au.user_id = au_urt.user_id AND a_au.competent_authority = 'WALES');
+            create or replace view sch_report_niea.au_user_role_type as SELECT au_urt.* FROM au_user_role_type au_urt WHERE au_urt.role_type != 'REGULATOR' OR EXISTS (SELECT 1 FROM au_authority a_au WHERE a_au.user_id = au_urt.user_id AND a_au.competent_authority = 'NORTHERN_IRELAND');
+            create or replace view sch_report_ea.au_user_role_type as SELECT au_urt.* FROM au_user_role_type au_urt WHERE au_urt.role_type != 'REGULATOR' OR EXISTS (SELECT 1 FROM au_authority a_au WHERE a_au.user_id = au_urt.user_id AND a_au.competent_authority = 'ENGLAND');
+        </sql>
+        <rollback/>
+    </changeSet>
+
+    <changeSet id="0_2_0_drop_feedback_views" author="P44065" runOrder="first" runAlways="true">
+        <validCheckSum>ANY</validCheckSum>
+        <sql>
+            drop view if exists sch_report_sepa.feedback cascade;
+            drop view if exists sch_report_opred.feedback cascade;
+            drop view if exists sch_report_nrw.feedback cascade;
+            drop view if exists sch_report_niea.feedback cascade;
+            drop view if exists sch_report_ea.feedback cascade;
+        </sql>
+        <rollback/>
+    </changeSet>
+
+    <changeSet id="0_2_0_create_feedback_views" author="P44065" runOrder="last" runAlways="true">
+        <validCheckSum>ANY</validCheckSum>
+        <sql>
+            create or replace view sch_report_sepa.feedback as SELECT f.* FROM feedback f WHERE EXISTS (SELECT 1 FROM au_authority a_au WHERE a_au.user_id = f.submitter_id AND (a_au.competent_authority = 'SCOTLAND' OR a_au.verification_body_id IS NOT NULL OR EXISTS (select null from account a where a.id = a_au.account_id and a.competent_authority = 'SCOTLAND')));
+            create or replace view sch_report_opred.feedback as SELECT f.* FROM feedback f WHERE EXISTS (SELECT 1 FROM au_authority a_au WHERE a_au.user_id = f.submitter_id AND (a_au.competent_authority = 'OPRED' OR a_au.verification_body_id IS NOT NULL OR EXISTS (select null from account a where a.id = a_au.account_id and a.competent_authority = 'OPRED')));
+            create or replace view sch_report_nrw.feedback as SELECT f.* FROM feedback f WHERE EXISTS (SELECT 1 FROM au_authority a_au WHERE a_au.user_id = f.submitter_id AND (a_au.competent_authority = 'WALES' OR a_au.verification_body_id IS NOT NULL OR EXISTS (select null from account a where a.id = a_au.account_id and a.competent_authority = 'WALES')));
+            create or replace view sch_report_niea.feedback as SELECT f.* FROM feedback f WHERE EXISTS (SELECT 1 FROM au_authority a_au WHERE a_au.user_id = f.submitter_id AND (a_au.competent_authority = 'NORTHERN_IRELAND' OR a_au.verification_body_id IS NOT NULL OR EXISTS (select null from account a where a.id = a_au.account_id and a.competent_authority = 'NORTHERN_IRELAND')));
+            create or replace view sch_report_ea.feedback as SELECT f.* FROM feedback f WHERE EXISTS (SELECT 1 FROM au_authority a_au WHERE a_au.user_id = f.submitter_id AND (a_au.competent_authority = 'ENGLAND' OR a_au.verification_body_id IS NOT NULL OR EXISTS (select null from account a where a.id = a_au.account_id and a.competent_authority = 'ENGLAND')));
+        </sql>
+        <rollback/>
+    </changeSet>
+
 </databaseChangeLog>

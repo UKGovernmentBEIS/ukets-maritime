@@ -1,9 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 
+import { ConfigStore } from '@netz/common/config';
+
 import { ImportDataStore } from '@api-data-management/import-data/+state/import-data.store';
 import { ImportDataSelectTaskFormComponent } from '@api-data-management/import-data/import-data-select-task-form/import-data-select-task-form.component';
-import { ConfigStore } from '@core/config';
 
 describe('ImportDataSelectTaskFormComponent', () => {
   let component: ImportDataSelectTaskFormComponent;

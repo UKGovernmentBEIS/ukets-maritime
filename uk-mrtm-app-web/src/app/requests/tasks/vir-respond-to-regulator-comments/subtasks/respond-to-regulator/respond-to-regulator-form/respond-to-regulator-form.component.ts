@@ -23,7 +23,7 @@ import { virCommonQuery } from '@requests/common/vir/+state';
 import { virRespondToRegulatorCommentsQuery } from '@requests/tasks/vir-respond-to-regulator-comments/+state';
 import { VirRespondToRegulatorService } from '@requests/tasks/vir-respond-to-regulator-comments/services';
 import { VirRespondToRegulatorWizardStep } from '@requests/tasks/vir-respond-to-regulator-comments/subtasks/respond-to-regulator';
-import { respondToRegulatorFormProvider } from '@requests/tasks/vir-respond-to-regulator-comments/subtasks/respond-to-regulator/respond-to-regulator-form/respond-to-regulator-form.provider';
+import { respondToRegulatorFormProvider } from '@requests/tasks/vir-respond-to-regulator-comments/subtasks/respond-to-regulator/respond-to-regulator-form/respond-to-regulator-form.form-provider';
 import {
   VirRegulatorResponseOperatorSideSummaryTemplateComponent,
   VirVerifierRecommendationSummaryTemplateComponent,

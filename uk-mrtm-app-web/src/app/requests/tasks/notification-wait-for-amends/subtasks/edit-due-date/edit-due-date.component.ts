@@ -8,9 +8,9 @@ import { DateInputComponent } from '@netz/govuk-components';
 
 import { TASK_FORM } from '@requests/common';
 import { WaitForAmendsService } from '@requests/tasks/notification-wait-for-amends/services';
-import { waitForAmendsMap } from '@requests/tasks/notification-wait-for-amends/subtask-list.map';
 import { editDueDateFormProvider } from '@requests/tasks/notification-wait-for-amends/subtasks/edit-due-date/edit-due-date.form-provider';
 import { EDIT_DUE_DATE_SUB_TASK } from '@requests/tasks/notification-wait-for-amends/subtasks/edit-due-date/edit-due-date.helper';
+import { waitForAmendsMap } from '@requests/tasks/notification-wait-for-amends/wait-for-amends.subtask-map';
 import { WaitForAmendsTaskPayload } from '@requests/tasks/notification-wait-for-amends/wait-for-amends.types';
 import { WizardStepComponent } from '@shared/components';
 

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { identifyMaritimeOperatorMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { identifyMaritimeOperatorMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 
 export const OPERATOR_DETAILS_ROUTES: Routes = [
   {

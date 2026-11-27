@@ -90,10 +90,10 @@ class ExternalEmpValidatorTest {
 
         assertThat(be.getErrorCode()).isEqualTo(MrtmErrorCode.INVALID_EMP);
         assertThat(be.getData()).hasSize(2);
-        assertEquals(be.getData()[0].getFieldName(), "a");
-        assertEquals(be.getData()[0].getMessage(), "Registered owner IMO number should not match company IMO number | ErrorData: [b]");
-        assertEquals(be.getData()[1].getFieldName(), "c");
-        assertEquals(be.getData()[1].getMessage(), "EMP contains multiple emission sources with the same name about the same ship | ErrorData: [d]");
+        assertEquals("a", be.getData()[0].getFieldName());
+        assertEquals("Registered owner IMO number should not match company IMO number | ErrorData: [b]", be.getData()[0].getMessage());
+        assertEquals("c", be.getData()[1].getFieldName());
+        assertEquals("EMP contains multiple emission sources with the same name about the same ship | ErrorData: [d]", be.getData()[1].getMessage());
         verify(empMandateValidator).validate(mandate, emissions, companyImoNumber);
         verify(empEmissionsValidator).validate(emissions);
         verifyNoMoreInteractions(empMandateValidator, empEmissionsValidator, empValidatorService);

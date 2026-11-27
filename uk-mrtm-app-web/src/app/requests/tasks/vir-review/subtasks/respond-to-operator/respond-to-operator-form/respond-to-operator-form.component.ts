@@ -21,7 +21,7 @@ import { TASK_FORM } from '@requests/common';
 import { RESPOND_TO_OPERATOR_SUBTASK, virSubtaskList } from '@requests/common/vir';
 import { virCommonQuery } from '@requests/common/vir/+state';
 import { VirRespondToOperatorWizardStep } from '@requests/tasks/vir-review/subtasks/respond-to-operator/respond-to-operator.helpers';
-import { respondToOperatorFormProvider } from '@requests/tasks/vir-review/subtasks/respond-to-operator/respond-to-operator-form/respond-to-operator-form.provider';
+import { respondToOperatorFormProvider } from '@requests/tasks/vir-review/subtasks/respond-to-operator/respond-to-operator-form/respond-to-operator-form.form-provider';
 import { RespondToOperatorFormGroupModel } from '@requests/tasks/vir-review/subtasks/respond-to-operator/respond-to-operator-form/respond-to-operator-form.types';
 import { VirVerifierRecommendationSummaryTemplateComponent, WizardStepComponent } from '@shared/components';
 import { VirOperatorResponseSummaryTemplateComponent } from '@shared/components/summaries/vir-operator-response-summary-template';

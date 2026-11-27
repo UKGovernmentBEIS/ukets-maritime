@@ -91,6 +91,21 @@ class EmpMandateValidatorTest {
     }
 
     @Test
+    void validate_mandate_exist_withOwners_whenAccountImoNull_skipsAccountImoUniqueness() {
+        EmissionsMonitoringPlanValidationResult result = validator.validate(
+            EmpMandate.builder()
+                .exist(Boolean.TRUE)
+                .registeredOwners(Set.of(buildRegisteredOwner("9999999", Map.of("1111111", "Ship A"))))
+                .build(),
+            EmpEmissions.builder()
+                .ships(Set.of(buildEmpShipEmissions("1111111", "Ship A", ReportingResponsibilityNature.ISM_COMPANY)))
+                .build(),
+            null);
+
+        assertTrue(result.isValid());
+    }
+
+    @Test
     void validate_mandate_exist_no_ism_ships_valid() {
         Long accountId = 1L;
 

@@ -22,7 +22,7 @@ import {
   AER_REDUCTION_CLAIM_SUB_TASK,
   ReductionClaimWizardStep,
 } from '@requests/common/aer/subtasks/reduction-claim/reduction-claim.helpers';
-import { reductionClaimMap } from '@requests/common/aer/subtasks/reduction-claim/reduction-claim.map';
+import { reductionClaimMap } from '@requests/common/aer/subtasks/reduction-claim/reduction-claim.subtask-map';
 import { ReductionClaimDetailsSummaryTemplateComponent } from '@shared/components';
 import { ReductionClaimDetailsListItemDto, SubTaskListMap, WithNeedsReview } from '@shared/types';
 

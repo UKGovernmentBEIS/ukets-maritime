@@ -162,7 +162,7 @@ class EmissionsMonitoringPlanQueryServiceTest {
         when(emissionsMonitoringPlanRepository.findIdByAccountId(ACCOUNT_ID)).thenReturn(Optional.of(EMP_ID));
         final Optional<String> actual = emissionsMonitoringPlanQueryService.getEmpIdByAccountId(ACCOUNT_ID);
         assertTrue(actual.isPresent());
-        assertThat(actual.get()).isEqualTo(EMP_ID);
+        assertThat(actual).contains(EMP_ID);
     }
 
     @Test
@@ -200,7 +200,7 @@ class EmissionsMonitoringPlanQueryServiceTest {
         when(emissionsMonitoringPlanRepository.existsByIdAndFileDocumentUuid(EMP_ID, fileDocumentUuid)).thenReturn(true);
         final boolean actual = emissionsMonitoringPlanQueryService.existsContainerByIdAndFileDocumentUuid(EMP_ID, fileDocumentUuid);
 
-        assertThat(actual).isEqualTo(true);
+        assertThat(actual).isTrue();
         verify(emissionsMonitoringPlanRepository).existsByIdAndFileDocumentUuid(EMP_ID, fileDocumentUuid);
         verifyNoMoreInteractions(emissionsMonitoringPlanRepository);
         verifyNoInteractions(fileDocumentStorageService, requestRepository);

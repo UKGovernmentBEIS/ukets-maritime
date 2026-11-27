@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 import { AuthStore, selectUserRoleType } from '@netz/common/auth';
-import { ButtonDirective, DetailsComponent, LinkDirective, SelectComponent } from '@netz/govuk-components';
+import { ButtonDirective, DetailsComponent, SelectComponent } from '@netz/govuk-components';
 
 import { TASK_FORM } from '@requests/common';
 import { AutocompleteSelectComponent, AutocompleteSelectOption } from '@shared/components';
@@ -10,21 +10,14 @@ import { DashboardStore, initialDashboardFiltersAndOrderByState, selectFilters }
 import {
   ORDER_BY_FILTER_ITEMS,
   WORKFLOW_FILTER_ITEMS,
-} from '@shared/dashboard/components/dashboard-filters/dashboard-filters.consts';
+} from '@shared/dashboard/components/dashboard-filters/dashboard-filters.constants';
 import { dashboardFiltersFormProvider } from '@shared/dashboard/components/dashboard-filters/dashboard-filters.form-provider';
 import { DashboardFiltersFormGroupModel } from '@shared/dashboard/components/dashboard-filters/dashboard-filters.types';
 import { isEqual } from '@shared/utils';
 
 @Component({
   selector: 'mrtm-dashboard-filters',
-  imports: [
-    ReactiveFormsModule,
-    SelectComponent,
-    AutocompleteSelectComponent,
-    ButtonDirective,
-    DetailsComponent,
-    LinkDirective,
-  ],
+  imports: [ReactiveFormsModule, SelectComponent, AutocompleteSelectComponent, ButtonDirective, DetailsComponent],
   templateUrl: './dashboard-filters.component.html',
   providers: [dashboardFiltersFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,

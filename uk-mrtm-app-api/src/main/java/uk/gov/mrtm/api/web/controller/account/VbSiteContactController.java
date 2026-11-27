@@ -16,17 +16,21 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import uk.gov.mrtm.api.account.domain.dto.MrtmAccountContactInfoResponse;
+import uk.gov.mrtm.api.account.domain.dto.MrtmVbSiteContactSearchCriteriaDTO;
+import uk.gov.mrtm.api.account.service.MrtmAccountVbSiteContactService;
 import uk.gov.netz.api.account.domain.dto.AccountContactDTO;
-import uk.gov.netz.api.account.domain.dto.AccountContactVbInfoResponse;
 import uk.gov.netz.api.account.service.AccountVbSiteContactService;
 import uk.gov.netz.api.authorization.core.domain.AppUser;
 import uk.gov.mrtm.api.web.constants.SwaggerApiInfo;
 import uk.gov.mrtm.api.web.controller.exception.ErrorResponse;
+import uk.gov.netz.api.common.domain.PagingRequest;
 import uk.gov.netz.api.security.Authorized;
 import uk.gov.netz.api.security.AuthorizedRole;
 
@@ -44,6 +48,7 @@ import static uk.gov.mrtm.api.web.constants.SwaggerApiInfo.OK;
 public class VbSiteContactController {
 
     private final AccountVbSiteContactService accountVbSiteContactService;
+    private final MrtmAccountVbSiteContactService mrtmAccountVbSiteContactService;
 
     /**
      * Retrieves the accounts verification body site contacts in which Verifier user has access.
@@ -51,29 +56,38 @@ public class VbSiteContactController {
      * @param user {@link AppUser}
      * @param page Page number
      * @param pageSize Page size number
-     * @return {@link AccountContactVbInfoResponse}
+     * @param searchCriteria {@link MrtmVbSiteContactSearchCriteriaDTO}
+     * @return {@link MrtmAccountContactInfoResponse}
      */
     @AuthorizedRole(roleType = VERIFIER)
     @GetMapping
     @Operation(summary = "Retrieves the accounts and verification body site contact of the accounts")
     @ApiResponse(responseCode = "200", description = OK,
-            content = {@Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = AccountContactVbInfoResponse.class))})
+            content = {@Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = MrtmAccountContactInfoResponse.class))})
     @ApiResponse(responseCode = "403", description = SwaggerApiInfo.FORBIDDEN,
             content = {@Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ErrorResponse.class))})
     @ApiResponse(responseCode = "429", description = SwaggerApiInfo.TOO_MANY_REQUESTS,
             content = {@Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ErrorResponse.class))})
     @ApiResponse(responseCode = "500", description = INTERNAL_SERVER_ERROR,
             content = {@Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ErrorResponse.class))})
-    public ResponseEntity<AccountContactVbInfoResponse> getVbSiteContacts(
+    public ResponseEntity<MrtmAccountContactInfoResponse> getVbSiteContacts(
             @Parameter(hidden = true) AppUser user,
             @RequestParam("page") @Parameter(name = "page", description = "The page number starting from zero")
             @Min(value = 0, message = "{parameter.page.typeMismatch}")
             @NotNull(message = "{parameter.page.typeMismatch}") Integer page,
             @RequestParam("size") @Parameter(name = "size", description = "The page size")
             @Min(value = 1, message = "{parameter.pageSize.typeMismatch}")
-            @NotNull(message = "{parameter.pageSize.typeMismatch}") Integer pageSize) {
+            @NotNull(message = "{parameter.pageSize.typeMismatch}") Integer pageSize,
+            @Valid
+            @ModelAttribute
+            @Parameter(description = "The site contacts search criteria")
+            MrtmVbSiteContactSearchCriteriaDTO searchCriteria) {
 
-        return new ResponseEntity<>(accountVbSiteContactService.getAccountsAndVbSiteContacts(user, page, pageSize), HttpStatus.OK);
+        return new ResponseEntity<>(
+            mrtmAccountVbSiteContactService.getAccountsAndVbSiteContacts(user,
+                PagingRequest.builder().pageNumber(page).pageSize(pageSize).build(),
+                searchCriteria),
+            HttpStatus.OK);
     }
 
     /**

@@ -133,4 +133,50 @@ class EmissionsUpdatedResponseHandlerTest {
 
         verifyNoMoreInteractions(notifyRegistryEmailService, accountQueryService);
     }
+
+    @Test
+    void handleResponse_error_onlyActionErrors() {
+        AccountEmissionsUpdateEventOutcome event = AccountEmissionsUpdateEventOutcome.builder()
+            .event(AccountEmissionsUpdateEvent.builder().registryId(TEST_REGISTRY_ID).build())
+            .outcome(IntegrationEventOutcome.ERROR)
+            .errors(List.of(IntegrationEventError.ERROR_0803))
+            .build();
+        MrtmAccount account = MrtmAccount.builder()
+            .competentAuthority(CompetentAuthorityEnum.SCOTLAND)
+            .businessId(EMITTER_ID)
+            .name(ACCOUNT_NAME)
+            .build();
+        when(emailProperties.getEmail()).thenReturn(Map.of(CompetentAuthorityEnum.SCOTLAND.getCode(), "a@b.c"));
+        when(accountQueryService.getAccountByRegistryId(TEST_REGISTRY_ID.intValue())).thenReturn(account);
+
+        handler.handleResponse(event, CORRELATION_ID);
+
+        verify(notifyRegistryEmailService).notifyRegulator(org.mockito.ArgumentMatchers.argThat(params ->
+            MrtmNotificationTemplateName.REGISTRY_INTEGRATION_RESPONSE_ERROR_ACTION_TEMPLATE.equals(params.getTemplateName())
+                && params.getErrorsForMail().size() == 1));
+        verifyNoMoreInteractions(notifyRegistryEmailService);
+    }
+
+    @Test
+    void handleResponse_error_onlyInfoErrors() {
+        AccountEmissionsUpdateEventOutcome event = AccountEmissionsUpdateEventOutcome.builder()
+            .event(AccountEmissionsUpdateEvent.builder().registryId(TEST_REGISTRY_ID).build())
+            .outcome(IntegrationEventOutcome.ERROR)
+            .errors(List.of(IntegrationEventError.ERROR_0801))
+            .build();
+        MrtmAccount account = MrtmAccount.builder()
+            .competentAuthority(CompetentAuthorityEnum.SCOTLAND)
+            .businessId(EMITTER_ID)
+            .name(ACCOUNT_NAME)
+            .build();
+        when(emailProperties.getEmail()).thenReturn(Map.of(CompetentAuthorityEnum.SCOTLAND.getCode(), "a@b.c"));
+        when(accountQueryService.getAccountByRegistryId(TEST_REGISTRY_ID.intValue())).thenReturn(account);
+
+        handler.handleResponse(event, CORRELATION_ID);
+
+        verify(notifyRegistryEmailService).notifyRegulator(org.mockito.ArgumentMatchers.argThat(params ->
+            MrtmNotificationTemplateName.REGISTRY_INTEGRATION_RESPONSE_ERROR_INFO_TEMPLATE.equals(params.getTemplateName())
+                && params.getErrorsForMail().size() == 1));
+        verifyNoMoreInteractions(notifyRegistryEmailService);
+    }
 }

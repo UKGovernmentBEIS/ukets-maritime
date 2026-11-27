@@ -41,7 +41,7 @@ class DateOfNonSignificantChangeTest {
         Set<ConstraintViolation<DateOfNonSignificantChange>> violations =
                 validator.validate(dateOfNonSignificantChange);
 
-        assertThat(violations.size()).isZero();
+        assertThat(violations).isEmpty();
     }
 
     static Stream<Arguments> validDates() {
@@ -62,7 +62,7 @@ class DateOfNonSignificantChangeTest {
 
         Set<ConstraintViolation<DateOfNonSignificantChange>> violations = validator.validate(dateOfNonSignificantChange);
 
-        assertThat(violations.size()).isEqualTo(1);
+        assertThat(violations).hasSize(1);
         Assertions.assertThat(violations)
                 .extracting(ConstraintViolation::getMessage)
                 .containsExactly("{empNotification.endDate.startDate}");

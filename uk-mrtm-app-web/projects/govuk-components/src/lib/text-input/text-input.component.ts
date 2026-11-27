@@ -4,6 +4,7 @@ import {
   Component,
   computed,
   contentChild,
+  DOCUMENT,
   ElementRef,
   inject,
   input,
@@ -40,6 +41,7 @@ import { HTMLInputType } from './text-input.type';
 export class TextInputComponent extends FormInput implements ControlValueAccessor, OnInit, AfterViewInit {
   private readonly decimalPipe = inject(DecimalPipe);
   private readonly renderer = inject(Renderer2);
+  private readonly document = inject(DOCUMENT);
 
   readonly label = input<string>();
   readonly labelSize = input<LabelSizeType>('normal');
@@ -110,7 +112,7 @@ export class TextInputComponent extends FormInput implements ControlValueAccesso
       this.renderer.setProperty(
         inputValue.nativeElement,
         'value',
-        inputValue.nativeElement === document.activeElement
+        inputValue.nativeElement === this.document.activeElement
           ? value
           : numberFormat && !Number.isNaN(Number(value))
             ? this.decimalPipe.transform(value, numberFormat)
@@ -166,7 +168,7 @@ export class TextInputComponent extends FormInput implements ControlValueAccesso
           this.control.setValue(Number(value));
 
           const inputValue = this.input();
-          if (inputValue.nativeElement !== document.activeElement) {
+          if (inputValue.nativeElement !== this.document.activeElement) {
             const numberFormat = this.numberFormat();
             this.renderer.setProperty(
               inputValue.nativeElement,

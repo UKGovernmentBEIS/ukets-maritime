@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { additionalDocumentsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { additionalDocumentsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 
 export const ADDITIONAL_DOCUMENTS_ROUTES: Routes = [
   {

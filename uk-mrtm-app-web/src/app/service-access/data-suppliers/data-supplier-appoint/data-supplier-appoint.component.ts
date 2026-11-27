@@ -11,7 +11,7 @@ import { catchBadRequest, ErrorCodes } from '@netz/common/error';
 import { PendingRequestService } from '@netz/common/services';
 import { GovukSelectOption, SelectComponent } from '@netz/govuk-components';
 
-import { provideDataSupplierAppointForm } from '@service-access/data-suppliers/data-supplier-appoint/data-supplier-appoint.provider';
+import { dataSupplierAppointFormProvider } from '@service-access/data-suppliers/data-supplier-appoint/data-supplier-appoint.form-provider';
 import { APPOINT_DATA_SUPPLIER_FORM } from '@service-access/data-suppliers/data-suppliers.constants';
 import { WizardStepComponent } from '@shared/components';
 import { isNil } from '@shared/utils';
@@ -21,7 +21,7 @@ import { isNil } from '@shared/utils';
   imports: [WizardStepComponent, SelectComponent, ReactiveFormsModule],
   standalone: true,
   templateUrl: './data-supplier-appoint.component.html',
-  providers: [provideDataSupplierAppointForm],
+  providers: [dataSupplierAppointFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DataSupplierAppointComponent {
@@ -51,7 +51,7 @@ export class DataSupplierAppointComponent {
       ),
       map((dataSuppliers) => {
         return !isNil(this.dataSupplierId())
-          ? [{ text: 'No data supplier', value: -1 }].concat(dataSuppliers)
+          ? [{ text: 'Remove data supplier', value: -1 }].concat(dataSuppliers)
           : dataSuppliers;
       }),
     ),

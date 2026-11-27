@@ -5,6 +5,7 @@ import { Paging } from '@shared/types';
 
 export interface SiteContactsFilters {
   businessId?: AutocompleteSelectOption<AccountSearchResultInfoDTO['businessId']>;
+  userId?: string;
 }
 
 export interface SiteContactsState {
@@ -14,6 +15,7 @@ export interface SiteContactsState {
 
 export const initialSiteContactsFiltersState: SiteContactsFilters = {
   businessId: null,
+  userId: null,
 };
 
 export const initialState: SiteContactsState = {

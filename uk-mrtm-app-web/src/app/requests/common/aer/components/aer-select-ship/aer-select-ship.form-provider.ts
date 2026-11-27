@@ -7,12 +7,12 @@ import { AerPort } from '@mrtm/api';
 import { RequestTaskStore } from '@netz/common/store';
 import { GovukValidators } from '@netz/govuk-components';
 
-import { AER_OBJECT_ROUTE_KEY } from '@requests/common/aer/aer.consts';
-import { AER_SELECT_SHIP_QUERY_SELECTOR } from '@requests/common/aer/components/aer-select-ship/aer-select-ship.consts';
+import { AER_OBJECT_ROUTE_KEY } from '@requests/common/aer/aer.constants';
+import { AER_SELECT_SHIP_QUERY_SELECTOR } from '@requests/common/aer/components/aer-select-ship/aer-select-ship.constants';
 import { AerSelectShipFormGroupModel } from '@requests/common/aer/components/aer-select-ship/aer-select-ship.types';
 import { TASK_FORM } from '@requests/common/task-form.token';
 
-export const aerSelectShipFormGroupProvider: Provider = {
+export const aerSelectShipFormProvider: Provider = {
   provide: TASK_FORM,
   deps: [FormBuilder, ActivatedRoute, AER_OBJECT_ROUTE_KEY, RequestTaskStore],
   useFactory: (

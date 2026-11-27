@@ -1,5 +1,6 @@
 package uk.gov.mrtm.api.workflow.request.flow.empissuance.review.service;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -43,6 +44,8 @@ import uk.gov.mrtm.api.workflow.request.flow.empissuance.submit.domain.EmpIssuan
 import uk.gov.mrtm.api.workflow.request.flow.registry.service.AccountUpdatedEventAddRequestActionService;
 import uk.gov.mrtm.api.workflow.request.flow.registry.service.RegulatorNoticeEventAddRequestActionService;
 import uk.gov.netz.api.authorization.rules.domain.ResourceType;
+import uk.gov.netz.api.common.exception.BusinessException;
+import uk.gov.netz.api.common.exception.ErrorCode;
 import uk.gov.netz.api.documenttemplate.domain.DocumentTemplateStage;
 import uk.gov.netz.api.documenttemplate.domain.templateparams.TemplateParams;
 import uk.gov.netz.api.documenttemplate.service.FileDocumentGenerateServiceDelegator;
@@ -61,7 +64,6 @@ import uk.gov.netz.api.workflow.request.flow.common.service.RequestAccountContac
 import uk.gov.netz.api.workflow.request.flow.common.service.notification.DocumentTemplateGeneratorParamConstants;
 import uk.gov.netz.api.workflow.request.flow.common.service.notification.DocumentTemplateOfficialNoticeParamsProvider;
 import uk.gov.netz.api.workflow.request.flow.common.service.notification.DocumentTemplateParamsSourceData;
-import uk.gov.netz.api.workflow.request.flow.common.service.notification.OfficialNoticeSendService;
 import uk.gov.netz.integration.model.regulatornotice.RegulatorNoticeEvent;
 
 import java.util.HexFormat;
@@ -73,6 +75,7 @@ import java.util.UUID;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
@@ -501,6 +504,44 @@ class EmpIssuanceOfficialNoticeServiceTest {
             Arguments.of(true, 0),
             Arguments.of(false, 1)
         );
+    }
+
+    @Test
+    void sendOfficialNotice_whenEmpMissing_throwsResourceNotFound() {
+        FileInfoDTO officialDocFileInfoDTO = buildOfficialFileInfo();
+        String requestId = "1";
+        Long accountId = 1L;
+        DecisionNotification decisionNotification = DecisionNotification.builder()
+            .operators(Set.of("operatorUser"))
+            .signatory("signatoryUser")
+            .build();
+        Request request = Request.builder()
+            .id(requestId)
+            .requestResources(List.of(RequestResource.builder()
+                .resourceType(ResourceType.ACCOUNT)
+                .resourceId(accountId.toString())
+                .build()))
+            .payload(EmpIssuanceRequestPayload.builder()
+                .decisionNotification(decisionNotification)
+                .officialNotice(officialDocFileInfoDTO)
+                .accountOpeningEventSentToRegistry(false)
+                .build())
+            .build();
+
+        when(requestService.findRequestById(requestId)).thenReturn(request);
+        when(registryConfig.getEmail()).thenReturn("registry@pmrv.uk");
+        when(decisionNotificationUsersService.findUserEmails(decisionNotification)).thenReturn(List.of("operator1@email"));
+        when(accountQueryService.getAccountById(accountId)).thenReturn(MrtmAccount.builder().registryId(null).build());
+        when(empQueryService.getEmissionsMonitoringPlanDTOByAccountId(accountId)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> empIssuanceOfficialNoticeService.sendOfficialNotice(
+            requestId, EmpIssuanceDeterminationType.APPROVED))
+            .isInstanceOf(BusinessException.class)
+            .extracting(ex -> ((BusinessException) ex).getErrorCode())
+            .isEqualTo(ErrorCode.RESOURCE_NOT_FOUND);
+
+        verify(accountCreatedEventListenerResolver, times(0)).onAccountCreatedEvent(org.mockito.ArgumentMatchers.any());
+        verifyNoInteractions(accountUpdatedRegistryListener, accountUpdatedEventRequestActionService);
     }
 
     @ParameterizedTest

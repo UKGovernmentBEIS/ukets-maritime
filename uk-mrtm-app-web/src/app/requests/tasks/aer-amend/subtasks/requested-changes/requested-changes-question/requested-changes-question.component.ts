@@ -7,7 +7,7 @@ import { TaskService } from '@netz/common/forms';
 import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 import { CheckboxComponent, CheckboxesComponent } from '@netz/govuk-components';
 
-import { regulatorCommentsSubtaskMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { regulatorCommentsSubtaskMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { aerAmendQuery } from '@requests/tasks/aer-amend/+state';
 import { AER_SUBTASK_TITLES_MAP } from '@requests/tasks/aer-amend/aer-amend.helpers';
@@ -16,7 +16,7 @@ import {
   REQUESTED_CHANGES_SUB_TASK,
   RequestedChangesWizardStep,
 } from '@requests/tasks/aer-amend/subtasks/requested-changes/requested-changes.helpers';
-import { requestedChangesQuestionFormProvider } from '@requests/tasks/aer-amend/subtasks/requested-changes/requested-changes-question/requested-changes-question.form.provider';
+import { requestedChangesQuestionFormProvider } from '@requests/tasks/aer-amend/subtasks/requested-changes/requested-changes-question/requested-changes-question.form-provider';
 import { ReviewReturnForAmendsSubtaskSummaryTemplateComponent, WizardStepComponent } from '@shared/components';
 
 @Component({

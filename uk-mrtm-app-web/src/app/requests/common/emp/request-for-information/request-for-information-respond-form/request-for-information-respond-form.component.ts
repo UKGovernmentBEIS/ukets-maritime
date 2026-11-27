@@ -10,7 +10,7 @@ import { TextareaComponent } from '@netz/govuk-components';
 
 import { empCommonQuery } from '@requests/common/emp/+state';
 import { rfiRespondQuery } from '@requests/common/emp/request-for-information/+state';
-import { requestForInformationRespondFormProvider } from '@requests/common/emp/request-for-information/request-for-information-respond-form/request-for-information-respond-form.provider';
+import { requestForInformationRespondFormProvider } from '@requests/common/emp/request-for-information/request-for-information-respond-form/request-for-information-respond-form.form-provider';
 import { RequestForInformationApiService } from '@requests/common/emp/request-for-information/services';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { MultipleFileInputComponent, SummaryDownloadFilesComponent, WizardStepComponent } from '@shared/components';

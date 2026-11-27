@@ -4,8 +4,8 @@ import { Router, UrlTree } from '@angular/router';
 import { combineLatest, first, map, Observable, switchMap } from 'rxjs';
 
 import { AuthStore, selectIsLoggedIn, selectUserState, selectUserTerms } from '@netz/common/auth';
+import { ConfigStore, selectIsFeatureEnabled } from '@netz/common/config';
 
-import { ConfigStore, selectIsFeatureEnabled } from '@core/config';
 import { AuthService } from '@core/services/auth.service';
 import { LatestTermsStore } from '@core/store/latest-terms/latest-terms.store';
 import { hasNoAuthority, shouldShowAccepted, shouldShowDisabled } from '@core/util/user-status-util';
@@ -28,8 +28,8 @@ export const landingPageGuard: () => Observable<boolean | UrlTree> = () => {
     switchMap(() =>
       combineLatest([
         authSrc$,
-        configStore.pipe(selectIsFeatureEnabled('terms')),
-        configStore.pipe(selectIsFeatureEnabled('serviceGatewayEnabled')),
+        configStore.rxSelect(selectIsFeatureEnabled('terms')),
+        configStore.rxSelect(selectIsFeatureEnabled('serviceGatewayEnabled')),
         latestTermsStore,
       ]),
     ),

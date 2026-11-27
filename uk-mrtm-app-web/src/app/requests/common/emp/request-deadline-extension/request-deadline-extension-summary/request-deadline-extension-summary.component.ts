@@ -10,7 +10,7 @@ import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 import { ButtonDirective } from '@netz/govuk-components';
 
 import { rdeQuery } from '@requests/common/emp/request-deadline-extension/+state';
-import { RdeWizardSteps } from '@requests/common/emp/request-deadline-extension/request-deadline-extension.consts';
+import { RdeWizardSteps } from '@requests/common/emp/request-deadline-extension/request-deadline-extension.constants';
 import {
   RequestDeadlineExtensionApiService,
   RequestDeadlineExtensionStore,

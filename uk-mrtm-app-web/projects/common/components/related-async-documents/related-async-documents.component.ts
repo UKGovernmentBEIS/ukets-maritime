@@ -1,21 +1,30 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, Signal, untracked } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  Signal,
+  signal,
+  untracked,
+} from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { UntypedFormGroup } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
-import { catchError, combineLatest, of, Subject, switchMap, take, takeWhile, timer } from 'rxjs';
+import { catchError, combineLatest, of, Subject, switchMap, take, takeWhile, tap, timer } from 'rxjs';
 
 import {
   DecisionNotification,
   DocumentPreviewService,
-  EmpVariationApplicationReviewRequestTaskPayload,
   RequestDetailsDTO,
   RequestTaskDTO,
   RequestTaskPreviewFileInfoDTO,
-  TasksService,
 } from '@mrtm/api';
 
 import { AuthStore, selectUserId } from '@netz/common/auth';
+import { ConfigStore, selectConfigProperty } from '@netz/common/config';
 import { GovukDatePipe } from '@netz/common/pipes';
 import { requestTaskQuery, RequestTaskStore } from '@netz/common/store';
 import { LinkDirective } from '@netz/govuk-components';
@@ -25,9 +34,6 @@ import { LoadingSpinnerComponent } from '../loading-spinner';
 import { PreviewAsyncDocument } from './related-async-documents.providers';
 
 type TaskPreviewFile = PreviewAsyncDocument & RequestTaskPreviewFileInfoDTO;
-
-const POLLING_INTERVAL = 30000;
-const MAX_POLL_ATTEMPTS = 60;
 
 @Component({
   selector: 'netz-related-async-documents',
@@ -39,17 +45,24 @@ const MAX_POLL_ATTEMPTS = 60;
 })
 export class RelatedAsyncDocumentsComponent {
   private readonly authStore: AuthStore = inject(AuthStore);
-  private readonly tasksService: TasksService = inject(TasksService);
   private readonly documentPreviewService: DocumentPreviewService = inject(DocumentPreviewService);
   private readonly requestTaskStore: RequestTaskStore = inject(RequestTaskStore);
   private readonly notificationBannerStore = inject(FeedbackBannerStore);
+  private readonly configStore = inject(ConfigStore);
 
   readonly fileDownloadPrePath = input<Array<string>>([]);
   readonly previewDocuments = input.required<PreviewAsyncDocument[]>();
   readonly taskId = input.required<RequestTaskDTO['id'] | RequestDetailsDTO['id']>();
   readonly decisionNotification = input<DecisionNotification>();
 
+  /**
+   * Set when polling runs out of attempts while a file is still IN_PROGRESS. Generation is queued on the
+   * backend, so it may still finish later; the user can then check its status again on demand.
+   */
+  readonly generationTimedOut = signal(false);
   private readonly statePreviewFiles = this.requestTaskStore.select(requestTaskQuery.selectPreviewFiles);
+  private readonly pollingInterval = this.configStore.select(selectConfigProperty('documentPreviewPollingInterval'));
+  private readonly maxPollAttempts = this.configStore.select(selectConfigProperty('documentPreviewMaxPollAttempts'));
   private readonly refreshTrigger$ = new Subject();
   /**
    * If refreshTrigger$ === 1, it initiates a polling mechanism using a timer.
@@ -77,8 +90,14 @@ export class RelatedAsyncDocumentsComponent {
   });
   private readonly formGroup: UntypedFormGroup = new UntypedFormGroup({});
 
+  /**
+   * Initializes document generation monitoring for the current task.
+   *
+   * Resumes polling when files are already in progress, such as after a page refresh,
+   * and registers a reactive effect that updates business or request errors when
+   * document generation fails or file-level failures are detected.
+   */
   constructor() {
-    // a task may load with a generation already running (e.g. page refresh); resume polling for it
     if (this.hasInProgressFiles()) {
       this.refreshTrigger$.next(1);
     }
@@ -123,13 +142,23 @@ export class RelatedAsyncDocumentsComponent {
   }
 
   /**
+   * Resumes polling after a timeout, starting with an immediate status check
+   */
+  refreshGenerationStatus(): void {
+    this.generationTimedOut.set(false);
+    this.refreshTrigger$.next(1);
+  }
+
+  /**
    * Initiates polling to fetch task item information by ID at a set interval until a specific condition is met.
    */
   private pollTaskItem(id: number) {
-    return timer(0, POLLING_INTERVAL).pipe(
-      take(MAX_POLL_ATTEMPTS),
+    let stillInProgress = false;
+
+    return timer(0, Number(this.pollingInterval())).pipe(
+      take(Number(this.maxPollAttempts())),
       switchMap(() =>
-        this.tasksService.getTaskItemInfoById(id as number).pipe(
+        this.documentPreviewService.getDocumentPreviewStatus(id as number).pipe(
           catchError(() => {
             this.setRequestErrors();
             return of(null);
@@ -139,15 +168,23 @@ export class RelatedAsyncDocumentsComponent {
       takeWhile((response) => {
         if (response) {
           this.clearFormErrors();
-          const payload = response?.requestTask?.payload as EmpVariationApplicationReviewRequestTaskPayload;
-          this.requestTaskStore.setPreviewFiles(payload?.previewFiles);
-          this.requestTaskStore.setFinalDocumentsGenerationInProgress(payload?.finalDocumentsGenerationInProgress);
-          this.requestTaskStore.setFinalDocumentsGenerationSuccessful(payload?.finalDocumentsGenerationSuccessful);
+          this.requestTaskStore.setPreviewFiles(response?.previewFiles);
+          this.requestTaskStore.setFinalDocumentsGenerationInProgress(response?.finalDocumentsGenerationInProgress);
+          this.requestTaskStore.setFinalDocumentsGenerationSuccessful(response?.finalDocumentsGenerationSuccessful);
 
-          return this.hasInProgressFiles();
+          stillInProgress = this.hasInProgressFiles();
+          return stillInProgress;
         }
+        stillInProgress = false;
         return false;
       }, true),
+      tap({
+        complete: () => {
+          if (stillInProgress) {
+            this.generationTimedOut.set(true);
+          }
+        },
+      }),
     );
   }
 

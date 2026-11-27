@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { variationDetailsSubtaskMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { variationDetailsSubtaskMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   canActivateRegulatorVariationDetailsStep,
   canActivateRegulatorVariationDetailsSummary,

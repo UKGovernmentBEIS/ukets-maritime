@@ -16,12 +16,12 @@ import {
   AER_SELECT_SHIP_STEP,
   AER_SUBTASK,
   AER_SUBTASK_LIST_MAP,
-} from '@requests/common/aer/aer.consts';
+} from '@requests/common/aer/aer.constants';
 import {
   AER_SELECT_SHIP_SUBMIT_NEXT_STEP,
   AER_SELECT_SHIPS_ITEMS_SELECTOR,
-} from '@requests/common/aer/components/aer-select-ship/aer-select-ship.consts';
-import { aerSelectShipFormGroupProvider } from '@requests/common/aer/components/aer-select-ship/aer-select-ship.form-provider';
+} from '@requests/common/aer/components/aer-select-ship/aer-select-ship.constants';
+import { aerSelectShipFormProvider } from '@requests/common/aer/components/aer-select-ship/aer-select-ship.form-provider';
 import { AerSelectShipFormGroupModel } from '@requests/common/aer/components/aer-select-ship/aer-select-ship.types';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { TaskItemStatus } from '@requests/common/task-item-status';
@@ -33,7 +33,7 @@ import { SubTaskListMap } from '@shared/types';
   imports: [WizardStepComponent, SelectComponent, ReactiveFormsModule, LinkDirective, RouterLink],
   standalone: true,
   templateUrl: './aer-select-ship.component.html',
-  providers: [aerSelectShipFormGroupProvider],
+  providers: [aerSelectShipFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AerSelectShipComponent {

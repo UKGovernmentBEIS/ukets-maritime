@@ -1,1 +1,1 @@
-export * from './registry-integration.api-service';
+export * from './registry-integration-api.service';

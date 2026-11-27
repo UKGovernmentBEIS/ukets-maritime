@@ -81,11 +81,11 @@ class SiteVisitApprovedOfficialLetterPreviewHandlerTest {
 
         verify(requestTaskService).findTaskById(taskId);
         verify(siteVisitOfficialNoticeService).doGenerateOfficialNoticeWithoutSave(
-            eq(request),
-            eq(reviewDecision),
-            eq(decisionNotification),
-            eq(MrtmDocumentTemplateType.SITE_VISIT_APPROVED),
-            eq("Virtual_site_visit_letter.pdf"));
+            request,
+            reviewDecision,
+            decisionNotification,
+            MrtmDocumentTemplateType.SITE_VISIT_APPROVED,
+            "Virtual_site_visit_letter.pdf");
         verifyNoMoreInteractions(requestTaskService, siteVisitOfficialNoticeService);
     }
 

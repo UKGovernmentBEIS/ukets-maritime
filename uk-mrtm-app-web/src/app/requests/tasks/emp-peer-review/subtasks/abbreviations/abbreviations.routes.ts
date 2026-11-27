@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { abbreviationsMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { abbreviationsMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 
 export const ABBREVIATIONS_ROUTES: Routes = [
   {

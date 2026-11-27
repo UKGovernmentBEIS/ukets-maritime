@@ -106,6 +106,22 @@ class AerShipAggregatedDataValidatorTest {
     }
 
     @Test
+    void validate_emptyAggregatedEmissions_valid() {
+        AerContainer aerContainer = AerContainer.builder()
+            .aer(Aer.builder()
+                .emissions(AerEmissions.builder().ships(Set.of()).build())
+                .portEmissions(AerPortEmissions.builder().ports(Set.of()).build())
+                .voyageEmissions(AerVoyageEmissions.builder().voyages(Set.of()).build())
+                .aggregatedData(AerAggregatedData.builder().emissions(Set.of()).build())
+                .build())
+            .build();
+
+        AerValidationResult result = validator.validate(aerContainer, ACCOUNT_ID);
+
+        assertTrue(result.isValid());
+    }
+
+    @Test
     void validate_ship_not_found_in_list_of_ships() {
         Set<AerFuelsAndEmissionsFactors> fuelsAndEmissionsFactors = getAerFuelsAndEmissionsFactors();
         AerPortEmissionsMeasurement emissionsMeasurement = getAerPortEmissionsMeasurement();
@@ -381,15 +397,6 @@ class AerShipAggregatedDataValidatorTest {
             .ch4(new BigDecimal("2"))
             .n2o(new BigDecimal("3"))
             .total(new BigDecimal("6"))
-            .build();
-    }
-
-    private AerPortEmissionsMeasurement getZeroAerPortEmissionsMeasurement() {
-        return AerPortEmissionsMeasurement.builder()
-            .co2(new BigDecimal("0"))
-            .ch4(new BigDecimal("0"))
-            .n2o(new BigDecimal("0"))
-            .total(new BigDecimal("0"))
             .build();
     }
 }

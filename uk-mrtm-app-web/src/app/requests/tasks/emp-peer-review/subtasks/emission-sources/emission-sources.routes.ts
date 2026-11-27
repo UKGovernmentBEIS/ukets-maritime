@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { emissionSourcesMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { emissionSourcesMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 
 export const EMISSION_SOURCE_ROUTES: Routes = [
   {

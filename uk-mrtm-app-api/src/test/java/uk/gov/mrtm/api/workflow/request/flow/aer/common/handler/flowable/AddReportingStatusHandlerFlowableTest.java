@@ -15,7 +15,6 @@ import uk.gov.netz.api.workflow.request.core.service.RequestService;
 import uk.gov.netz.api.workflow.request.flow.common.constants.BpmnProcessConstants;
 
 import java.time.Year;
-import java.util.Date;
 import java.util.List;
 
 import static org.mockito.Mockito.mock;
@@ -36,10 +35,9 @@ class AddReportingStatusHandlerFlowableTest {
     private RequestService requestService;
 
     @Test
-    public void execute() throws Exception {
+    public void execute() {
         DelegateExecution execution = mock(DelegateExecution.class);
         String requestId = "request-id";
-        Date expirationDate = new Date();
         Long accountId = 123L;
         Year year = Year.of(2020);
         Request request = Request.builder()

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { waitForPeerReviewMap } from '@requests/tasks/notification-wait-for-peer-review/subtask-list.map';
+import { waitForPeerReviewMap } from '@requests/tasks/notification-wait-for-peer-review/wait-for-peer-review.subtask-map';
 
 export const WAIT_FOR_PEER_REVIEW_ROUTES: Routes = [
   {

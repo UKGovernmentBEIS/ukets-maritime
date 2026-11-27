@@ -33,7 +33,6 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -65,7 +64,7 @@ class VirOfficialNoticeServiceTest {
     @Mock
     private MrtmDocumentTemplateAccountDataCollectFromAccountService accountTemplateDataFromAccountService;
 
-    private final String FILE_NAME = "Recommended_improvements.pdf";
+    private static final String FILE_NAME = "Recommended_improvements.pdf";
 
     @Test
     void generateAndSaveRecommendedImprovementsOfficialNotice() {
@@ -130,9 +129,9 @@ class VirOfficialNoticeServiceTest {
                 .constructTemplateParams(paramsSourceData);
         verify(fileDocumentGenerateServiceDelegator, times(1))
                 .generateAndSaveFileDocument(
-                        eq(MrtmDocumentTemplateType.VIR_REVIEWED),
-                        eq(templateParams),
-                        eq(FILE_NAME)
+                        MrtmDocumentTemplateType.VIR_REVIEWED,
+                        templateParams,
+                        FILE_NAME
                 );
         verify(accountTemplateDataFromAccountService, times(1)).collect(request.getAccountId());
     }

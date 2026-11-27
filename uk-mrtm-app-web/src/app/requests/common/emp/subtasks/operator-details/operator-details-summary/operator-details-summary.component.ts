@@ -17,7 +17,7 @@ import {
   empVariationReviewQuery,
 } from '@requests/common/emp/+state';
 import { EmpCommonTaskPayload } from '@requests/common/emp/emp.types';
-import { identifyMaritimeOperatorMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { identifyMaritimeOperatorMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { OperatorDetailsSummaryTemplateComponent, ReviewDecisionSummaryTemplateComponent } from '@shared/components';
 import { VariationRegulatorDecisionPartialSummaryTemplateComponent } from '@shared/components/summaries/variation-regulator-decision-partial-summary-template';
 import { AttachedFile, EmpVariationReviewDecisionDto, SubTaskListMap } from '@shared/types';

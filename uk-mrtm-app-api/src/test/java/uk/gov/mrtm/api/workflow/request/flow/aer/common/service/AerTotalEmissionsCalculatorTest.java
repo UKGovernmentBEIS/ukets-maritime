@@ -20,6 +20,7 @@ import java.util.Set;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
@@ -210,6 +211,29 @@ class AerTotalEmissionsCalculatorTest {
                         null, AerSmf.builder().build()
                 )
         );
+    }
+
+    @org.junit.jupiter.api.Test
+    void calculate_nullAer_noop() {
+        assertDoesNotThrow(() -> calculator.calculateEmissions(null));
+    }
+
+    @org.junit.jupiter.api.Test
+    void calculate_whenSmfDetailsNull_usesZeroErc() {
+        Aer aer = Aer.builder()
+            .aggregatedData(AerAggregatedData.builder()
+                .emissions(Set.of(buildAerShipAggregatedData(
+                    buildAerPortEmissionsMeasurement(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO),
+                    buildAerPortEmissionsMeasurement(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO))))
+                .build())
+            .smf(AerSmf.builder().smfDetails(null).build())
+            .build();
+
+        calculator.calculateEmissions(aer);
+
+        assertNotNull(aer.getTotalEmissions());
+        assertThat(aer.getTotalEmissions().getLessEmissionsReductionClaim().getCo2())
+            .isEqualByComparingTo(BigDecimal.ZERO.setScale(7));
     }
 
     private static AerPortEmissionsMeasurement buildAerPortEmissionsMeasurement(BigDecimal co2, BigDecimal ch4, BigDecimal no2) {

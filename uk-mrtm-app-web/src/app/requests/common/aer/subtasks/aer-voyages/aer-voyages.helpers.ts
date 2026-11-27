@@ -7,7 +7,7 @@ import {
   AER_EMISSIONS_CALCULATIONS_STEP,
   AER_FUEL_CONSUMPTION_STEP,
   AER_SELECT_SHIP_STEP,
-} from '@requests/common/aer/aer.consts';
+} from '@requests/common/aer/aer.constants';
 import { AerVoyageItem } from '@requests/common/aer/aer.types';
 import { TaskItemStatus } from '@requests/common/task-item-status';
 import { AER_PORT_COUNTRIES, AER_PORT_COUNTRY_PORTS } from '@shared/constants';

@@ -168,31 +168,36 @@ public class ThirdPartyDataManagementViewAvailableToImportQueryService {
             searchCriteria.getSortBy().getColumn(),
             searchCriteria.getDirection().name());
 
+        String empRequestTaskTypesParameterName = "empRequestTaskTypes";
+        String aerRequestTaskTypesParameterName = "aerRequestTaskTypes";
+        String accountIdsParameterName = "accountIds";
+        String yearParameterName = "year";
+        String requestTypeParameterName = "requestType";
         List<ThirdPartyDataManagementAvailableToImportItem> items = entityManager
             .createNativeQuery(sql, MrtmAccount.THIRD_PARTY_AVAILABLE_DATA_DTO_RESULT_MAPPER)
             .setFirstResult(pagingRequest.getPageNumber() * pagingRequest.getPageSize())
             .setMaxResults(pagingRequest.getPageSize())
-            .setParameter("empRequestTaskTypes", empTasks)
-            .setParameter("aerRequestTaskTypes", aerTasks)
-            .setParameter("accountIds", accountIds)
-            .setParameter("year", searchCriteria.getYear())
-            .setParameter("requestType", requestType)
+            .setParameter(empRequestTaskTypesParameterName, empTasks)
+            .setParameter(aerRequestTaskTypesParameterName, aerTasks)
+            .setParameter(accountIdsParameterName, accountIds)
+            .setParameter(yearParameterName, searchCriteria.getYear())
+            .setParameter(requestTypeParameterName, requestType)
             .getResultList();
 
         long totalItems = (Long) entityManager.createNativeQuery(COUNT_SQL)
-            .setParameter("empRequestTaskTypes", empTasks)
-            .setParameter("aerRequestTaskTypes", aerTasks)
-            .setParameter("accountIds", accountIds)
-            .setParameter("year", searchCriteria.getYear())
-            .setParameter("requestType", requestType)
+            .setParameter(empRequestTaskTypesParameterName, empTasks)
+            .setParameter(aerRequestTaskTypesParameterName, aerTasks)
+            .setParameter(accountIdsParameterName, accountIds)
+            .setParameter(yearParameterName, searchCriteria.getYear())
+            .setParameter(requestTypeParameterName, requestType)
             .getSingleResult();
 
         long totalAccounts = (Long) entityManager.createNativeQuery(ACCOUNT_COUNT_SQL)
-            .setParameter("empRequestTaskTypes", empTasks)
-            .setParameter("aerRequestTaskTypes", aerTasks)
-            .setParameter("accountIds", accountIds)
-            .setParameter("year", searchCriteria.getYear())
-            .setParameter("requestType", requestType)
+            .setParameter(empRequestTaskTypesParameterName, empTasks)
+            .setParameter(aerRequestTaskTypesParameterName, aerTasks)
+            .setParameter(accountIdsParameterName, accountIds)
+            .setParameter(yearParameterName, searchCriteria.getYear())
+            .setParameter(requestTypeParameterName, requestType)
             .getSingleResult();
 
         return ThirdPartyDataManagementAvailableToImportResponseDTO.builder()

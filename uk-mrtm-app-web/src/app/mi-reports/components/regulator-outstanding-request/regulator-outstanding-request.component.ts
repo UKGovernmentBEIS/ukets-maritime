@@ -25,10 +25,12 @@ export class RegulatorOutstandingRequestComponent {
   public readonly regulatorsOptions = toSignal(
     this.regulatorAuthoritiesService.getCaRegulators().pipe(
       map((res) =>
-        (res?.caUsers ?? []).map((regulator) => ({
-          value: regulator.userId,
-          label: `${regulator.firstName} ${regulator.lastName}`,
-        })),
+        (res?.caUsers ?? [])
+          .map((regulator) => ({
+            value: regulator.userId,
+            label: `${regulator.firstName} ${regulator.lastName}`,
+          }))
+          .sort(this.byLabel),
       ),
     ),
   );
@@ -36,11 +38,17 @@ export class RegulatorOutstandingRequestComponent {
   public readonly taskTypes = toSignal(
     this.miReportService.getRegulatorRequestTaskTypes().pipe(
       map((taskTypes) =>
-        taskTypes.map((taskType) => ({
-          value: taskType,
-          label: getTitleByWorkflowTaskName(taskType),
-        })),
+        taskTypes
+          .map((taskType) => ({
+            value: taskType,
+            label: getTitleByWorkflowTaskName(taskType),
+          }))
+          .sort(this.byLabel),
       ),
     ),
   );
+
+  private byLabel(a: { label: string }, b: { label: string }): number {
+    return a.label.localeCompare(b.label, 'en-GB', { sensitivity: 'base' });
+  }
 }

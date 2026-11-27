@@ -53,7 +53,8 @@ public class MaritimeOutstandingRequestTasksRepository implements OutstandingReq
         if (!params.getUserIds().isEmpty()) {
             query.setParameter("userIds", params.getUserIds());
         }
-        List resultList = query
+
+        return query
             .unwrap(NativeQuery.class)
             .setParameter("requestTaskTypes", params.getRequestTaskTypes())
             .addScalar("accountId", StandardBasicTypes.STRING)
@@ -84,7 +85,5 @@ public class MaritimeOutstandingRequestTasksRepository implements OutstandingReq
                     (String) map.get("accountStatus"));
             })
             .getResultList();
-
-        return resultList;
     }
 }

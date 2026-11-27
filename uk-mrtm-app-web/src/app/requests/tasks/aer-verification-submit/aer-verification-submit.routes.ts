@@ -19,7 +19,7 @@ import {
   UNCORRECTED_NON_CONFORMITIES_SUB_TASK_PATH,
   VERIFIER_DETAILS_SUB_TASK_PATH,
 } from '@requests/common/aer';
-import { AER_VERIFICATION_RETURN_TO_OPERATOR_ROUTE } from '@requests/common/aer/aer.consts';
+import { AER_VERIFICATION_RETURN_TO_OPERATOR_ROUTE } from '@requests/common/aer/aer.constants';
 import {
   AER_AGGREGATED_DATA_SUB_TASK_PATH,
   aerAggregatedDataSubtasksListMap,
@@ -34,7 +34,7 @@ import { AER_REDUCTION_CLAIM_SUB_TASK, reductionClaimMap } from '@requests/commo
 import { emissionsShipSubtaskMap } from '@requests/common/components/emissions';
 import { EMISSIONS_SUB_TASK_PATH } from '@requests/common/components/emissions/emissions.helpers';
 import { OPERATOR_DETAILS_SUB_TASK_PATH, operatorDetailsMap } from '@requests/common/components/operator-details';
-import { emissionsSubTasksMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { emissionsSubTasksMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { IMPORT_THIRD_PARTY_DATA_PROVIDER_ROUTE_PATH } from '@requests/common/third-party-data-provider';
 import { ADDITIONAL_DOCUMENTS_SUB_TASK_PATH } from '@requests/common/utils/additional-documents';
 import { canActivateAerVerificationSubmitSendReportAction } from '@requests/tasks/aer-verification-submit/aer-verification-submit.guard';

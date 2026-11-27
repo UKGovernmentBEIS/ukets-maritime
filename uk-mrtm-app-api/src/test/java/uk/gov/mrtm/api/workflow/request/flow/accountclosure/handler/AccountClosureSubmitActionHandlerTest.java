@@ -1,6 +1,5 @@
 package uk.gov.mrtm.api.workflow.request.flow.accountclosure.handler;
 
-
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -12,12 +11,10 @@ import uk.gov.mrtm.api.integration.registry.regulatornotice.domain.MrtmRegulator
 import uk.gov.mrtm.api.integration.registry.regulatornotice.domain.MrtmRegulatorNoticeNotificationType;
 import uk.gov.mrtm.api.integration.registry.regulatornotice.domain.RegulatorNoticeSubmittedEventDetails;
 import uk.gov.mrtm.api.integration.registry.regulatornotice.request.MaritimeRegulatorNoticeEventListenerResolver;
-import uk.gov.mrtm.api.workflow.request.core.domain.constants.MrtmRequestActionPayloadType;
 import uk.gov.mrtm.api.workflow.request.core.domain.constants.MrtmRequestActionType;
 import uk.gov.mrtm.api.workflow.request.core.domain.constants.MrtmRequestStatus;
 import uk.gov.mrtm.api.workflow.request.core.domain.constants.MrtmRequestTaskActionType;
 import uk.gov.mrtm.api.workflow.request.flow.accountclosure.service.RequestAccountClosureService;
-import uk.gov.mrtm.api.workflow.request.flow.registry.domain.RegistryRegulatorNoticeEventSubmittedRequestActionPayload;
 import uk.gov.mrtm.api.workflow.request.flow.registry.service.RegulatorNoticeEventAddRequestActionService;
 import uk.gov.netz.api.authorization.core.domain.AppUser;
 import uk.gov.netz.api.authorization.rules.domain.ResourceType;
@@ -88,13 +85,6 @@ class AccountClosureSubmitActionHandlerTest {
             .notifiedRegistry(notifiedRegistry)
             .data(RegulatorNoticeEvent.builder().registryId("321").build())
             .build();
-        RegistryRegulatorNoticeEventSubmittedRequestActionPayload actionPayload =
-            RegistryRegulatorNoticeEventSubmittedRequestActionPayload.builder()
-                .payloadType(MrtmRequestActionPayloadType.REGISTRY_REGULATOR_NOTICE_EVENT_SUBMITTED_PAYLOAD)
-                .registryId(321)
-                .type(MrtmRegulatorNoticeNotificationType.ACCOUNT_CLOSED)
-                .build();
-
 
         when(requestTaskService.findTaskById(1L)).thenReturn(requestTask);
         when(requestQueryService.findInProgressRequestsByAccount(100L)).thenReturn(List.of(request));

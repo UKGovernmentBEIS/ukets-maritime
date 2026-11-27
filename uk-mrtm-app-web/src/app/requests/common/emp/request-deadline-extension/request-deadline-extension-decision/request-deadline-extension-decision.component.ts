@@ -14,7 +14,7 @@ import {
 
 import { empCommonQuery } from '@requests/common/emp/+state';
 import { rdeDetailsQuery } from '@requests/common/emp/request-deadline-extension/+state/request-deadline-details.selectors';
-import { requestDeadlineExtensionDecisionFormProvider } from '@requests/common/emp/request-deadline-extension/request-deadline-extension-decision/request-deadline-extension-decision-form.provider';
+import { requestDeadlineExtensionDecisionFormProvider } from '@requests/common/emp/request-deadline-extension/request-deadline-extension-decision/request-deadline-extension-decision-form.form-provider';
 import { RequestDeadlineExtensionApiService } from '@requests/common/emp/request-deadline-extension/services';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { MultipleFileInputComponent, WizardStepComponent } from '@shared/components';

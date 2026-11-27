@@ -3,6 +3,7 @@
 This is a library-type structure that provides common functionality for the UI.  
 It consists of:
 
+- The `config` module contains the `ConfigStore` (SignalStore) holding the UI configuration (feature flags, properties, analytics), along with its state, selectors, the `ConfigService` that loads it and the `isFeatureEnabled`/`isConfigPropertyEnabled` route guards.
 - The `cancel-task` module is for providing functionality for cancelling a RequestTask that has been opened. It is required in many types of RequestTasks and is provided along with its routes, but you can use the components alone if you wish.
 - The `change-task-assignee` module is for providing functionality for changing a RequestTask's assignee user. It is provided along with its routes, but you can use the components alone if you wish.
 - The `forms` module contains several mechanisms for assisting with RequestTask forms/wizards functionality.

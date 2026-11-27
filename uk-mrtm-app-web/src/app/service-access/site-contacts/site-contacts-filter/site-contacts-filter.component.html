@@ -1,26 +1,31 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
   <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-      <div class="row-flex align-items-end">
-        <div class="col-flex-three-quarters">
-          <div
-            mrtm-autocomplete-select
-            inputFieldType="search"
-            label="Search by operator name"
-            noOptionsFoundText="No matching results"
-            formControlName="filterByAccount"
-            [options]="accountsSuggestions()"></div>
-        </div>
-        <div class="col-flex-one-quarter">
-          <button class="nowrap" type="submit" govukSecondaryButton>Apply filter</button>
-        </div>
-      </div>
+      <div
+        mrtm-autocomplete-select
+        inputFieldType="search"
+        label="Search by account ID, operator name, or IMO number"
+        noOptionsFoundText="No matching results"
+        formControlName="filterByAccount"
+        widthClass="govuk-!-width-two-thirds"
+        [options]="accountsSuggestions()"></div>
+      <govuk-details summary="Filters">
+        <div
+          govuk-select
+          [label]="assigneeLabel()"
+          widthClass="govuk-!-width-one-third"
+          formControlName="filterByAssignee"
+          [options]="assigneeOptions()"></div>
+      </govuk-details>
     </div>
   </div>
 
-  @if (hasAppliedFilters()) {
-    <div class="govuk-!-margin-bottom-6">
-      <button type="button" class="link-button" (click)="onClearFiltersClick()">Clear filter</button>
-    </div>
-  }
+  <div class="govuk-!-margin-bottom-6">
+    <button class="nowrap govuk-!-margin-bottom-4" type="submit" govukSecondaryButton>Search</button>
+    @if (hasAppliedFilters()) {
+      <div>
+        <button type="button" class="link-button" (click)="onClearFiltersClick()">Clear filters</button>
+      </div>
+    }
+  </div>
 </form>

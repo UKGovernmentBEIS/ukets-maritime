@@ -1,11 +1,11 @@
 import { Routes } from '@angular/router';
 
 import { OperatorDetailsWizardStep } from '@requests/common/components/operator-details';
+import { identifyMaritimeOperatorMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   canActivateOperatorDetailsDecision,
   canActivateOperatorDetailsStep,
 } from '@requests/common/emp/subtasks/operator-details';
-import { identifyMaritimeOperatorMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { backlinkResolver } from '@requests/common/task-navigation';
 import { canActivateOperatorDetailsSummary } from '@requests/tasks/emp-variation-review/subtasks/operator-details';
 

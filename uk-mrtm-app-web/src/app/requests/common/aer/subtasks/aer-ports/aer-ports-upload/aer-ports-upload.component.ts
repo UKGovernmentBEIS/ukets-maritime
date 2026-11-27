@@ -22,7 +22,7 @@ import { ButtonDirective, LinkDirective, TableComponent } from '@netz/govuk-comp
 import { aerCommonQuery } from '@requests/common/aer/+state';
 import { AerSubmitTaskPayload, FlattenedPort } from '@requests/common/aer/aer.types';
 import { AER_PORTS_SUB_TASK, AerPortsWizardStep } from '@requests/common/aer/subtasks/aer-ports/aer-ports.helpers';
-import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports/aer-ports-subtask-list.map';
+import { aerPortsMap } from '@requests/common/aer/subtasks/aer-ports/aer-ports.subtask-map';
 import {
   aerPortCsvMap,
   aerPortsCSVMapper,

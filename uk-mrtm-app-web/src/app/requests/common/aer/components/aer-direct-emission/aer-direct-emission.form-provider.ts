@@ -5,7 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 import { RequestTaskStore } from '@netz/common/store';
 import { GovukValidators } from '@netz/govuk-components';
 
-import { AER_OBJECT_ROUTE_KEY } from '@requests/common/aer/aer.consts';
+import { AER_OBJECT_ROUTE_KEY } from '@requests/common/aer/aer.constants';
 import {
   AER_DIRECT_EMISSIONS_SELECTOR,
   AerDirectEmissionsFormGroupModel,

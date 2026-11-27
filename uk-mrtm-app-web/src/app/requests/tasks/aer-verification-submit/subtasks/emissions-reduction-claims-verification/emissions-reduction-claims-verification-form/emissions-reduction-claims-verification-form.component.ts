@@ -19,7 +19,7 @@ import {
   EmissionsReductionClaimsVerificationStep,
   emissionsReductionClaimVerificationSubtaskListMap,
 } from '@requests/common/aer/subtasks/emissions-reduction-claim-verification';
-import { emissionsReductionClaimsVerificationFormProvider } from '@requests/tasks/aer-verification-submit/subtasks/emissions-reduction-claims-verification/emissions-reduction-claims-verification-form/emissions-reduction-claims-verification-form.provider';
+import { emissionsReductionClaimsVerificationFormProvider } from '@requests/tasks/aer-verification-submit/subtasks/emissions-reduction-claims-verification/emissions-reduction-claims-verification-form/emissions-reduction-claims-verification-form.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({

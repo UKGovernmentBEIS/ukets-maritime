@@ -14,7 +14,7 @@ import {
 
 import { TASK_FORM } from '@requests/common';
 import { MATERIALITY_LEVEL_SUB_TASK, materialityLevelMap, MaterialityLevelStep } from '@requests/common/aer';
-import { AER_ACCREDITATION_REFERENCE_DOCUMENT_TYPES } from '@requests/common/aer/aer.consts';
+import { AER_ACCREDITATION_REFERENCE_DOCUMENT_TYPES } from '@requests/common/aer/aer.constants';
 import { AerVerificationSubmitTaskPayload } from '@requests/common/aer/aer.types';
 import { materialityLevelReferenceDocumentsFormProvider } from '@requests/tasks/aer-verification-submit/subtasks/materiality-level/materiality-level-reference-documents/materiality-level-reference-documents.form-provider';
 import { WizardStepComponent } from '@shared/components';

@@ -16,17 +16,32 @@ import {
   PaginationComponent,
   SelectComponent,
   TableComponent,
+  TagComponent,
 } from '@netz/govuk-components';
 
-import { initialState, selectFilters, SiteContactsStore } from '@service-access/site-contacts/+store';
+import { OperatorAccountsStatusColorPipe } from '@accounts/pipes';
+import {
+  initialSiteContactsFiltersState,
+  initialState,
+  selectFilters,
+  SiteContactsFilters,
+  SiteContactsStore,
+} from '@service-access/site-contacts/+store';
 import { savePartiallyNotFoundSiteContactError } from '@service-access/site-contacts/errors/business-error';
 import {
   SITE_CONTACTS_ADAPTER,
   SiteContactsAssignee,
   SiteContactsContact,
   SiteContactsPage,
+  SiteContactsSearchCriteria,
 } from '@service-access/site-contacts/site-contacts.adapter';
-import { SiteContactsFilterComponent } from '@service-access/site-contacts/site-contacts-filter';
+import {
+  SiteContactsFilterComponent,
+  sortByFirstName,
+  toSiteContactsSearchCriteria,
+} from '@service-access/site-contacts/site-contacts-filter';
+import { AccountStatusPipe } from '@shared/pipes';
+import { isEqual } from '@shared/utils';
 
 type TableData = SiteContactsContact & { user: SiteContactsAssignee };
 
@@ -44,6 +59,9 @@ const EMPTY_CONTACTS_RESPONSE: SiteContactsPage = { contacts: [], editable: fals
     PaginationComponent,
     UserFullNamePipe,
     SiteContactsFilterComponent,
+    AccountStatusPipe,
+    TagComponent,
+    OperatorAccountsStatusColorPipe,
   ],
   standalone: true,
   templateUrl: './site-contacts-tab.component.html',
@@ -65,11 +83,15 @@ export class SiteContactsTabComponent {
   form = this.fb.group({ siteContacts: this.fb.array([]) });
 
   private readonly refresh = signal(0);
-  private readonly filters = this.store.select(selectFilters);
-  private readonly businessId = computed(() => this.filters().businessId?.data ?? null);
+  protected readonly filters = this.store.select(selectFilters);
+  protected readonly hasAppliedFilters = computed(() => !isEqual(this.filters(), initialSiteContactsFiltersState));
+  private readonly searchCriteria = computed<SiteContactsSearchCriteria>(
+    () => toSiteContactsSearchCriteria(this.filters()),
+    { equal: isEqual },
+  );
 
-  protected readonly page = linkedSignal<string | null, number>({
-    source: this.businessId,
+  protected readonly page = linkedSignal<SiteContactsSearchCriteria, number>({
+    source: this.searchCriteria,
     computation: (_, previous) => {
       if (previous) {
         return initialState.paging.page;
@@ -90,20 +112,37 @@ export class SiteContactsTabComponent {
       computed(() => ({
         page: this.page(),
         refresh: this.refresh(),
-        businessId: this.businessId(),
+        searchCriteria: this.searchCriteria(),
       })),
-    ).pipe(switchMap(({ page, businessId }) => this.adapter.loadContacts(page - 1, this.pageSize, businessId))),
+    ).pipe(switchMap(({ page, searchCriteria }) => this.adapter.loadContacts(page - 1, this.pageSize, searchCriteria))),
     { initialValue: EMPTY_CONTACTS_RESPONSE },
   );
 
   protected readonly count = computed(() => this.contactsResponse().totalItems);
   protected readonly isEditable = computed(() => this.contactsResponse().editable);
+  protected readonly emptyTableText = computed(() =>
+    this.hasAppliedFilters() ? 'There are no matching results.' : 'No contacts to display',
+  );
+
+  private readonly activeAssignees = computed(() =>
+    this.assignees().filter((assignee) => assignee.authorityStatus === 'ACTIVE'),
+  );
 
   protected readonly assigneeOptions = computed<GovukSelectOption<string>[]>(() =>
     [{ text: 'Unassigned', value: null }].concat(
-      this.assignees()
-        .filter((assignee) => assignee.authorityStatus === 'ACTIVE')
-        .map((user) => ({ text: this.fullNamePipe.transform(user), value: user.userId })),
+      this.activeAssignees().map((user) => ({ text: this.fullNamePipe.transform(user), value: user.userId })),
+    ),
+  );
+
+  protected readonly assigneeFilterOptions = computed<GovukSelectOption<string>[]>(() =>
+    [
+      { text: 'All', value: null },
+      { text: 'Unassigned', value: 'SITE_CONTACTS_UNASSIGNED' },
+    ].concat(
+      sortByFirstName(this.activeAssignees()).map((user) => ({
+        text: this.fullNamePipe.transform(user),
+        value: user.userId,
+      })),
     ),
   );
 
@@ -116,7 +155,6 @@ export class SiteContactsTabComponent {
       .map((contact): TableData => ({
         ...contact,
         user: users.find((user) => user.userId === contact.userId),
-        type: this.adapter.accountType ?? contact.type,
       }));
   });
 
@@ -151,6 +189,10 @@ export class SiteContactsTabComponent {
         });
       }
     });
+  }
+
+  onFiltersChange(filters: SiteContactsFilters): void {
+    this.store.setFilters(filters);
   }
 
   onRefresh(): void {

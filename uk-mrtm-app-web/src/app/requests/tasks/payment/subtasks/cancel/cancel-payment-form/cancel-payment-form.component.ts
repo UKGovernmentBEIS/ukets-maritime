@@ -10,7 +10,7 @@ import { TextareaComponent } from '@netz/govuk-components';
 import { TASK_FORM } from '@requests/common';
 import { PaymentService } from '@requests/tasks/payment/services';
 import { CancelPaymentWizardSteps } from '@requests/tasks/payment/subtasks/cancel';
-import { cancelPaymentFormProvider } from '@requests/tasks/payment/subtasks/cancel/cancel-payment-form/cancel-payment-form.provider';
+import { cancelPaymentFormProvider } from '@requests/tasks/payment/subtasks/cancel/cancel-payment-form/cancel-payment-form.form-provider';
 import { WizardStepComponent } from '@shared/components';
 
 @Component({

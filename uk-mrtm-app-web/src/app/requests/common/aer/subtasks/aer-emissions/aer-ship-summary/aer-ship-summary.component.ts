@@ -13,12 +13,12 @@ import { ButtonDirective, LinkDirective } from '@netz/govuk-components';
 
 import { aerCommonQuery } from '@requests/common/aer/+state';
 import { AerSubmitTaskPayload } from '@requests/common/aer/aer.types';
+import { aerEmissionsMap } from '@requests/common/aer/subtasks/aer.subtask-map';
 import {
   AerEmissionsWizardStep,
   isShipWizardCompleted,
 } from '@requests/common/aer/subtasks/aer-emissions/aer-emissions.helpers';
-import { SUMMARY_CHANGE_LINKS_MAP } from '@requests/common/aer/subtasks/aer-emissions/aer-ship-summary/aer-ship-summary.consts';
-import { aerEmissionsMap } from '@requests/common/aer/subtasks/aer-subtasks-list.map';
+import { SUMMARY_CHANGE_LINKS_MAP } from '@requests/common/aer/subtasks/aer-emissions/aer-ship-summary/aer-ship-summary.constants';
 import { EMISSIONS_SUB_TASK } from '@requests/common/components/emissions/emissions.helpers';
 import { AerShipSummaryTemplateComponent } from '@shared/components/summaries/list-of-ships/aer-ship-summary-template/aer-ship-summary-template.component';
 import { FuelsAndEmissionsFactors } from '@shared/types';

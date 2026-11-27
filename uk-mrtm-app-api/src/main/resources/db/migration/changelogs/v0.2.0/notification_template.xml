@@ -897,4 +897,58 @@ This is an automatic email - please do not reply to this address.'
             </sql>
         </rollback>
     </changeSet>
+
+    <changeSet id="0_2_0_update_EMP_approved_notification_template_text_add_account_details_paragraph" author="P44065">
+        <sql>
+            UPDATE notification_template
+            SET text='Dear ${(accountServiceContactFirstName)!}
+
+Please find attached a communication from your regulator.
+
+You can now [download your approved emissions monitoring plan](${fileLinks[0].url}).
+
+You can also view and download the approved plan at any time in the account details tab in the Manage your UK ETS reporting service.
+
+If you have any queries, please contact [${competentAuthorityEmail}](mailto:${competentAuthorityEmail}).
+
+Kind regards,
+
+${competentAuthorityName}'
+            WHERE name = 'EMP approved template';
+        </sql>
+        <rollback>
+            <sql>
+                UPDATE notification_template
+                SET text='Dear ${(accountServiceContactFirstName)!}
+
+Please find attached a communication from your regulator.
+
+You can now [download your approved emissions monitoring plan](${fileLinks[0].url}).
+
+If you have any queries, please contact [${competentAuthorityEmail}](mailto:${competentAuthorityEmail}).
+
+Kind regards,
+
+${competentAuthorityName}'
+                WHERE name = 'EMP approved template';
+            </sql>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="0_2_0_update_inviter_invitation_accepted_notification_template_text_add_email" author="P44065">
+        <sql>
+            UPDATE notification_template
+            SET text = 'Dear ${userFirstName} ${userLastName},
+
+This is to notify you that ${userInviteeFirstName} ${userInviteeLastName} (${userInviteeEmail}) has accepted the invitation.
+
+You must now [sign in to the UK ETS reporting service](${homeUrl}) and change the user status from Accepted to Active.
+
+If you think this request should not have been made, you must [contact your regulator](${contactRegulator}).
+
+This is an automatic email - please do not reply to this address.'
+            WHERE name = 'InviterInvitationAccepted';
+        </sql>
+    </changeSet>
+
 </databaseChangeLog>

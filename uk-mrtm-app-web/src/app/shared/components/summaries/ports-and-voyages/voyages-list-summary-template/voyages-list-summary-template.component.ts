@@ -24,7 +24,7 @@ import {
 import { sortAndPaginateListWithShipNameAndStatus } from '@requests/common/utils/sort-and-paginate-list-with-ship-name-and-status';
 import { PaginationStatePersistableComponent } from '@shared/abstraction';
 import { MultiSelectedItem, MultiSelectTableComponent } from '@shared/components';
-import { VOYAGES_SUMMARY_COLUMNS } from '@shared/components/summaries/ports-and-voyages/voyages-list-summary-template/voyages-list-summary-template.consts';
+import { VOYAGES_SUMMARY_COLUMNS } from '@shared/components/summaries/ports-and-voyages/voyages-list-summary-template/voyages-list-summary-template.constants';
 import { AER_PORT_CODE_SELECT_ITEMS, AER_PORT_COUNTRY_SELECT_ITEMS } from '@shared/constants';
 import { ScrollablePaneDirective } from '@shared/directives';
 import { AerPortVoyageAggregatedStatusPipe, BigNumberPipe, SelectOptionToTitlePipe } from '@shared/pipes';

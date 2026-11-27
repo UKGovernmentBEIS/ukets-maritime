@@ -73,6 +73,11 @@ class AerPortCodesUtilsTest {
                     AerPortVisit.builder().country(PortCountries.ES).port(PortCodes1.ESACA.name()).build(),
                     AerPortVisit.builder().country(PortCountries.GR).port(PortCodes2.GRPIR.name()).build(),
                     PortType.EU
+                ),
+                Arguments.of(
+                    AerPortVisit.builder().country(PortCountries.GB).port(PortCodesNorthernIreland.GBBEL.name()).build(),
+                    AerPortVisit.builder().country(PortCountries.GB).port(PortCodesNorthernIreland.GBBEL.name()).build(),
+                    PortType.GB
                 )
             );
     }

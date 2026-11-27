@@ -22,9 +22,9 @@ import {
   selectUserState,
   selectUserTerms,
 } from '@netz/common/auth';
+import { ConfigStore } from '@netz/common/config';
 import { ActivatedRouteSnapshotStub, ActivatedRouteStub, mockClass } from '@netz/common/testing';
 
-import { ConfigStore } from '@core/config';
 import { AuthService, KeycloakService } from '@core/services';
 import { Mocked } from 'vitest';
 

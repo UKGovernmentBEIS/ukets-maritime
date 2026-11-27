@@ -10,12 +10,12 @@ import { CheckboxComponent, CheckboxesComponent } from '@netz/govuk-components';
 
 import { EmpAmendTaskPayload } from '@requests/common/emp/emp.types';
 import { AMENDS_NEEDED_GROUPS } from '@requests/common/emp/return-for-amends';
+import { regulatorCommentsSubtaskMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import {
   REQUESTED_CHANGES_SUB_TASK,
   RequestedChangesWizardStep,
 } from '@requests/common/emp/subtasks/requested-changes/requested-changes.helpers';
-import { requestedChangesQuestionComponentFormProvider } from '@requests/common/emp/subtasks/requested-changes/requested-changes-question/requested-changes-question.component.form-provider';
-import { regulatorCommentsSubtaskMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { requestedChangesQuestionFormProvider } from '@requests/common/emp/subtasks/requested-changes/requested-changes-question/requested-changes-question.form-provider';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { ReviewReturnForAmendsSubtaskSummaryTemplateComponent, WizardStepComponent } from '@shared/components';
 import { empSubtaskToTitle } from '@shared/constants';
@@ -32,7 +32,7 @@ import { empSubtaskToTitle } from '@shared/constants';
   ],
   standalone: true,
   templateUrl: './requested-changes-question.component.html',
-  providers: [requestedChangesQuestionComponentFormProvider],
+  providers: [requestedChangesQuestionFormProvider],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RequestedChangesQuestionComponent {

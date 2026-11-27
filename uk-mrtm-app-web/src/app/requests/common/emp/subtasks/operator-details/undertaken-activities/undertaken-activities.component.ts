@@ -7,8 +7,8 @@ import { TextareaComponent } from '@netz/govuk-components';
 
 import { OPERATOR_DETAILS_SUB_TASK, OperatorDetailsWizardStep } from '@requests/common/components/operator-details';
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
+import { identifyMaritimeOperatorMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { undertakenActivitiesFormProvider } from '@requests/common/emp/subtasks/operator-details/undertaken-activities/undertaken-activities.form-provider';
-import { identifyMaritimeOperatorMap } from '@requests/common/emp/subtasks/subtask-list.map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { WizardStepComponent } from '@shared/components';
 

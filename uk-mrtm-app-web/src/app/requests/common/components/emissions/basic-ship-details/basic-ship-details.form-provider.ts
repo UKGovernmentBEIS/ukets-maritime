@@ -19,7 +19,7 @@ import { getYearFromRequestId } from '@netz/common/utils';
 import { GovukValidators, MessageValidatorFn } from '@netz/govuk-components';
 
 import { REQUEST_TASK_COMMON_SUBTASK_STEPS_QUERY } from '@requests/+state';
-import { empCommonQuery } from '@requests/common';
+import { empCommonQuery } from '@requests/common/emp/+state/emp-common.selectors';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { isAer } from '@shared/utils';
 

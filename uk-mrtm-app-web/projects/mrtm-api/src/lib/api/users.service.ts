@@ -23,9 +23,9 @@ import { Observable } from 'rxjs';
 
 import { Configuration } from '../configuration';
 import { CustomHttpParameterCodec } from '../encoder';
+import { FeedbackPayload } from '../model/feedbackPayload';
 import { FileToken } from '../model/fileToken';
 import { GetCurrentUser200Response } from '../model/getCurrentUser200Response';
-import { UserFeedbackDto } from '../model/userFeedbackDto';
 import { BASE_PATH } from '../variables';
 
 @Service()
@@ -265,36 +265,36 @@ export class UsersService {
 
   /**
    * Provides the feedback about the service for the logged in user
-   * @param userFeedbackDto
+   * @param feedbackPayload
    * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
    * @param reportProgress flag to report request and response progress.
    */
   public provideUserFeedback(
-    userFeedbackDto: UserFeedbackDto,
+    feedbackPayload: FeedbackPayload,
     observe?: 'body',
     reportProgress?: boolean,
     options?: { httpHeaderAccept?: 'application/json'; context?: HttpContext; transferCache?: boolean },
   ): Observable<any>;
   public provideUserFeedback(
-    userFeedbackDto: UserFeedbackDto,
+    feedbackPayload: FeedbackPayload,
     observe?: 'response',
     reportProgress?: boolean,
     options?: { httpHeaderAccept?: 'application/json'; context?: HttpContext; transferCache?: boolean },
   ): Observable<HttpResponse<any>>;
   public provideUserFeedback(
-    userFeedbackDto: UserFeedbackDto,
+    feedbackPayload: FeedbackPayload,
     observe?: 'events',
     reportProgress?: boolean,
     options?: { httpHeaderAccept?: 'application/json'; context?: HttpContext; transferCache?: boolean },
   ): Observable<HttpEvent<any>>;
   public provideUserFeedback(
-    userFeedbackDto: UserFeedbackDto,
+    feedbackPayload: FeedbackPayload,
     observe: any = 'body',
     reportProgress: boolean = false,
     options?: { httpHeaderAccept?: 'application/json'; context?: HttpContext; transferCache?: boolean },
   ): Observable<any> {
-    if (userFeedbackDto === null || userFeedbackDto === undefined) {
-      throw new Error('Required parameter userFeedbackDto was null or undefined when calling provideUserFeedback.');
+    if (feedbackPayload === null || feedbackPayload === undefined) {
+      throw new Error('Required parameter feedbackPayload was null or undefined when calling provideUserFeedback.');
     }
 
     let localVarHeaders = this.defaultHeaders;
@@ -346,7 +346,7 @@ export class UsersService {
     const localVarPath = `/v1.0/users/feedback`;
     return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`, {
       context: localVarHttpContext,
-      body: userFeedbackDto,
+      body: feedbackPayload,
       responseType: <any>responseType_,
       withCredentials: this.configuration.withCredentials,
       headers: localVarHeaders,

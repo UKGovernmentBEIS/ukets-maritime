@@ -5,7 +5,7 @@ import { PAYLOAD_MUTATORS, SIDE_EFFECTS, TaskApiService, TaskService, WIZARD_FLO
 import { FollowUpApiService, FollowUpService } from '@requests/tasks/notification-follow-up/services';
 import { FollowUpResponseFlowManager } from '@requests/tasks/notification-follow-up/subtasks/follow-up-response/follow-up-response.flow-manager';
 import { FollowUpResponsePayloadMutator } from '@requests/tasks/notification-follow-up/subtasks/follow-up-response/follow-up-response/follow-up-response.payload-mutator';
-import { FollowUpResponseSummarySideEffect } from '@requests/tasks/notification-follow-up/subtasks/follow-up-response/follow-up-response-summary/follow-up-response-summary-side-effect';
+import { FollowUpResponseSummarySideEffect } from '@requests/tasks/notification-follow-up/subtasks/follow-up-response/follow-up-response-summary/follow-up-response-summary.side-effect';
 
 export function provideFollowUpPayloadMutators(): EnvironmentProviders {
   return makeEnvironmentProviders([

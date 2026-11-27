@@ -2,7 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { EMPTY, map, take } from 'rxjs';
+import { EMPTY, take } from 'rxjs';
 
 import { PageHeadingComponent } from '@netz/common/components';
 import { PendingButtonDirective } from '@netz/common/directives';
@@ -30,15 +30,6 @@ export class VerifierUserAddSummaryComponent {
   private readonly router: Router = inject(Router);
   private readonly businessErrorService = inject(BusinessErrorService);
   public summaryInfo$ = this.store.pipe(selectNewUserAuthority, take(1));
-
-  public readonly formHint$ = this.activatedRoute.paramMap.pipe(
-    map((params) => {
-      const userType = params.get('userType');
-
-      return userType === 'verifier_admin' ? 'Add a new verifier admin' : 'Add a new user';
-    }),
-    take(1),
-  );
 
   public handleSubmit(): void {
     const verificationBodyId = this.activatedRoute.snapshot.queryParamMap.has('verificationBodyId')

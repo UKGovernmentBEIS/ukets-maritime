@@ -25,7 +25,7 @@ class EmpNotificationApplicationReviewExpirationDateServiceTest {
     void expirationDate() {
         Optional<Date> date = service.expirationDate();
 
-        assertThat(date.isPresent()).isTrue();
+        assertThat(date).isPresent();
 
         LocalDate localDate = date.get().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
         long daysDifference = ChronoUnit.DAYS.between(LocalDate.now(), localDate);

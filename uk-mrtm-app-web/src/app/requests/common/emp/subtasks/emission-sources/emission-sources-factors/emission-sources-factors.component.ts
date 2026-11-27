@@ -14,7 +14,7 @@ import {
 import { EmpTaskPayload } from '@requests/common/emp/emp.types';
 import { EMISSION_SOURCES_SUB_TASK, EmissionSourcesWizardStep } from '@requests/common/emp/subtasks/emission-sources';
 import { emissionSourcesFactorsFormProvider } from '@requests/common/emp/subtasks/emission-sources/emission-sources-factors/emission-sources-factors.form-provider';
-import { emissionSourcesMap } from '@requests/common/emp/subtasks/subtask-list.map';
+import { emissionSourcesMap } from '@requests/common/emp/subtasks/emp.subtask-map';
 import { TASK_FORM } from '@requests/common/task-form.token';
 import { WizardStepComponent } from '@shared/components';
 

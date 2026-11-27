@@ -38,7 +38,6 @@ import uk.gov.netz.api.workflow.request.flow.common.service.RequestAccountContac
 import uk.gov.netz.api.workflow.request.flow.common.service.notification.DocumentTemplateGeneratorParamConstants;
 import uk.gov.netz.api.workflow.request.flow.common.service.notification.DocumentTemplateOfficialNoticeParamsProvider;
 import uk.gov.netz.api.workflow.request.flow.common.service.notification.DocumentTemplateParamsSourceData;
-import uk.gov.netz.api.workflow.request.flow.common.service.notification.OfficialNoticeSendService;
 
 import java.util.Collections;
 import java.util.List;
@@ -129,15 +128,13 @@ public class EmpVariationOfficialNoticeService {
 	private String generateRejectedOfficialNotice(RequestTask requestTask,
 			DocumentTemplateStage stage, DecisionNotification decisionNotification) {
 		return generateOfficialNotice(requestTask,
-				MrtmDocumentTemplateGenerationContextActionType.EMP_VARIATION_REJECTED,
-				MrtmDocumentTemplateType.EMP_VARIATION_REJECTED, "emp_variation_rejected.pdf", stage, decisionNotification);
+			MrtmDocumentTemplateType.EMP_VARIATION_REJECTED, "emp_variation_rejected.pdf", stage, decisionNotification);
 	}
 	
 	private String generateDeemedWithdrawnOfficialNotice(RequestTask requestTask,
 			DocumentTemplateStage stage, DecisionNotification decisionNotification) {
 		return generateOfficialNotice(requestTask,
-				MrtmDocumentTemplateGenerationContextActionType.EMP_VARIATION_DEEMED_WITHDRAWN,
-				MrtmDocumentTemplateType.EMP_VARIATION_DEEMED_WITHDRAWN, "emp_variation_withdrawn.pdf", stage, decisionNotification);
+			MrtmDocumentTemplateType.EMP_VARIATION_DEEMED_WITHDRAWN, "emp_variation_withdrawn.pdf", stage, decisionNotification);
 	}
     
 	private String generateApprovedOfficialNoticeRegulatorLed(RequestTask requestTask, DocumentTemplateStage stage,
@@ -207,9 +204,8 @@ public class EmpVariationOfficialNoticeService {
         }
     }
 
-	private String generateOfficialNotice(RequestTask requestTask, 
-			final String contextActionType,
-			final String documentTemplateType, 
+	private String generateOfficialNotice(RequestTask requestTask,
+		    final String documentTemplateType,
 			final String fileNameToGenerate,
 			DocumentTemplateStage stage,
 			DecisionNotification decisionNotification) {

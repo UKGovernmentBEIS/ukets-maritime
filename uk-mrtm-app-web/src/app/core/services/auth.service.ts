@@ -15,8 +15,8 @@ import {
 } from '@mrtm/api';
 
 import { AuthStore } from '@netz/common/auth';
+import { ConfigStore, selectIsFeatureEnabled } from '@netz/common/config';
 
-import { ConfigStore, selectIsFeatureEnabled } from '@core/config';
 import { KeycloakService } from '@core/services';
 import { environment } from '@environments/environment';
 
@@ -85,7 +85,7 @@ export class AuthService {
   }
 
   loadUserTerms(): Observable<UserTermsVersionDTO> {
-    return this.configStore.pipe(selectIsFeatureEnabled('terms')).pipe(
+    return this.configStore.rxSelect(selectIsFeatureEnabled('terms')).pipe(
       switchMap((termsEnabled) => (termsEnabled ? this.termsAndConditionsService.getUserTerms() : of(null))),
       tap((userTerms) => this.authStore.setUserTerms(userTerms)),
     );

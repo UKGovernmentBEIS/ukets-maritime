@@ -50,7 +50,7 @@ class AerShipDetailsValidatorTest {
         AerValidationResult result = validator.validate(aerContainer, ACCOUNT_ID);
 
         assertFalse(result.isValid());
-        assertThat(result.getAerViolations().size()).isEqualTo(1);
+        assertThat(result.getAerViolations()).hasSize(1);
         assertThat(result.getAerViolations()).allMatch(aerViolation ->
             aerViolation.getMessage().equals(SHIP_DETAILS_INVALID_YEAR.getMessage()));
     }

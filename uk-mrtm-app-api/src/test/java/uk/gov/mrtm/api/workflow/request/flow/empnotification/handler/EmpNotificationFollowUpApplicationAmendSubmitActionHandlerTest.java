@@ -109,7 +109,7 @@ class EmpNotificationFollowUpApplicationAmendSubmitActionHandlerTest {
         assertThat(requestPayload.getFollowUpResponse()).isEqualTo(taskFollowUpResponse);
         assertThat(requestPayload.getFollowUpResponseFiles()).isEqualTo(Set.of(uuid1));
         assertThat(requestPayload.getFollowUpResponseAttachments()).isEqualTo(Map.of(file, "filename"));
-        assertThat(requestPayload.getFollowUpReviewDecision()).isEqualTo(null);
+        assertThat(requestPayload.getFollowUpReviewDecision()).isNull();
         assertThat(requestPayload.getFollowUpReviewSectionsCompleted()).isEmpty();
         assertThat(requestPayload.getAmendsSectionsCompleted()).isEqualTo(Map.of("section1", "accepted"));
     }

@@ -16,7 +16,7 @@ import {
   TabsComponent,
 } from '@netz/govuk-components';
 
-import { FUEL_CONSUMPTIONS_SUMMARY_COLUMNS } from '@shared/components/summaries/ports-and-voyages/fuel-consumption-and-direct-emissions-summary-template/fuel-consumption-and-direct-emissions-summary-template.consts';
+import { FUEL_CONSUMPTIONS_SUMMARY_COLUMNS } from '@shared/components/summaries/ports-and-voyages/fuel-consumption-and-direct-emissions-summary-template/fuel-consumption-and-direct-emissions-summary-template.constants';
 import { FuelsAndEmissionsFactorsInfoSummaryTemplateComponent } from '@shared/components/summaries/ports-and-voyages/fuel-consumption-and-direct-emissions-summary-template/fuels-and-emissions-factors-info-summary-template';
 import { AER_PORT_MEASURING_UNIT_SELECT_ITEMS } from '@shared/constants';
 import { ScrollablePaneDirective } from '@shared/directives';

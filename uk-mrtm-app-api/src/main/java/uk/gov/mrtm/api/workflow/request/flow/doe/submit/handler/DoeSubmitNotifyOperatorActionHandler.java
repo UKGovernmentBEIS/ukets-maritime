@@ -57,7 +57,7 @@ public class DoeSubmitNotifyOperatorActionHandler implements
         taskVariables.put(BpmnProcessConstants.REQUEST_ID, requestTask.getRequest().getId());
         taskVariables.put(MrtmBpmnProcessConstants.DOE_SUBMIT_OUTCOME, DoeSubmitOutcome.SUBMITTED);
         taskVariables.put(MrtmBpmnProcessConstants.DOE_IS_PAYMENT_REQUIRED, doe.getMaritimeEmissions().getChargeOperator());
-        if(doe.getMaritimeEmissions().getChargeOperator()) {
+        if(Boolean.TRUE.equals(doe.getMaritimeEmissions().getChargeOperator())) {
             final Date paymentExpirationDate = DateUtils.atEndOfDay(doe.getMaritimeEmissions().getFeeDetails().getDueDate());
             taskVariables.put(BpmnProcessConstants.PAYMENT_EXPIRATION_DATE, paymentExpirationDate);
         }

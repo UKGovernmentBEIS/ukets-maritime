@@ -8,7 +8,7 @@ import {
   provideFollowUpAmendStepFlowManagers,
   provideFollowUpAmendTaskServices,
 } from '@requests/tasks/notification-follow-up-amend/follow-up-amend.providers';
-import { followUpAmendMap } from '@requests/tasks/notification-follow-up-amend/subtasks/subtask-list.map';
+import { followUpAmendMap } from '@requests/tasks/notification-follow-up-amend/subtasks/follow-up-amend.subtask-map';
 
 export const FOLLOW_UP_AMEND_ROUTES: Routes = [
   {
